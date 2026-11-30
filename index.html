@@ -365,7 +365,7 @@
         <h1>ภาพรวมความคืบหน้าการเชื่อมข้อมูล 3 ระบบเข้า NetSuite</h1>
         <p class="hero-sub">เลือกแท็บด้านล่างเพื่อดูความคืบหน้าเฉพาะระบบ หรือดูภาพรวมทั้งหมดพร้อมกัน</p>
       </div>
-      <div class="date-badge">อัปเดต: 27 พ.ย. 2026</div>
+      <div class="date-badge">อัปเดต: 30 พ.ย. 2026</div>
     </header>
 
     <!-- Prominent Top Tab Bar -->
@@ -410,6 +410,58 @@
             </tr>
           </thead>
           <tbody id="sourceMapBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- API test · 4 master lines -->
+    <section class="card map-card">
+      <h2 class="card-title">
+        <span>ทดสอบ API · Master 4 เส้น</span>
+        <span style="font-size:12px;font-weight:600;color:#475569;">sandbox GET · POST · PUT</span>
+      </h2>
+      <p class="map-note">ยิงผ่าน Postman collection <code>ERP</code> หรือ <code>go run ./cmd/nsprobe</code> · spec 6 Vehicle Booking (<code>script=876</code>) และ spec 7 Sales Order (<code>script=875</code>) ได้ไฟล์แล้ว อยู่นอกชุด master</p>
+      <div class="map-scroll">
+        <table class="map-table">
+          <thead>
+            <tr>
+              <th>เส้น</th>
+              <th>NetSuite record</th>
+              <th>script</th>
+              <th>คีย์ GET</th>
+              <th>วิธีทดสอบ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Customer Master</td>
+              <td><code>customer</code></td>
+              <td><code>848</code></td>
+              <td>Tax ID + Branch</td>
+              <td>Postman · Customer · <code>nsprobe --customer-key</code></td>
+            </tr>
+            <tr>
+              <td>2. Item Master</td>
+              <td><code>item</code></td>
+              <td><code>852</code></td>
+              <td><code>item_code</code></td>
+              <td>Postman · Item · <code>nsprobe --item-code</code></td>
+            </tr>
+            <tr>
+              <td>3. GL Segment (Chassis)</td>
+              <td><code>cseg_gl_chassisno</code></td>
+              <td><code>849</code></td>
+              <td><code>name</code> = เลขตัวถัง</td>
+              <td>Postman · Chassis · <code>ns.sync</code> chassis</td>
+            </tr>
+            <tr>
+              <td>4. GL Segment (Job)</td>
+              <td><code>cseg_gl_jobno</code></td>
+              <td><code>853</code></td>
+              <td><code>name</code> = {subsidiary}-{job}</td>
+              <td>Postman · Job · <code>ns.sync</code> job</td>
+            </tr>
+          </tbody>
         </table>
       </div>
     </section>
