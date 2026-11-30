@@ -402,7 +402,7 @@
     <section class="card map-card">
       <h2 class="card-title">
         <span>ตารางต้นทาง</span>
-        <span style="font-size:12px;font-weight:600;color:#475569;">source system · schema.table</span>
+        <span style="font-size:12px;font-weight:600;color:#475569;">source system · schema.table · Data Source (Report)</span>
       </h2>
       <p class="map-note" id="sourceMapNote"></p>
       <div class="map-scroll">
@@ -413,6 +413,7 @@
               <th>รายการ</th>
               <th>source system</th>
               <th>schema.table</th>
+              <th>Data Source (Report)</th>
             </tr>
           </thead>
           <tbody id="sourceMapBody"></tbody>
@@ -549,18 +550,18 @@
       { module: "Account Receivables", item: "Customer Master / Customer Contact", sys: "vsm", source: "vsm", table: "public.vsmbooking" },
       { module: "Account Receivables", item: "Customer Master / Customer Contact", sys: "vsm", source: "vsm", table: "public.vsmcustomer" },
       { module: "Account Receivables", item: "Customer Master / Customer Contact", sys: "vsm", source: "vsm", table: "public.vsmtranhead" },
-      { module: "Account Receivables", item: "Customer Master / Customer Contact", sys: "dealer_pro", source: "dealer_pro", table: "raw.vehicle_sales" },
-      { module: "Account Receivables", item: "Customer Master / Customer Contact", sys: "dealer_pro", source: "dealer_pro", table: "raw.debtor_report" },
-      { module: "Account Receivables", item: "Customer Master / Customer Contact", sys: "dealer_pro", source: "dealer_pro", table: "raw.vat_report" },
+      { module: "Account Receivables", item: "Customer Master / Customer Contact", sys: "dealer_pro", source: "dealer_pro", table: "raw.vehicle_sales", report: "VehicleSale" },
+      { module: "Account Receivables", item: "Customer Master / Customer Contact", sys: "dealer_pro", source: "dealer_pro", table: "raw.debtor_report", report: "รายงานบัญชีลูกหนี้" },
+      { module: "Account Receivables", item: "Customer Master / Customer Contact", sys: "dealer_pro", source: "dealer_pro", table: "raw.vat_report", report: "VAT Report" },
       { module: "Account Receivables", item: "Customer Master / Customer Contact", sys: "zeekr", source: "zeekr_partner", table: "raw.service_workorder" },
       { module: "Inventory Management", item: "Item Master", sys: "vsm", source: "vsm", table: "public.vsmvehiclemaster" },
-      { module: "Inventory Management", item: "Item Master", sys: "dealer_pro", source: "dealer_pro", table: "raw.ev_item_inventory_master" },
+      { module: "Inventory Management", item: "Item Master", sys: "dealer_pro", source: "dealer_pro", table: "raw.ev_item_inventory_master", report: "ใบแจ้งหนี้/ใบกำกับภาษี" },
       { module: "Inventory Management", item: "Item Master", sys: "zeekr", source: "zeekr_partner", table: "" },
       { module: "General Ledger", item: "GL Segment (Chassis)", sys: "vsm", source: "vsm", table: "public.vsmvehiclemaster" },
       { module: "General Ledger", item: "GL Segment (Chassis)", sys: "dealer_pro", source: "dealer_pro", table: "" },
       { module: "General Ledger", item: "GL Segment (Chassis)", sys: "zeekr", source: "zeekr_partner", table: "raw.service_workorder" },
       { module: "General Ledger", item: "GL Segment (Job)", sys: "vsm", source: "vsm", table: "" },
-      { module: "General Ledger", item: "GL Segment (Job)", sys: "dealer_pro", source: "dealer_pro", table: "raw.service_history_header" },
+      { module: "General Ledger", item: "GL Segment (Job)", sys: "dealer_pro", source: "dealer_pro", table: "raw.service_history_header", report: "ServiceHistory" },
       { module: "General Ledger", item: "GL Segment (Job)", sys: "zeekr", source: "zeekr_partner", table: "raw.service_workorder" },
       { module: "Order Management", item: "Sale Order (Mobility)", sys: "vsm", source: "vsm", table: "" },
       { module: "Order Management", item: "Sale Order (Mobility)", sys: "dealer_pro", source: "dealer_pro", table: "" },
@@ -846,10 +847,14 @@
           const tableCell = r.table
             ? `<code>${esc(r.table)}</code>`
             : `<span class="map-empty">${esc(r.empty || "—")}</span>`;
+          const reportCell = r.report
+            ? esc(r.report)
+            : `<span class="map-empty">—</span>`;
           html += `<tr>
             ${k === i ? `<td rowspan="${span}">${esc(r.module)}</td><td rowspan="${span}">${esc(r.item)}</td>` : ""}
             <td><code>${esc(r.source)}</code></td>
             <td>${tableCell}</td>
+            <td>${reportCell}</td>
           </tr>`;
         }
         i = j;
