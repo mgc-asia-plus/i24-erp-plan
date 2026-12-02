@@ -345,7 +345,47 @@
     }
     .map-empty { color: #64748b; font-weight: 600; }
 
+    /* Mapping summary */
+    .map-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 16px;
+    }
+    .map-stat {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .map-stat-n { font-size: 22px; font-weight: 800; color: #0f172a; line-height: 1.1; }
+    .map-stat-l { font-size: 12px; font-weight: 700; color: #475569; margin-top: 4px; }
+    .st-done { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .st-wait { background: #fef3c7; color: #78350f; border: 1px solid #fcd34d; }
+    .st-na   { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .st-confirm { background: #e0e7ff; color: #312e81; border: 1px solid #a5b4fc; }
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .map-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 18px 0 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .map-section-title:first-of-type { border-top: none; margin-top: 4px; padding-top: 0; }
+    .prio-high { color: #b91c1c; font-weight: 800; }
+    .prio-med  { color: #b45309; font-weight: 800; }
+
     @media (max-width: 960px) {
+      .map-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sys-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .row-card { grid-template-columns: 1fr; gap: 12px; }
       .outcome { justify-self: start; }
@@ -371,7 +411,7 @@
         <h1>ภาพรวมความคืบหน้าการเชื่อมข้อมูล 3 ระบบเข้า NetSuite</h1>
         <p class="hero-sub">เลือกแท็บด้านล่างเพื่อดูความคืบหน้าเฉพาะระบบ หรือดูภาพรวมทั้งหมดพร้อมกัน</p>
       </div>
-      <div class="date-badge">อัปเดต: 30 พ.ย. 2026</div>
+      <div class="date-badge">อัปเดต: 2 ธ.ค. 2026</div>
     </header>
 
     <!-- Prominent Top Tab Bar -->
@@ -419,6 +459,31 @@
           <tbody id="sourceMapBody"></tbody>
         </table>
       </div>
+    </section>
+
+    <!-- Data Integration Mapping Summary -->
+    <section class="card map-card" id="mappingSummary">
+      <h2 class="card-title">
+        <span>Data Integration Mapping Summary</span>
+        <span style="font-size:12px;font-weight:600;color:#475569;">แยก Master / Segment / Transaction · ตาม Brand (ZMP · XMP · XTH)</span>
+      </h2>
+      <p class="map-note">Baseline ติดตาม Mapping ระหว่างทีม Integration, Dealer Pro, VSM และ Zeekr Partner · นับ XTH/XMP Chassis Sales เป็น 1 รายการ · Item นับแยกตาม Brand</p>
+      <div class="map-stats" id="mappingStats"></div>
+      <div id="mappingTables"></div>
+      <div class="map-section-title">ประเด็นที่ต้องติดตาม (Pending Actions)</div>
+      <div class="map-scroll">
+        <table class="map-table">
+          <thead>
+            <tr>
+              <th>Priority</th>
+              <th>รายการ</th>
+              <th>สิ่งที่ต้องดำเนินการ</th>
+            </tr>
+          </thead>
+          <tbody id="mappingPendingBody"></tbody>
+        </table>
+      </div>
+      <p class="map-note" style="margin-top:12px;margin-bottom:0;">ข้อสังเกต: Sales Order และ Vehicle Booking ใช้ <code>public.vsmbooking</code> เป็น Source เดียวกันสำหรับ ZMP แต่เป็นคนละ Business Entity — แยก Mapping และเงื่อนไขนำข้อมูล ไม่รวมชุดเดียวโดยอัตโนมัติ</p>
     </section>
 
     <!-- API test · 4 master lines -->
@@ -519,7 +584,7 @@
         items: {
           customer:   { hint: "ครบทั้ง 3 ขั้นตอนแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           item:       { hint: "ครบทั้ง 3 ขั้นตอนแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
-          chassis:    { hint: "ปัจจุบันใช้เลขตัวถังจาก VSM เป็นหลัก", outcome: { s: "todo", t: "ไม่มีข้อมูลเส้นนี้" }, raw: { s: "todo", t: "ยังไม่มี" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "ระบบรอรับพร้อม" } },
+          chassis:    { hint: "Excel Upload UI → raw.chassis_assessment (XMP/XTH) · รอ Mapping", outcome: { s: "doing", t: "รอ Mapping" }, raw: { s: "doing", t: "มี Upload / Raw แล้ว" }, tf: { s: "todo", t: "รอ Mapping" }, integ: { s: "doing", t: "ระบบรอรับพร้อม" } },
           job:        { hint: "ได้ไฟล์และกติกาครบแล้ว รอเขียนตัวแปลง", outcome: { s: "doing", t: "รอเขียนตัวแปลง" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "doing", t: "ได้กติกาแล้ว" }, integ: { s: "doing", t: "ระบบรอรับพร้อม" } },
           booking:    { hint: "มีหน้าอัปโหลดเบื้องต้น รอกติกาแปลงข้อมูล", outcome: { s: "doing", t: "รอกติกาแปลง" }, raw: { s: "doing", t: "มีบางส่วน" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "พร้อมทดสอบ" } },
           salesorder: { hint: "รอสรุปแหล่งไฟล์และกติกาแปลงข้อมูล", outcome: { s: "todo", t: "ยังไม่เริ่ม" }, raw: { s: "todo", t: "ยังไม่เริ่ม" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "พร้อมทดสอบ" } },
@@ -558,18 +623,100 @@
       { module: "Inventory Management", item: "Item Master", sys: "dealer_pro", source: "dealer_pro", table: "raw.ev_item_inventory_master", report: "ใบแจ้งหนี้/ใบกำกับภาษี (ของแถม)" },
       { module: "Inventory Management", item: "Item Master", sys: "zeekr", source: "zeekr_partner", table: "" },
       { module: "General Ledger", item: "GL Segment (Chassis)", sys: "vsm", source: "vsm", table: "public.vsmvehiclemaster" },
-      { module: "General Ledger", item: "GL Segment (Chassis)", sys: "dealer_pro", source: "dealer_pro", table: "" },
+      { module: "General Ledger", item: "GL Segment (Chassis)", sys: "dealer_pro", source: "dealer_pro", table: "raw.chassis_assessment", report: "Excel Upload UI (XMP/XTH)" },
       { module: "General Ledger", item: "GL Segment (Chassis)", sys: "zeekr", source: "zeekr_partner", table: "raw.service_workorder" },
       { module: "General Ledger", item: "GL Segment (Job)", sys: "vsm", source: "vsm", table: "" },
       { module: "General Ledger", item: "GL Segment (Job)", sys: "dealer_pro", source: "dealer_pro", table: "raw.service_history_header", report: "ServiceHistory" },
       { module: "General Ledger", item: "GL Segment (Job)", sys: "zeekr", source: "zeekr_partner", table: "raw.service_workorder" },
-      { module: "Order Management", item: "Sale Order (Mobility)", sys: "vsm", source: "vsm", table: "" },
-      { module: "Order Management", item: "Sale Order (Mobility)", sys: "dealer_pro", source: "dealer_pro", table: "" },
+      { module: "Order Management", item: "Sale Order (Mobility)", sys: "vsm", source: "vsm", table: "public.vsmbooking" },
+      { module: "Order Management", item: "Sale Order (Mobility)", sys: "dealer_pro", source: "dealer_pro", table: "raw.vehicle_sales", report: "VehicleSale (XMP) · XTH TBD" },
       { module: "Order Management", item: "Sale Order (Mobility)", sys: "zeekr", source: "zeekr_partner", table: "raw.service_workorder" },
       { module: "Order Management", item: "Sale Order (Mobility)", sys: "zeekr", source: "zeekr_partner", table: "raw.service_settlement" },
       { module: "Account Receivables", item: "Deposit (Vehicle Booking)", sys: "vsm", source: "vsm", table: "public.vsmbooking" },
-      { module: "Account Receivables", item: "Deposit (Vehicle Booking)", sys: "dealer_pro", source: "dealer_pro", table: "" },
+      { module: "Account Receivables", item: "Deposit (Vehicle Booking)", sys: "dealer_pro", source: "dealer_pro", table: "raw.vat_report", report: "VAT Report / gl_type (XMP)" },
       { module: "Account Receivables", item: "Deposit (Vehicle Booking)", sys: "zeekr", source: "zeekr_partner", table: "", empty: "ไม่ใช้" }
+    ];
+
+    /* Data Integration Mapping Summary — baseline rows (count = 20) */
+    const MAPPING_SECTIONS = [
+      {
+        id: "customer",
+        title: "1. Customer Master",
+        cols: ["Process", "Brand", "Source System", "Source Table", "Status", "Remark"],
+        rows: [
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmcustomer", status: "wait", statusLabel: "รอ Mapping", remark: "" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "done", statusLabel: "เรียบร้อย", remark: "" },
+          { process: "Sales", brand: "XTH", source: "Initial Data", table: "raw.debtor_report", status: "confirm", statusLabel: "รอยืนยัน", remark: "พิจารณาใช้แนวทางเดียวกับ XMP และ Dealer อื่น" },
+          { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_*", status: "wait", statusLabel: "รอ Mapping", remark: "" },
+          { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "wait", statusLabel: "รอ Mapping", remark: "ต้องยืนยันผู้รับผิดชอบและเงื่อนไขการนำข้อมูลขึ้น โดยไม่รวม Dummy" },
+          { process: "After Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
+        ],
+        extra: "Additional Requirement: <code>cust_tax_item</code> ต้องการ List / Record ID เพื่อใช้ Mapping ตอนส่งข้อมูล"
+      },
+      {
+        id: "item",
+        title: "2. Item Master",
+        cols: ["Brand", "Source System", "Source Table", "Status", "Remark"],
+        rows: [
+          { brand: "ZMP", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "" },
+          { brand: "XMP", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "" },
+          { brand: "XTH", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "" }
+        ]
+      },
+      {
+        id: "seg_job",
+        title: "3. Segment Job",
+        cols: ["Process", "Brand", "Source System", "Source Table", "Status", "Remark"],
+        rows: [
+          { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_*", status: "wait", statusLabel: "รอ Mapping", remark: "" },
+          { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "done", statusLabel: "เรียบร้อย", remark: "" },
+          { process: "After Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
+        ]
+      },
+      {
+        id: "seg_chassis",
+        title: "4. Segment Chassis",
+        cols: ["Process", "Brand", "Source System", "Source Table", "Status", "Remark"],
+        rows: [
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmvehiclemaster", status: "wait", statusLabel: "รอ Mapping", remark: "brandId = 46" },
+          { process: "Sales", brand: "XTH / XMP", source: "Excel Upload UI", table: "raw.chassis_assessment", status: "wait", statusLabel: "รอ Mapping", remark: "ใช้ Excel Upload UI และ Raw Table ร่วมกัน" },
+          { process: "After Sales", brand: "ZMP", source: "VSM", table: "public.vsmvehiclemaster", status: "wait", statusLabel: "รอ Mapping", remark: "brandId = 46" },
+          { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "wait", statusLabel: "รอ Mapping", remark: "" },
+          { process: "After Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
+        ]
+      },
+      {
+        id: "sales_order",
+        title: "5. Sales Order",
+        cols: ["Brand", "Source System", "Source Table", "Status", "Remark"],
+        rows: [
+          { brand: "ZMP", source: "VSM", table: "public.vsmbooking", status: "wait", statusLabel: "รอ Mapping", remark: "brandId = 46" },
+          { brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "wait", statusLabel: "รอ Mapping", remark: "" },
+          { brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "รอยืนยัน Source" }
+        ]
+      },
+      {
+        id: "vehicle_booking",
+        title: "6. Vehicle Booking",
+        cols: ["Brand", "Source System", "Source Table", "Status", "Remark"],
+        rows: [
+          { brand: "ZMP", source: "VSM", table: "public.vsmbooking", status: "wait", statusLabel: "รอ Mapping", remark: "brandId = 46" },
+          { brand: "XMP", source: "Dealer Pro", table: "raw.vat_report / gl_type", status: "wait", statusLabel: "รอ Mapping", remark: "" },
+          { brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
+        ]
+      }
+    ];
+
+    const MAPPING_PENDING = [
+      { prio: "High", item: "Customer Master – cust_tax_item", action: "จัดทำ List / Record ID สำหรับ Mapping" },
+      { prio: "High", item: "Customer Master – ZMP Sales", action: "Mapping vsmcustomer" },
+      { prio: "High", item: "Customer Master – XMP After Sales", action: "ยืนยัน Dummy Exclusion และผู้รับผิดชอบ" },
+      { prio: "High", item: "Segment Chassis – ZMP", action: "Mapping vsmvehiclemaster (brandId = 46)" },
+      { prio: "High", item: "Segment Chassis – XTH/XMP", action: "Mapping Excel Upload → Raw" },
+      { prio: "High", item: "Sales Order", action: "Mapping Source ของทั้ง ZMP/XMP/XTH" },
+      { prio: "Medium", item: "Vehicle Booking", action: "Mapping ZMP และ XMP" },
+      { prio: "Medium", item: "Segment Job – ZMP", action: "Mapping Zeekr Partner" },
+      { prio: "Medium", item: "Customer Master – XTH", action: "ยืนยันว่าจะใช้ raw.debtor_report หรือไม่" }
     ];
 
     const VALID_TABS = ["all", "vsm", "dealer_pro", "zeekr"];
@@ -862,7 +1009,67 @@
       document.getElementById("sourceMapBody").innerHTML = html;
     }
 
-    function render() { renderTopBar(); renderTabs(); renderDiagram(); renderSourceTable(); renderBoards(); }
+    function statusPill(status, label) {
+      const cls = status === "done" ? "st-done"
+        : status === "confirm" ? "st-confirm"
+        : status === "na" ? "st-na"
+        : "st-wait";
+      return `<span class="status-pill ${cls}">${esc(label)}</span>`;
+    }
+
+    function renderMappingSummary() {
+      const allRows = MAPPING_SECTIONS.flatMap(s => s.rows);
+      const nDone = allRows.filter(r => r.status === "done").length;
+      const nWait = allRows.filter(r => r.status === "wait" || r.status === "confirm").length;
+      const nNa = allRows.filter(r => r.status === "na").length;
+      const nAll = allRows.length;
+
+      document.getElementById("mappingStats").innerHTML = `
+        <div class="map-stat"><div class="map-stat-n" style="color:#15803d">${nDone}</div><div class="map-stat-l">เรียบร้อย</div></div>
+        <div class="map-stat"><div class="map-stat-n" style="color:#b45309">${nWait}</div><div class="map-stat-l">รอ Mapping / ยืนยัน</div></div>
+        <div class="map-stat"><div class="map-stat-n" style="color:#64748b">${nNa}</div><div class="map-stat-l">ไม่มี Source / ไม่เกี่ยวข้อง</div></div>
+        <div class="map-stat"><div class="map-stat-n">${nAll}</div><div class="map-stat-l">รายการทั้งหมด</div></div>
+      `;
+
+      let html = "";
+      for (const sec of MAPPING_SECTIONS) {
+        const hasProcess = sec.cols.includes("Process");
+        html += `<div class="map-section-title">${esc(sec.title)}</div>`;
+        if (sec.extra) html += `<p class="map-note" style="margin:0 0 8px">${sec.extra}</p>`;
+        html += `<div class="map-scroll"><table class="map-table"><thead><tr>`;
+        for (const c of sec.cols) html += `<th>${esc(c)}</th>`;
+        html += `</tr></thead><tbody>`;
+        for (const r of sec.rows) {
+          html += `<tr>`;
+          if (hasProcess) html += `<td>${esc(r.process || "")}</td>`;
+          html += `<td><strong>${esc(r.brand)}</strong></td>`;
+          html += `<td>${esc(r.source)}</td>`;
+          html += `<td>${r.table && r.table !== "—" ? `<code>${esc(r.table)}</code>` : `<span class="map-empty">—</span>`}</td>`;
+          html += `<td>${statusPill(r.status, r.statusLabel)}</td>`;
+          html += `<td>${esc(r.remark || "")}</td>`;
+          html += `</tr>`;
+        }
+        html += `</tbody></table></div>`;
+      }
+      document.getElementById("mappingTables").innerHTML = html;
+
+      document.getElementById("mappingPendingBody").innerHTML = MAPPING_PENDING.map(p => `
+        <tr>
+          <td class="${p.prio === "High" ? "prio-high" : "prio-med"}">${esc(p.prio)}</td>
+          <td>${esc(p.item)}</td>
+          <td>${esc(p.action)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function render() {
+      renderTopBar();
+      renderTabs();
+      renderDiagram();
+      renderSourceTable();
+      renderBoards();
+      renderMappingSummary();
+    }
     render();
   </script>
 </body>
