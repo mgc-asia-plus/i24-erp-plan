@@ -317,6 +317,15 @@
     .map-note { margin: 0 0 12px; font-size: 13px; color: #475569; }
     .map-scroll { width: 100%; overflow-x: auto; }
     .map-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; border-left: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; }
+    .map-table.is-mapping { table-layout: fixed; min-width: 900px; }
+    .map-table.is-mapping th,
+    .map-table.is-mapping td { overflow-wrap: anywhere; word-break: break-word; }
+    .map-table.is-mapping col.c-process { width: 10%; }
+    .map-table.is-mapping col.c-brand   { width: 10%; }
+    .map-table.is-mapping col.c-source  { width: 20%; }
+    .map-table.is-mapping col.c-table   { width: 20%; }
+    .map-table.is-mapping col.c-status  { width: 10%; }
+    .map-table.is-mapping col.c-remark  { width: 30%; }
     .map-table th {
       text-align: left;
       background: #f8fafc;
@@ -419,7 +428,7 @@
         <h1>ภาพรวมความคืบหน้าการเชื่อมข้อมูล 3 ระบบเข้า NetSuite</h1>
         <p class="hero-sub">เลือกแท็บด้านล่างเพื่อดูความคืบหน้าเฉพาะระบบ หรือดูภาพรวมทั้งหมดพร้อมกัน</p>
       </div>
-      <div class="date-badge">อัปเดต: 2 ธ.ค. 2026</div>
+      <div class="date-badge">อัปเดต: 3 ธ.ค. 2026</div>
     </header>
 
     <!-- Prominent Top Tab Bar -->
@@ -498,9 +507,9 @@
     <section class="card map-card">
       <h2 class="card-title">
         <span>ทดสอบ API · Master 4 เส้น</span>
-        <span style="font-size:12px;font-weight:600;color:#475569;">sandbox GET · POST · PUT</span>
+        <span style="font-size:12px;font-weight:600;color:#475569;">sandbox GET · POST · PUT · ยิงจริงแล้ว</span>
       </h2>
-      <p class="map-note">ยิงผ่าน Postman collection <code>ERP</code> หรือ <code>go run ./cmd/nsprobe</code> · spec 6 Vehicle Booking (<code>script=876</code>) และ spec 7 Sales Order (<code>script=875</code>) ได้ไฟล์แล้ว อยู่นอกชุด master</p>
+      <p class="map-note">สถานะ: <strong>มี unit test + ยิง sandbox แล้ว</strong> (Postman <code>ERP</code> / <code>go run ./cmd/nsprobe</code> / <code>go test</code> ฝั่ง integration mock) · Vehicle Booking (<code>script=876</code>) และ Sales Order (<code>script=875</code>) ได้ไฟล์แล้ว อยู่นอกชุด master — ยังไม่ถือว่าปิดทดสอบยิงจริง</p>
       <div class="map-scroll">
         <table class="map-table">
           <thead>
@@ -510,6 +519,7 @@
               <th>script</th>
               <th>คีย์ GET</th>
               <th>วิธีทดสอบ</th>
+              <th>Status</th>
             </tr>
           </thead>
           <tbody>
@@ -518,32 +528,142 @@
               <td><code>customer</code></td>
               <td><code>848</code></td>
               <td>Tax ID + Branch</td>
-              <td>Postman · Customer · <code>nsprobe --customer-key</code></td>
+              <td>Postman · Customer · <code>nsprobe --customer-key</code> · <code>integration/customer</code></td>
+              <td><span class="status-pill st-done">ยิงแล้ว</span></td>
             </tr>
             <tr>
               <td>2. Item Master</td>
               <td><code>item</code></td>
               <td><code>852</code></td>
               <td><code>item_code</code></td>
-              <td>Postman · Item · <code>nsprobe --item-code</code></td>
+              <td>Postman · Item · <code>nsprobe --item-code</code> · <code>integration/item</code></td>
+              <td><span class="status-pill st-done">ยิงแล้ว</span></td>
             </tr>
             <tr>
               <td>3. GL Segment (Chassis)</td>
               <td><code>cseg_gl_chassisno</code></td>
               <td><code>849</code></td>
               <td><code>name</code> = เลขตัวถัง</td>
-              <td>Postman · Chassis · <code>ns.sync</code> chassis</td>
+              <td>Postman · Chassis · <code>ns.sync</code> chassis · <code>integration/chassis</code></td>
+              <td><span class="status-pill st-done">ยิงแล้ว</span></td>
             </tr>
             <tr>
               <td>4. GL Segment (Job)</td>
               <td><code>cseg_gl_jobno</code></td>
               <td><code>853</code></td>
               <td><code>name</code> = {subsidiary}-{job}</td>
-              <td>Postman · Job · <code>ns.sync</code> job</td>
+              <td>Postman · Job · <code>ns.sync</code> job · <code>integration/job</code></td>
+              <td><span class="status-pill st-done">ยิงแล้ว</span></td>
             </tr>
           </tbody>
         </table>
       </div>
+    </section>
+
+    <!-- AI work order · remaining mapping -->
+    <section class="card map-card" id="aiWorkOrder">
+      <h2 class="card-title">
+        <span>ลำดับงานที่เหลือ · สำหรับ AI</span>
+        <span style="font-size:12px;font-weight:600;color:#475569;">วันนี้ทำต่อ · ทำทีละ task ตามลำดับ · อย่าข้าม gate ที่รอคนยืนยัน</span>
+      </h2>
+      <p class="map-note">หลักการ: Master / Segment ที่ API ยิงได้แล้ว → ปิด Mapping ตาม Source · Transaction (SO / Booking) แยก entity แม้ ZMP ใช้ <code>vsmbooking</code> ร่วม · งานที่ต้องยืนยันจากธุรกิจทำเป็น gate ไม่ให้ AI เดาเงื่อนไข</p>
+      <div class="map-scroll">
+        <table class="map-table">
+          <thead>
+            <tr>
+              <th style="width:8%">Seq</th>
+              <th style="width:10%">Priority</th>
+              <th style="width:18%">Task</th>
+              <th style="width:12%">Owner type</th>
+              <th style="width:32%">AI ทำอะไร</th>
+              <th style="width:20%">Done when</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1</strong></td>
+              <td class="prio-high">P0</td>
+              <td>Customer · <code>cust_tax_item</code></td>
+              <td>AI + List seed</td>
+              <td>หา/สร้าง List Value + Record ID ของ tax item ที่ Customer payload ต้อง map · อัปเดต docs/seed ให้ส่งได้</td>
+              <td>มี List/Record ID ที่อ้างใน mapping ได้</td>
+            </tr>
+            <tr>
+              <td><strong>2</strong></td>
+              <td class="prio-high">P0</td>
+              <td>Customer · ZMP Sales</td>
+              <td>AI</td>
+              <td>Mapping <code>public.vsmcustomer</code> → Customer Master (ZMP) · ต่อ transform/scope ที่มีอยู่ · อย่าปน After Sales</td>
+              <td>transform + test ผ่านสำหรับ ZMP Sales</td>
+            </tr>
+            <tr>
+              <td><strong>3</strong></td>
+              <td class="prio-high">P0</td>
+              <td>Chassis · ZMP Sales/AS</td>
+              <td>AI</td>
+              <td>Mapping <code>public.vsmvehiclemaster</code> กรอง <code>brandId = 46</code> ทั้ง Sales และ After Sales (แยก process ตามตาราง)</td>
+              <td>chassis transform ZMP + test</td>
+            </tr>
+            <tr>
+              <td><strong>4</strong></td>
+              <td class="prio-high">P0</td>
+              <td>Chassis · XMP/XTH Sales</td>
+              <td>AI</td>
+              <td>Mapping Excel Upload → <code>raw.chassis_assessment</code> → Segment Chassis (ปิด mapping ที่ยังรอ)</td>
+              <td>assessment → chassis mapping ครบ + test</td>
+            </tr>
+            <tr>
+              <td><strong>5</strong></td>
+              <td class="prio-high">P0 · Gate</td>
+              <td>Customer · XMP After Sales</td>
+              <td>คนยืนยัน → AI</td>
+              <td>รอ Dummy Exclusion + ผู้รับผิดชอบ · หลังยืนยันค่อย map <code>raw.service_history_header</code> (ไม่รวม Dummy)</td>
+              <td>มีกติกา Dummy + mapping ผ่าน</td>
+            </tr>
+            <tr>
+              <td><strong>6</strong></td>
+              <td class="prio-high">P0</td>
+              <td>Chassis · XMP After Sales</td>
+              <td>AI</td>
+              <td>Mapping chassis จาก <code>raw.service_history_header</code> (VIN/เลขตัวถัง) แยกจาก Job</td>
+              <td>aftersales chassis XMP + test</td>
+            </tr>
+            <tr>
+              <td><strong>7</strong></td>
+              <td class="prio-med">P1</td>
+              <td>Sales Order · ZMP/XMP/XTH</td>
+              <td>AI (+ XTH source gate)</td>
+              <td>Mapping แยก brand: ZMP=<code>vsmbooking</code>, XMP=<code>vehicle_sales</code>, XTH=TBD · <strong>ห้ามรวมกับ Vehicle Booking</strong></td>
+              <td>SO mapping ต่อ brand + test (XTH รอ source)</td>
+            </tr>
+            <tr>
+              <td><strong>8</strong></td>
+              <td class="prio-med">P1</td>
+              <td>Vehicle Booking · ZMP/XMP</td>
+              <td>AI</td>
+              <td>Mapping แยกจาก SO: ZMP=<code>vsmbooking</code> (เงื่อนไข booking), XMP=<code>vat_report/gl_type</code></td>
+              <td>booking mapping + test</td>
+            </tr>
+            <tr>
+              <td><strong>9</strong></td>
+              <td class="prio-med">P2</td>
+              <td>Segment Job · ZMP</td>
+              <td>AI</td>
+              <td>Mapping Zeekr Partner <code>raw.service_*</code> → Job segment</td>
+              <td>job ZMP mapping + test</td>
+            </tr>
+            <tr>
+              <td><strong>10</strong></td>
+              <td class="prio-med">P2 · Gate</td>
+              <td>Customer · XTH Sales</td>
+              <td>คนยืนยัน → AI</td>
+              <td>ยืนยันใช้ <code>raw.debtor_report</code> หรือแนวทางเดียวกับ XMP · หลังยืนยันค่อย map</td>
+              <td>แหล่ง XTH ล็อก + mapping</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="map-note" style="margin-top:12px;margin-bottom:0;">แนะนำรอบวันนี้: ทำ <strong>Seq 1 → 4</strong> ให้จบก่อน (ไม่ติด gate) · Seq 5/10 รอคน · Seq 7–8 อย่าเริ่มรวม mapping เป็นชุดเดียว</p>
     </section>
 
     <!-- System Subway Boards -->
@@ -645,12 +765,12 @@
       { module: "Account Receivables", item: "Deposit (Vehicle Booking)", sys: "zeekr", source: "zeekr_partner", table: "", empty: "ไม่ใช้" }
     ];
 
-    /* Data Integration Mapping Summary — baseline rows (count = 20) */
+    /* Data Integration Mapping Summary — ทุกตารางใช้คอลัมน์เดียวกัน */
+    const MAPPING_COLS = ["Process", "Brand", "Source System", "Source Table", "Status", "Remark"];
     const MAPPING_SECTIONS = [
       {
         id: "customer",
         title: "1. Customer Master",
-        cols: ["Process", "Brand", "Source System", "Source Table", "Status", "Remark"],
         rows: [
           { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmcustomer", status: "wait", statusLabel: "รอ Mapping", remark: "" },
           { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "done", statusLabel: "เรียบร้อย", remark: "" },
@@ -664,17 +784,15 @@
       {
         id: "item",
         title: "2. Item Master",
-        cols: ["Brand", "Source System", "Source Table", "Status", "Remark"],
         rows: [
-          { brand: "ZMP", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "" },
-          { brand: "XMP", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "" },
-          { brand: "XTH", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "" }
+          { process: "Sales / After Sales", brand: "ZMP", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "" },
+          { process: "Sales / After Sales", brand: "XMP", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "" },
+          { process: "Sales / After Sales", brand: "XTH", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "" }
         ]
       },
       {
         id: "seg_job",
         title: "3. Segment Job",
-        cols: ["Process", "Brand", "Source System", "Source Table", "Status", "Remark"],
         rows: [
           { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_*", status: "wait", statusLabel: "รอ Mapping", remark: "" },
           { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "done", statusLabel: "เรียบร้อย", remark: "" },
@@ -684,7 +802,6 @@
       {
         id: "seg_chassis",
         title: "4. Segment Chassis",
-        cols: ["Process", "Brand", "Source System", "Source Table", "Status", "Remark"],
         rows: [
           { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmvehiclemaster", status: "wait", statusLabel: "รอ Mapping", remark: "brandId = 46" },
           { process: "Sales", brand: "XTH / XMP", source: "Excel Upload UI", table: "raw.chassis_assessment", status: "wait", statusLabel: "รอ Mapping", remark: "ใช้ Excel Upload UI และ Raw Table ร่วมกัน" },
@@ -696,21 +813,19 @@
       {
         id: "sales_order",
         title: "5. Sales Order",
-        cols: ["Brand", "Source System", "Source Table", "Status", "Remark"],
         rows: [
-          { brand: "ZMP", source: "VSM", table: "public.vsmbooking", status: "wait", statusLabel: "รอ Mapping", remark: "brandId = 46" },
-          { brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "wait", statusLabel: "รอ Mapping", remark: "" },
-          { brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "รอยืนยัน Source" }
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmbooking", status: "wait", statusLabel: "รอ Mapping", remark: "brandId = 46" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "wait", statusLabel: "รอ Mapping", remark: "" },
+          { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "รอยืนยัน Source" }
         ]
       },
       {
         id: "vehicle_booking",
         title: "6. Vehicle Booking",
-        cols: ["Brand", "Source System", "Source Table", "Status", "Remark"],
         rows: [
-          { brand: "ZMP", source: "VSM", table: "public.vsmbooking", status: "wait", statusLabel: "รอ Mapping", remark: "brandId = 46" },
-          { brand: "XMP", source: "Dealer Pro", table: "raw.vat_report / gl_type", status: "wait", statusLabel: "รอ Mapping", remark: "" },
-          { brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmbooking", status: "wait", statusLabel: "รอ Mapping", remark: "brandId = 46" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vat_report / gl_type", status: "wait", statusLabel: "รอ Mapping", remark: "" },
+          { process: "Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
         ]
       }
     ];
@@ -1041,15 +1156,19 @@
 
       let html = "";
       for (const sec of MAPPING_SECTIONS) {
-        const hasProcess = sec.cols.includes("Process");
         html += `<div class="map-section-title">${esc(sec.title)}</div>`;
         if (sec.extra) html += `<p class="map-note" style="margin:0 0 8px">${sec.extra}</p>`;
-        html += `<div class="map-scroll"><table class="map-table"><thead><tr>`;
-        for (const c of sec.cols) html += `<th>${esc(c)}</th>`;
+        html += `<div class="map-scroll"><table class="map-table is-mapping">
+          <colgroup>
+            <col class="c-process" /><col class="c-brand" /><col class="c-source" />
+            <col class="c-table" /><col class="c-status" /><col class="c-remark" />
+          </colgroup>
+          <thead><tr>`;
+        for (const c of MAPPING_COLS) html += `<th>${esc(c)}</th>`;
         html += `</tr></thead><tbody>`;
         for (const r of sec.rows) {
           html += `<tr>`;
-          if (hasProcess) html += `<td>${esc(r.process || "")}</td>`;
+          html += `<td>${esc(r.process || "")}</td>`;
           html += `<td><strong>${esc(r.brand)}</strong></td>`;
           html += `<td>${esc(r.source)}</td>`;
           html += `<td>${r.table && r.table !== "—" ? `<code>${esc(r.table)}</code>` : `<span class="map-empty">—</span>`}</td>`;
