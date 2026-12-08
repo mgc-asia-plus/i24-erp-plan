@@ -615,10 +615,10 @@
             <tr>
               <td><strong>3</strong></td>
               <td class="prio-high">P0</td>
-              <td>Chassis · ZMP Sales/AS</td>
+              <td>Chassis · ZMP Sales</td>
               <td>AI</td>
-              <td>Mapping <code>public.vsmvehiclemaster</code> กรอง <code>companyId = 17</code> ทั้ง Sales และ After Sales (แยก process ตามตาราง)</td>
-              <td>chassis transform ZMP + test</td>
+              <td>ปิดแล้ว: <code>internal/transform/chassis</code> อ่าน <code>public.vsmvehiclemaster</code> ที่ <code>companyid = 17</code> · scope ตาม <code>retaildate</code>/<code>bookingdate</code> · After Sales ไม่ส่ง Chassis segment</td>
+              <td>ผ่านแล้ว · unit test</td>
             </tr>
             <tr>
               <td><strong>4</strong></td>
@@ -638,14 +638,6 @@
             </tr>
             <tr>
               <td><strong>6</strong></td>
-              <td class="prio-high">P0</td>
-              <td>Chassis · XMP After Sales</td>
-              <td>AI</td>
-              <td>Mapping chassis จาก <code>raw.service_history_header</code> (VIN/เลขตัวถัง) แยกจาก Job</td>
-              <td>aftersales chassis XMP + test</td>
-            </tr>
-            <tr>
-              <td><strong>7</strong></td>
               <td class="prio-med">P1</td>
               <td>Sales Order · ZMP/XMP/XTH</td>
               <td>AI (+ XTH source gate)</td>
@@ -653,7 +645,7 @@
               <td>SO mapping ต่อ brand + test (XTH รอ source)</td>
             </tr>
             <tr>
-              <td><strong>8</strong></td>
+              <td><strong>7</strong></td>
               <td class="prio-med">P1</td>
               <td>Vehicle Booking · ZMP/XMP</td>
               <td>AI</td>
@@ -661,15 +653,15 @@
               <td>booking mapping + test</td>
             </tr>
             <tr>
-              <td><strong>9</strong></td>
+              <td><strong>8</strong></td>
               <td class="prio-med">P2</td>
               <td>Segment Job · ZMP</td>
               <td>AI</td>
-              <td>Mapping Zeekr Partner <code>raw.service_*</code> → Job segment</td>
-              <td>job ZMP mapping + test</td>
+              <td>ปิดแล้ว: <code>raw.service_workorder</code> → Job · ชื่อ <code>ZMP-{service_proxy_code}</code> · subsidiary 7 · VIN เป็น external chassis · <code>service_repair</code> / <code>service_settlement</code> ไม่สร้าง Job</td>
+              <td>ผ่านแล้ว · unit test · ยังไม่รันกับข้อมูลจริง</td>
             </tr>
             <tr>
-              <td><strong>10</strong></td>
+              <td><strong>9</strong></td>
               <td class="prio-med">P2 · Gate</td>
               <td>Customer · XTH Sales</td>
               <td>คนยืนยัน → AI</td>
@@ -679,7 +671,7 @@
           </tbody>
         </table>
       </div>
-      <p class="map-note" style="margin-top:12px;margin-bottom:0;">แนะนำรอบวันนี้: ทำ <strong>Seq 1 → 4</strong> ให้จบก่อน (ไม่ติด gate) · Seq 5/10 รอคน · Seq 7–8 อย่าเริ่มรวม mapping เป็นชุดเดียว</p>
+      <p class="map-note" style="margin-top:12px;margin-bottom:0;">แนะนำรอบวันนี้: ทำ <strong>Seq 1 → 4</strong> ให้จบก่อน (ไม่ติด gate) · Seq 5/9 รอคน · Seq 6–7 อย่าเริ่มรวม mapping เป็นชุดเดียว · Chassis After Sales ไม่ส่ง ข้อมูลตัวถังไปกับ Segment Job</p>
     </section>
 
     <!-- System Subway Boards -->
@@ -722,14 +714,14 @@
         name: "2. ระบบ DealerPro / XTH",
         tabName: "2. DealerPro / XTH",
         shortDesc: "ระบบหน้าร้านดีลเลอร์และไฟล์นำเข้าผ่านหน้าเว็บ",
-        summaryBadge: "ครบ 2/7 เรื่อง",
-        pct: 33,
+        summaryBadge: "ครบ 4/7 เรื่อง",
+        pct: 57,
         color: "#0284c7",
         items: {
           customer:   { hint: "ครบทั้ง 3 ขั้นตอนแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           item:       { hint: "ครบทั้ง 3 ขั้นตอนแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           chassis:    { hint: "Excel Upload UI → raw.chassis_assessment (XMP/XTH) · แมปแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "มี Upload / Raw แล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
-          job:        { hint: "ได้ไฟล์และกติกาครบแล้ว รอเขียนตัวแปลง", outcome: { s: "doing", t: "รอเขียนตัวแปลง" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "doing", t: "ได้กติกาแล้ว" }, integ: { s: "doing", t: "ระบบรอรับพร้อม" } },
+          job:        { hint: "XMP: service_history_header → XMP-{repair_order_number} · subsidiary 9 · XTH ไม่มีงานซ่อม", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           booking:    { hint: "มีหน้าอัปโหลดเบื้องต้น รอกติกาแปลงข้อมูล · ยิง sandbox แล้วบางเมธอด", outcome: { s: "doing", t: "รอกติกาแปลง" }, raw: { s: "doing", t: "มีบางส่วน" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
           salesorder: { hint: "รอสรุปแหล่งไฟล์และกติกาแปลงข้อมูล · ยิง sandbox แล้วบางเมธอด", outcome: { s: "todo", t: "ยังไม่เริ่มแปลง" }, raw: { s: "todo", t: "ยังไม่เริ่ม" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
           unknown7:   { hint: "คาดว่าเป็นใบแจ้งหนี้/ลดหนี้ (รอสเปก)", outcome: { s: "unknown", t: "รอสรุปสเปก #7" }, raw: { s: "unknown", t: "รอสรุป" }, tf: { s: "unknown", t: "รอสรุป" }, integ: { s: "unknown", t: "รอสรุป" } }
@@ -740,14 +732,14 @@
         name: "3. ระบบ Zeekr Partner",
         tabName: "3. Zeekr Partner",
         shortDesc: "เชื่อม API ศูนย์บริการ Zeekr โดยตรง (ดึงเข้า Pre-Prod แล้ว)",
-        summaryBadge: "ดึงดิบแล้ว · กำลังต่อยอด",
-        pct: 19,
+        summaryBadge: "งานซ่อมแปลงแล้ว · 1/7",
+        pct: 29,
         color: "#d97706",
         items: {
           customer:   { hint: "มีชื่อ/เบอร์ผู้ส่ง แต่ขาดเลขผู้เสียภาษี", outcome: { s: "doing", t: "ข้อมูลยังไม่ครบ" }, raw: { s: "doing", t: "มีบางส่วน" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "ระบบรอรับพร้อม" } },
           item:       { hint: "API ชุดปัจจุบันยังไม่ส่งรายการอะไหล่", outcome: { s: "todo", t: "ไม่มีข้อมูลของแถม" }, raw: { s: "todo", t: "ยังไม่มี" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "ระบบรอรับพร้อม" } },
-          chassis:    { hint: "ดึงเลขตัวถัง (VIN) มาเก็บครบทุกใบงานแล้ว", outcome: { s: "doing", t: "รอสรุปส่งต่อ" }, raw: { s: "doing", t: "มีเลข VIN แล้ว" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "ระบบรอรับพร้อม" } },
-          job:        { hint: "พร้อมทำต่อทันที: ดึงจริง + ได้กติกา ZMP แล้ว", outcome: { s: "doing", t: "ตัวต่อไปที่ทำต่อได้" }, raw: { s: "done", t: "ดึงเข้า Pre-Prod แล้ว" }, tf: { s: "doing", t: "ล็อกกติกา ZMP แล้ว" }, integ: { s: "doing", t: "ระบบรอรับพร้อม" } },
+          chassis:    { hint: "ไม่ส่ง Chassis segment · เลขตัวถังไปกับ Segment Job", outcome: { s: "na", t: "ไม่ส่ง" }, raw: { s: "done", t: "มี VIN ในใบงาน" }, tf: { s: "na", t: "ไม่แปลงแยก" }, integ: { s: "na", t: "ไม่ส่ง" } },
+          job:        { hint: "ZMP: service_workorder → Job ZMP-{รหัสงาน} · subsidiary 7 · repair/settlement ไม่สร้าง Job", outcome: { s: "done", t: "แปลงแล้ว" }, raw: { s: "done", t: "ดึงเข้า Pre-Prod แล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           booking:    { hint: "เป็นระบบงานซ่อม ไม่มีใบจองรถ", outcome: { s: "na", t: "ไม่ใช้ในระบบนี้" }, raw: { s: "na", t: "ไม่ใช้" }, tf: { s: "na", t: "—" }, integ: { s: "na", t: "—" } },
           salesorder: { hint: "มีหัวงานและใบสรุปยอดค่าบริการใน Pre-Prod แล้ว · ยิง sandbox แล้วบางเมธอด", outcome: { s: "doing", t: "รอกติกาเชื่อม" }, raw: { s: "doing", t: "มีหัวงาน+ใบสรุป" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
           unknown7:   { hint: "มีใบสรุปค่าบริการรอไว้ รอเช็กสเปก #7", outcome: { s: "unknown", t: "รอสรุปสเปก #7" }, raw: { s: "doing", t: "มีใบสรุปรอไว้" }, tf: { s: "unknown", t: "รอสรุป" }, integ: { s: "unknown", t: "รอสรุป" } }
@@ -770,7 +762,7 @@
       { module: "General Ledger", item: "GL Segment (Chassis)", sys: "vsm", source: "vsm", table: "public.vsmvehiclemaster", report: "ZMP · companyId = 17" },
       { module: "General Ledger", item: "GL Segment (Chassis)", sys: "dealer_pro", source: "dealer_pro", table: "raw.chassis_assessment", report: "XTH · subsidiary 8 · New Car · Available" },
       { module: "General Ledger", item: "GL Segment (Chassis)", sys: "dealer_pro", source: "dealer_pro", table: "raw.vehicle_sales", report: "XMP · subsidiary 9 · Sold" },
-      { module: "General Ledger", item: "GL Segment (Chassis)", sys: "zeekr", source: "zeekr_partner", table: "raw.service_workorder" },
+      { module: "General Ledger", item: "GL Segment (Chassis)", sys: "zeekr", source: "zeekr_partner", table: "", empty: "ไม่ส่ง", report: "ตัวถังไปกับ Segment Job" },
       { module: "General Ledger", item: "GL Segment (Job)", sys: "vsm", source: "vsm", table: "" },
       { module: "General Ledger", item: "GL Segment (Job)", sys: "dealer_pro", source: "dealer_pro", table: "raw.service_history_header", report: "ServiceHistory" },
       { module: "General Ledger", item: "GL Segment (Job)", sys: "zeekr", source: "zeekr_partner", table: "raw.service_workorder" },
@@ -816,17 +808,17 @@
         id: "item",
         title: "2. Item Master",
         rows: [
-          { process: "Sales / After Sales", brand: "ZMP", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "" },
-          { process: "Sales / After Sales", brand: "XMP", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "" },
-          { process: "Sales / After Sales", brand: "XTH", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "" }
+          { process: "Sales / After Sales", brand: "ZMP", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "subsidiary 7 · รวมตาม item_name_number · รหัส serialized จาก brand+model+submodel" },
+          { process: "Sales / After Sales", brand: "XMP", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "subsidiary 9 · แถวคู่กับ XTH รวมเป็น item เดียว" },
+          { process: "Sales / After Sales", brand: "XTH", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "subsidiary 8 · แถวคู่กับ XMP รวมเป็น item เดียว" }
         ]
       },
       {
         id: "seg_job",
         title: "3. Segment Job",
         rows: [
-          { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_*", status: "wait", statusLabel: "รอ Mapping", remark: "" },
-          { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "done", statusLabel: "เรียบร้อย", remark: "" },
+          { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_workorder", status: "done", statusLabel: "เรียบร้อย", remark: "ชื่อ ZMP-{service_proxy_code} · subsidiary 7 · VIN = external chassis · repair/settlement ไม่สร้าง Job" },
+          { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "done", statusLabel: "เรียบร้อย", remark: "ชื่อ XMP-{repair_order_number} · dealer 001 → subsidiary 9 · VIN = external chassis · dept ขึ้นต้น BP = Body & Paint ที่เหลือ General" },
           { process: "After Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
         ]
       },
@@ -834,13 +826,11 @@
         id: "seg_chassis",
         title: "4. Segment Chassis",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmvehiclemaster", status: "wait", statusLabel: "รอ Mapping", remark: "companyId = 17" },
-          { process: "Sales", brand: "XTH", source: "Excel Upload UI", table: "raw.chassis_assessment", status: "done", statusLabel: "เรียบร้อย", remark: "subsidiary 8 · vehicle_type New Car · vehicle_status Available" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "done", statusLabel: "เรียบร้อย", remark: "มีอยู่แล้ว: Sold + subsidiary 9 + timestamp · ยังไม่มี: lookup chassis_assessment แบบ XTH แล้ว POST" },
-          { process: "After Sales", brand: "ZMP", source: "VSM", table: "public.vsmvehiclemaster", status: "wait", statusLabel: "รอ Mapping", remark: "companyId = 17" },
-          { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "wait", statusLabel: "รอ Mapping", remark: "" },
-          { process: "After Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
-        ]
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmvehiclemaster", status: "done", statusLabel: "เรียบร้อย", remark: "companyId = 17 · chassis.vsm · scope ตาม retaildate/bookingdate" },
+          { process: "Sales", brand: "XTH", source: "Excel Upload UI", table: "raw.chassis_assessment", status: "done", statusLabel: "เรียบร้อย", remark: "subsidiary 8 · vehicle_type New Car (6) · vehicle_status Available (7)" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "done", statusLabel: "เรียบร้อย", remark: "มีอยู่แล้ว: Sold + subsidiary 9 + timestamp · ยังไม่มี: lookup chassis_assessment แบบ XTH แล้ว POST" }
+        ],
+        extra: "After Sales ไม่ส่ง Chassis segment · ข้อมูลตัวถังไปกับ Segment Job"
       },
       {
         id: "sales_order",
@@ -909,14 +899,13 @@
 
     const MAPPING_PENDING = [
       { prio: "High", item: "Customer Master – cust_tax_item", action: "จัดทำ List / Record ID สำหรับ Mapping" },
-      { prio: "High", item: "Segment Chassis – ZMP", action: "Mapping vsmvehiclemaster (companyId = 17)" },
-      { prio: "High", item: "Segment Chassis – XTH/XMP", action: "ล็อกแล้ว: XTH chassis_assessment subsidiary 8 · New Car · Available · XMP vehicle_sales subsidiary 9 · Sold" },
+      { prio: "High", item: "Segment Chassis – XTH/XMP", action: "ล็อกแล้ว: XTH chassis_assessment subsidiary 8 · New Car · Available · XMP vehicle_sales subsidiary 9 · Sold · After Sales ไม่ส่ง" },
       { prio: "High", item: "Sales Order", action: "XMP สินค้าจาก chassis → list name → staging.item · ZMP อ่าน vsmtranhead คัดด้วย doctype รหัสใบสั่งขายยังไม่ล็อก · XTH ยังไม่ map" },
       { prio: "Medium", item: "AR Invoice / AR Credit Note", action: "Mapping ตาม Source ที่ล็อกแล้ว (§8–9)" },
       { prio: "Medium", item: "Item Fulfillment", action: "โน้ตไว้ · ยังไม่ล็อก Source (draft ตาม SO)" },
       { prio: "Medium", item: "Customer Payment (AR Receipts)", action: "รอดำเนินการ · ยังไม่ล็อก Source" },
       { prio: "Medium", item: "Vehicle Booking", action: "Mapping ZMP และ XMP · sandbox GET+POST สำเร็จ · PUT รอบเช้าติดสคริปต์ 876" },
-      { prio: "Medium", item: "Segment Job – ZMP", action: "Mapping Zeekr Partner" },
+      { prio: "Medium", item: "Segment Job – ZMP", action: "แมปแล้ว: service_workorder → ZMP-{service_proxy_code} · subsidiary 7 · ยังไม่รันกับข้อมูลจริง" },
       { prio: "Medium", item: "Customer Master – XTH", action: "ยืนยันว่าจะใช้ raw.debtor_report หรือไม่" }
     ];
 
@@ -1022,31 +1011,32 @@
           <g class="${clsFor('dealer_pro')}" style="cursor:pointer" data-svg-sys="dealer_pro">
             <path d="M 210 190 L 400 47" fill="none" stroke="#16a34a" stroke-width="2.5"/>
             <path d="M 210 190 L 400 81" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-            <path d="M 210 190 L 400 115" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <path d="M 210 190 L 400 115" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+            <path d="M 210 190 L 400 149" fill="none" stroke="#16a34a" stroke-width="2.5"/>
             <rect x="20" y="154" width="190" height="72" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
             <circle cx="40" cy="178" r="9" fill="#0284c7"/>
             <text x="40" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
             <text x="56" y="182" font-size="14" font-weight="800" fill="#0f172a">DealerPro / XTH</text>
-            <text x="34" y="204" font-size="12" font-weight="700" fill="#0369a1">✓ ครบวงจร 2 เรื่อง</text>
-            <text x="34" y="218" font-size="11" fill="#475569">ลูกค้า · ของแถม (+ ไฟล์งานซ่อม)</text>
+            <text x="34" y="204" font-size="12" font-weight="700" fill="#0369a1">✓ ครบวงจร 4 เรื่อง</text>
+            <text x="34" y="218" font-size="10.5" fill="#475569">ลูกค้า · ของแถม · ตัวถัง · งานซ่อม</text>
           </g>
 
           <!-- Zeekr Group -->
           <g class="${clsFor('zeekr')}" style="cursor:pointer" data-svg-sys="zeekr">
-            <path d="M 210 324 L 400 115" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <path d="M 210 324 L 400 115" fill="none" stroke="#16a34a" stroke-width="2.5"/>
             <path d="M 210 324 L 400 285" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
             <rect x="20" y="288" width="190" height="72" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="2.5"/>
             <circle cx="40" cy="312" r="9" fill="#d97706"/>
             <text x="40" y="316" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">3</text>
             <text x="56" y="316" font-size="14" font-weight="800" fill="#0f172a">Zeekr Partner</text>
-            <text x="34" y="338" font-size="12" font-weight="700" fill="#b45309">◐ ดึงข้อมูลดิบแล้ว</text>
-            <text x="34" y="352" font-size="11" fill="#475569">งานซ่อม · ใบสรุป (กำลังต่อตัวแปลง)</text>
+            <text x="34" y="338" font-size="12" font-weight="700" fill="#166534">✓ งานซ่อมแปลงแล้ว</text>
+            <text x="34" y="352" font-size="11" fill="#475569">ใบสรุปยังรอ Mapping</text>
           </g>
 
           <!-- Center -> Right : one line per topic -->
           <path d="M 860 47 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
           <path d="M 860 81 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-          <path d="M 860 115 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
+          <path d="M 860 115 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
           <path d="M 860 149 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
           <path d="M 860 183 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
           <path d="M 860 217 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
@@ -1064,13 +1054,13 @@
           <text x="412" y="86" font-size="12.5" font-weight="700" fill="#14532d">2. ของแถม / รถยนต์ (Item)</text>
           <text x="848" y="86" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ พร้อมใช้</text>
 
-          <rect x="400" y="100" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-          <text x="412" y="120" font-size="12.5" font-weight="700" fill="#78350f">3. รหัสงานซ่อม (Segment Job)</text>
-          <text x="848" y="120" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ ได้สเปกแล้ว</text>
+          <rect x="400" y="100" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="412" y="120" font-size="12.5" font-weight="700" fill="#14532d">3. รหัสงานซ่อม (Segment Job)</text>
+          <text x="848" y="120" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ พร้อมใช้</text>
 
           <rect x="400" y="134" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
           <text x="412" y="154" font-size="12.5" font-weight="700" fill="#14532d">4. เลขตัวถัง (Segment Chassis)</text>
-          <text x="848" y="154" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ พร้อม (VSM)</text>
+          <text x="848" y="154" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ พร้อมใช้</text>
 
           <rect x="400" y="168" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
           <text x="412" y="188" font-size="12.5" font-weight="700" fill="#78350f">5. ใบสั่งขาย (Sales Order)</text>
@@ -1102,10 +1092,10 @@
           <text x="1150" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">ปลายทาง 10 เรื่อง</text>
           <rect x="1056" y="94" width="188" height="70" rx="8" fill="#ffffff" stroke="#86efac"/>
           <text x="1150" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">✓ ลูกค้า · ของแถม</text>
-          <text x="1150" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">ตัวถังพร้อม (VSM)</text>
+          <text x="1150" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">✓ ตัวถัง · งานซ่อม</text>
           <rect x="1056" y="176" width="188" height="70" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
-          <text x="1150" y="204" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">◐ งานซ่อม ได้สเปก</text>
-          <text x="1150" y="224" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">SO GET · จอง GET+POST</text>
+          <text x="1150" y="204" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">◐ ใบสั่งขาย GET สำเร็จ</text>
+          <text x="1150" y="224" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">จอง GET+POST</text>
           <rect x="1056" y="258" width="188" height="88" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
           <text x="1150" y="290" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">○ ส่งมอบ · ใบแจ้งหนี้</text>
           <text x="1150" y="310" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">ใบลดหนี้ · รับชำระ</text>
