@@ -470,7 +470,7 @@
     <!-- Visual Architecture SVG Map -->
     <section class="card diagram-card">
       <h2 class="card-title">
-        <span id="diagramTitle">แผนภาพรวมทั้งโครงการ (3 ระบบต้นทาง → 10 เรื่อง → NetSuite)</span>
+        <span id="diagramTitle">แผนภาพรวมทั้งโครงการ (3 ระบบต้นทาง → 11 เรื่อง → NetSuite)</span>
         <span style="font-size:12px;font-weight:600;color:#475569;">เส้นทึบเขียว = ครบวงจร · เส้นประส้ม = กำลังทำ/มีข้อมูล · เส้นเทา = รอทำ</span>
       </h2>
       <div class="svg-wrap" id="svgWrap"></div>
@@ -816,7 +816,10 @@
       { module: "Account Receivables", item: "AR Credit Note", sys: "zeekr", source: "zeekr_partner", table: "raw.service_settlement", report: "ล็อก Source · ZMP After Sales" },
       { module: "Account Receivables", item: "Customer Payment (AR Receipts)", sys: "vsm", source: "vsm", table: "", empty: "รอ", report: "รอดำเนินการ · ยังไม่ล็อก Source" },
       { module: "Account Receivables", item: "Customer Payment (AR Receipts)", sys: "dealer_pro", source: "dealer_pro", table: "", empty: "รอ", report: "รอดำเนินการ · ยังไม่ล็อก Source" },
-      { module: "Account Receivables", item: "Customer Payment (AR Receipts)", sys: "zeekr", source: "zeekr_partner", table: "", empty: "รอ", report: "รอดำเนินการ · ยังไม่ล็อก Source" }
+      { module: "Account Receivables", item: "Customer Payment (AR Receipts)", sys: "zeekr", source: "zeekr_partner", table: "", empty: "รอ", report: "รอดำเนินการ · ยังไม่ล็อก Source" },
+      { module: "Account Receivables", item: "Credit Memo to Journal Entry", sys: "vsm", source: "vsm", table: "", empty: "รอ", report: "ยังไม่เริ่ม · ยังไม่ล็อก Source" },
+      { module: "Account Receivables", item: "Credit Memo to Journal Entry", sys: "dealer_pro", source: "dealer_pro", table: "", empty: "รอ", report: "ยังไม่เริ่ม · ยังไม่ล็อก Source" },
+      { module: "Account Receivables", item: "Credit Memo to Journal Entry", sys: "zeekr", source: "zeekr_partner", table: "", empty: "รอ", report: "ยังไม่เริ่ม · ยังไม่ล็อก Source" }
     ];
 
     /* Data Integration Mapping Summary — ทุกตารางใช้คอลัมน์เดียวกัน */
@@ -935,6 +938,19 @@
           { process: "After Sales", brand: "XMP", source: "—", table: "—", status: "wait", statusLabel: "รอดำเนินการ", remark: "ยังไม่ล็อก Source" },
           { process: "After Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
         ]
+      },
+      {
+        id: "cm_to_journal",
+        title: "10.1 Credit Memo to Journal Entry",
+        target: "2026-12-22",
+        rows: [
+          { process: "Sales", brand: "ZMP", source: "—", table: "—", status: "wait", statusLabel: "ยังไม่เริ่ม", remark: "ยังไม่ล็อก Source" },
+          { process: "Sales", brand: "XMP", source: "—", table: "—", status: "wait", statusLabel: "ยังไม่เริ่ม", remark: "ยังไม่ล็อก Source" },
+          { process: "Sales", brand: "XTH", source: "—", table: "—", status: "wait", statusLabel: "ยังไม่เริ่ม", remark: "ยังไม่ล็อก Source" },
+          { process: "After Sales", brand: "ZMP", source: "—", table: "—", status: "wait", statusLabel: "ยังไม่เริ่ม", remark: "ยังไม่ล็อก Source" },
+          { process: "After Sales", brand: "XMP", source: "—", table: "—", status: "wait", statusLabel: "ยังไม่เริ่ม", remark: "ยังไม่ล็อก Source" },
+          { process: "After Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
+        ]
       }
     ];
 
@@ -945,6 +961,7 @@
       { prio: "Medium", item: "AR Invoice / AR Credit Note", action: "Mapping ตาม Source ที่ล็อกแล้ว (§8–9)" },
       { prio: "Medium", item: "Item Fulfillment", action: "โน้ตไว้ · ยังไม่ล็อก Source (draft ตาม SO)" },
       { prio: "Medium", item: "Customer Payment (AR Receipts)", action: "รอดำเนินการ · ยังไม่ล็อก Source" },
+      { prio: "Medium", item: "10.1 Credit Memo to Journal Entry", action: "ยังไม่เริ่ม · ยังไม่ล็อก Source · เป้า 22 ธ.ค. 2026" },
       { prio: "Medium", item: "Vehicle Booking", action: "ZMP map แล้ว (vsmbooking) · ไม่ส่งเมื่อยังไม่มีใบอ้างอิง · XMP จำแนกใบแล้ว ยังไม่แมปในโค้ด · sandbox GET+POST สำเร็จ" },
       { prio: "Done", item: "Segment Job – ZMP", action: "ส่ง sandbox แล้ว · run 991f3a27-e536-5e87-8735-cfaa5c3a24a8 · PUT ไม่ส่ง timestamp · jobtype/dept จาก list_value" },
       { prio: "Medium", item: "Customer Master – XTH", action: "ยืนยันว่าจะใช้ raw.debtor_report หรือไม่" }
@@ -1026,12 +1043,12 @@
       const curSys = SYSTEMS.find(s => s.id === activeSys);
       document.getElementById("diagramTitle").textContent = curSys
         ? `แผนภาพเส้นทางของ ${curSys.name} → NetSuite`
-        : "แผนภาพรวมทั้งโครงการ (3 ระบบต้นทาง → 10 เรื่อง → NetSuite)";
+        : "แผนภาพรวมทั้งโครงการ (3 ระบบต้นทาง → 11 เรื่อง → NetSuite)";
 
       document.getElementById("svgWrap").innerHTML = `
-        <svg class="flow-svg" viewBox="0 0 1280 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภาพการเชื่อมข้อมูล 3 ระบบเข้า NetSuite 10 เรื่อง">
+        <svg class="flow-svg" viewBox="0 0 1280 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภาพการเชื่อมข้อมูล 3 ระบบเข้า NetSuite 11 เรื่อง">
           <text x="115" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">1. ต้นทาง (3 ระบบ)</text>
-          <text x="630" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">2. แปลงข้อมูล (10 เรื่อง)</text>
+          <text x="630" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">2. แปลงข้อมูล (11 เรื่อง)</text>
           <text x="1150" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">3. ปลายทาง (NetSuite)</text>
 
           <!-- VSM Group -->
@@ -1085,8 +1102,9 @@
           <path d="M 860 285 H 1040" fill="none" stroke="#94a3b8" stroke-width="2"/>
           <path d="M 860 319 H 1040" fill="none" stroke="#94a3b8" stroke-width="2"/>
           <path d="M 860 353 H 1040" fill="none" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M 860 387 H 1040" fill="none" stroke="#94a3b8" stroke-width="2"/>
 
-          <!-- Center 10 topics — same order as mapping summary -->
+          <!-- Center topics — same order as mapping summary -->
           <rect x="400" y="32" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
           <text x="412" y="52" font-size="12.5" font-weight="700" fill="#14532d">1. ข้อมูลลูกค้า (Customer)</text>
           <text x="848" y="52" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ เป้า 22 พ.ย.</text>
@@ -1127,20 +1145,25 @@
           <text x="412" y="358" font-size="12.5" font-weight="700" fill="#334155">10. รับชำระ (AR Receipt)</text>
           <text x="848" y="358" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ เป้า 18 ธ.ค.</text>
 
+          <rect x="400" y="372" width="460" height="30" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="412" y="392" font-size="12.5" font-weight="700" fill="#334155">10.1 ใบลดหนี้ → Journal Entry</text>
+          <text x="848" y="392" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ เป้า 22 ธ.ค.</text>
+
           <!-- Right Box -->
-          <rect x="1040" y="32" width="220" height="336" rx="16" fill="#f8fafc" stroke="#15803d" stroke-width="2"/>
+          <rect x="1040" y="32" width="220" height="370" rx="16" fill="#f8fafc" stroke="#15803d" stroke-width="2"/>
           <text x="1150" y="58" text-anchor="middle" font-size="16" font-weight="800" fill="#14532d">NetSuite ERP</text>
-          <text x="1150" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">ปลายทาง 10 เรื่อง</text>
+          <text x="1150" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">ปลายทาง 11 เรื่อง</text>
           <rect x="1056" y="94" width="188" height="70" rx="8" fill="#ffffff" stroke="#86efac"/>
           <text x="1150" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">✓ ลูกค้า · ของแถม</text>
           <text x="1150" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">✓ ตัวถัง · งานซ่อม</text>
           <rect x="1056" y="176" width="188" height="70" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
           <text x="1150" y="204" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">◐ ใบสั่งขาย GET สำเร็จ</text>
           <text x="1150" y="224" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">จอง GET+POST</text>
-          <rect x="1056" y="258" width="188" height="88" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-          <text x="1150" y="290" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">○ ส่งมอบ · ใบแจ้งหนี้</text>
-          <text x="1150" y="310" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">ใบลดหนี้ · รับชำระ</text>
-          <text x="1150" y="330" text-anchor="middle" font-size="11" fill="#64748b">ยังไม่ส่ง ERP</text>
+          <rect x="1056" y="258" width="188" height="122" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="1150" y="286" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">○ ส่งมอบ · ใบแจ้งหนี้</text>
+          <text x="1150" y="306" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">ใบลดหนี้ · รับชำระ</text>
+          <text x="1150" y="326" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">10.1 ใบลดหนี้ → JE</text>
+          <text x="1150" y="348" text-anchor="middle" font-size="11" fill="#64748b">ยังไม่ส่ง ERP</text>
         </svg>
       `;
 
@@ -1333,7 +1356,6 @@
         }
         html += `</tbody></table></div>`;
       }
-      html += `<p class="map-note" style="margin-top:8px">API-10.1 Credit Memo to Journal Entry · เป้า ${formatTarget("2026-12-22")} · ยังไม่เริ่ม</p>`;
       document.getElementById("mappingTables").innerHTML = html;
 
       document.getElementById("mappingPendingBody").innerHTML = MAPPING_PENDING.map(p => `
