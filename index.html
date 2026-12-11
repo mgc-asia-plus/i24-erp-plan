@@ -231,7 +231,7 @@
     /* Visual Subway Row */
     .row-card {
       display: grid;
-      grid-template-columns: 320px 1fr 210px;
+      grid-template-columns: 300px 1fr 118px 200px;
       align-items: center;
       gap: 16px;
       padding: 12px 16px;
@@ -312,6 +312,31 @@
     .out-todo    { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
     .out-unknown { background: #e0e7ff; color: #312e81; border-color: #a5b4fc; }
     .out-na      { background: #f8fafc; color: #64748b; border-color: #e2e8f0; }
+
+    .target { justify-self: end; text-align: right; min-width: 108px; }
+    .target-k {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #64748b;
+    }
+    .target-d { font-size: 13px; font-weight: 800; color: #0f172a; line-height: 1.3; }
+    .target-met .target-d { color: #15803d; }
+    .target-soon .target-d { color: #b45309; }
+    .target-late .target-d { color: #b91c1c; }
+    .target-chip {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+    .target-chip.met { background: #dcfce7; color: #14532d; border-color: #86efac; }
+    .target-chip.soon { background: #fef3c7; color: #78350f; border-color: #fcd34d; }
+    .target-chip.late { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
 
     .map-card { padding: 18px 22px 22px; }
     .map-note { margin: 0 0 12px; font-size: 13px; color: #475569; }
@@ -396,6 +421,11 @@
       margin: 18px 0 8px;
       padding-top: 8px;
       border-top: 1px dashed #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .map-section-title:first-of-type { border-top: none; margin-top: 4px; padding-top: 0; }
     .prio-high { color: #b91c1c; font-weight: 800; }
@@ -405,7 +435,7 @@
       .map-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .sys-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .row-card { grid-template-columns: 1fr; gap: 12px; }
-      .outcome { justify-self: start; }
+      .outcome, .target { justify-self: start; text-align: left; }
     }
     @media (max-width: 560px) {
       .sys-tabs { grid-template-columns: 1fr; }
@@ -428,7 +458,7 @@
         <h1>ภาพรวมความคืบหน้าการเชื่อมข้อมูล 3 ระบบเข้า NetSuite</h1>
         <p class="hero-sub">เลือกแท็บด้านล่างเพื่อดูความคืบหน้าเฉพาะระบบ หรือดูภาพรวมทั้งหมดพร้อมกัน</p>
       </div>
-      <div class="date-badge">อัปเดต: 4 ธ.ค. 2026</div>
+      <div class="date-badge">อัปเดต: 11 ธ.ค. 2026</div>
     </header>
 
     <!-- Prominent Top Tab Bar -->
@@ -453,6 +483,7 @@
       <span class="lg-item"><span class="lg-dot d-doing">◐</span> มีข้อมูลบางส่วน / ได้กติกาแล้ว / ปลายทางรอข้อมูล</span>
       <span class="lg-item"><span class="lg-dot d-todo">○</span> ยังไม่เริ่ม</span>
       <span class="lg-item"><span class="lg-dot d-unknown">?</span> ยังไม่ทราบรายละเอียด (#7)</span>
+      <span class="lg-item">เป้า = Internal End ของแต่ละ API</span>
     </section>
 
     <!-- Source schema table -->
@@ -500,7 +531,7 @@
           <tbody id="mappingPendingBody"></tbody>
         </table>
       </div>
-      <p class="map-note" style="margin-top:12px;margin-bottom:0;">ข้อสังเกต: ZMP แยกต้นทางแล้ว · Sales Order ใช้ <code>public.vsmtranhead</code> คัดด้วย doctype · Vehicle Booking ใช้ <code>public.vsmbooking</code> · ไม่รวมชุดเดียวกัน</p>
+      <p class="map-note" style="margin-top:12px;margin-bottom:0;">ข้อสังเกต: ZMP แยกต้นทางแล้ว · Sales Order ใช้ <code>public.vsmtranhead</code> doccode 202 · company 17 · Vehicle Booking ใช้ <code>public.vsmbooking</code> · ไม่รวมชุดเดียวกัน</p>
     </section>
 
     <!-- API test · 4 master lines + SO / Vehicle Booking -->
@@ -582,7 +613,7 @@
         <span>ลำดับงานที่เหลือ · สำหรับ AI</span>
         <span style="font-size:12px;font-weight:600;color:#475569;">วันนี้ทำต่อ · ทำทีละ task ตามลำดับ · อย่าข้าม gate ที่รอคนยืนยัน</span>
       </h2>
-      <p class="map-note">หลักการ: Master / Segment ที่ API ยิงได้แล้ว → ปิด Mapping ตาม Source · ZMP Sales Order = <code>vsmtranhead</code> ตาม doctype · Vehicle Booking = <code>vsmbooking</code> · รหัส doctype ของใบสั่งขายยังไม่ล็อก</p>
+      <p class="map-note">หลักการ: Master / Segment ที่ API ยิงได้แล้ว → ปิด Mapping ตาม Source · ZMP Sales Order = <code>vsmtranhead</code> doccode 202 · company 17 · Vehicle Booking = <code>vsmbooking</code></p>
       <div class="map-scroll">
         <table class="map-table">
           <thead>
@@ -601,7 +632,7 @@
               <td class="prio-high">P0</td>
               <td>Customer · <code>cust_tax_item</code></td>
               <td>AI + List seed</td>
-              <td>ปิดแล้ว: <code>cust_tax_item</code> = 33 (<code>S_VAT_OUTPUT_SVAT_7</code> / S_VAT:Output-SVAT-7%) · <code>cust_default_ar</code> = 1131106 · <code>cust_inactive</code> = false · ชื่อบุคคลตัด 15/32/32 · ประทับเวลา API ตอนส่ง · พาสปอร์ตเมื่อช่องเลขประจำตัวว่าง · alias companyid 17 อยู่ใน seed catalog (ยังไม่ apply จนกว่า worker จะสตาร์ท)</td>
+              <td>ปิดแล้ว: <code>cust_tax_item</code> = 33 (<code>S_VAT_OUTPUT_SVAT_7</code> / S_VAT:Output-SVAT-7%) · <code>cust_default_ar</code> = <code>list_value</code> <code>account</code> ของเลขบัญชี 1131106 (sandbox = 244) · <code>cust_inactive</code> = false · ชื่อบุคคลตัด 15/32/32 · ประทับเวลา API ตอนส่ง · พาสปอร์ตเมื่อช่องเลขประจำตัวว่าง · alias companyid 17 อยู่ใน seed catalog (ยังไม่ apply จนกว่า worker จะสตาร์ท)</td>
               <td>ผ่านแล้ว · unit test · เลข AR ตาม spec ยังไม่ได้ยืนยันกับบัญชีใน NetSuite</td>
             </tr>
             <tr>
@@ -641,7 +672,7 @@
               <td class="prio-med">P1</td>
               <td>Sales Order · ZMP/XMP/XTH</td>
               <td>AI (+ XTH source gate)</td>
-              <td>ยิง sandbox แล้ว: GET+POST สำเร็จ · NS ไม่ดัก <code>cust_tranid</code> ซ้ำ และไม่ดัก <code>cust_so_chass_num</code> ว่าง · XMP สินค้าจาก chassis model/submodel → list name → staging.item · ที่เหลือยังไม่ส่ง: ประเภทการขาย, พนักงานขาย, PO, ใบเสนอราคา, Terms, Std. Cost · ZMP=<code>vsmtranhead</code> คัดด้วย doctype ยังไม่ map, XTH=TBD · Vehicle Booking ของ ZMP ใช้ <code>vsmbooking</code> คนละตาราง</td>
+              <td>ยิง sandbox แล้ว: GET+POST สำเร็จ · NS ไม่ดัก <code>cust_tranid</code> ซ้ำ และไม่ดัก <code>cust_so_chass_num</code> ว่าง · XMP สินค้าจาก chassis model/submodel → list name → staging.item · ที่เหลือยังไม่ส่ง: ประเภทการขาย, พนักงานขาย, PO, ใบเสนอราคา, Terms, Std. Cost · ZMP=<code>vsmtranhead</code> doccode 202 · company 17 แมปฟิลด์ตรงแล้ว ไม่ส่งจนกว่าสินค้า/แผนก/สาขาจะครบ, XTH=TBD · Vehicle Booking ของ ZMP ใช้ <code>vsmbooking</code> คนละตาราง</td>
               <td>SO mapping ต่อ brand + test (XTH รอ source)</td>
             </tr>
             <tr>
@@ -649,7 +680,7 @@
               <td class="prio-med">P1</td>
               <td>Vehicle Booking · ZMP/XMP</td>
               <td>AI</td>
-              <td>ยิง sandbox แล้ว: GET+POST สำเร็จ (id 10741) · PUT รอบเช้าติดสคริปต์ 876 · ที่เหลือ Mapping แยกจาก SO: ZMP=<code>vsmbooking</code> (เงื่อนไข booking), XMP=<code>vat_report/gl_type</code></td>
+              <td>ยิง sandbox แล้ว: GET+POST สำเร็จ (id 10741) · PUT รอบเช้าติดสคริปต์ 876 · ZMP=<code>vsmbooking</code> แมปฟิลด์ตรงแล้ว <code>cust_tranid</code>=<code>bookingno</code> · ฟอร์ม <code>117</code> · <code>cust_dp_ref_doc</code> = <code>vsmtranhead.docno</code> เมื่อ <code>referenceno</code> ตรง <code>bookingno</code> · สเปกบังคับ ยังไม่มีใบจึงไม่ส่ง · XMP จำแนกใบจาก <code>gl_report</code> บัญชี <code>216003</code> + คำอธิบาย <code>เงินมัดจำรถยนต์</code> แล้ว · <code>cust_tranid</code> = <code>XMP-{contract_no}</code> · ยังไม่แมปในโค้ด</td>
               <td>booking mapping + test</td>
             </tr>
             <tr>
@@ -657,8 +688,8 @@
               <td class="prio-med">P2</td>
               <td>Segment Job · ZMP</td>
               <td>AI</td>
-              <td>ปิดแล้ว: <code>raw.service_workorder</code> → Job · ชื่อ <code>ZMP-{service_proxy_code}</code> · subsidiary 7 · VIN เป็น external chassis · <code>service_repair</code> / <code>service_settlement</code> ไม่สร้าง Job</td>
-              <td>ผ่านแล้ว · unit test · ยังไม่รันกับข้อมูลจริง</td>
+              <td>ปิดแล้ว: <code>raw.service_workorder</code> → Job · Scope aftersales ZMP · ชื่อ <code>ZMP-{service_proxy_code}</code> · subsidiary 7 · VIN = external chassis · jobtype/dept จาก GR/BP → <code>list_value</code> · PUT ไม่ส่ง timestamp</td>
+              <td>ส่ง sandbox แล้ว · run <code>991f3a27-e536-5e87-8735-cfaa5c3a24a8</code></td>
             </tr>
             <tr>
               <td><strong>9</strong></td>
@@ -671,7 +702,7 @@
           </tbody>
         </table>
       </div>
-      <p class="map-note" style="margin-top:12px;margin-bottom:0;">แนะนำรอบวันนี้: ทำ <strong>Seq 1 → 4</strong> ให้จบก่อน (ไม่ติด gate) · Seq 5/9 รอคน · Seq 6–7 อย่าเริ่มรวม mapping เป็นชุดเดียว · Chassis After Sales ไม่ส่ง ข้อมูลตัวถังไปกับ Segment Job</p>
+      <p class="map-note" style="margin-top:12px;margin-bottom:0;">แนะนำรอบถัดไป: <strong>Sales Order ZMP</strong> (<code>vsmtranhead</code> 202 · company 17) — มาสเตอร์ ZMP (Customer / Item / Chassis / Job) จบแล้ว · Booking ส่งได้เมื่อมีใบอ้างอิง · Chassis After Sales ไม่ส่ง ตัวถังไปกับ Segment Job</p>
     </section>
 
     <!-- System Subway Boards -->
@@ -681,12 +712,12 @@
 
   <script>
     const TOPICS = [
-      { id: "customer",   group: "master", num: "1", title: "ข้อมูลลูกค้า (Customer)" },
-      { id: "item",       group: "master", num: "2", title: "ข้อมูลของแถม / รถยนต์ (Item)" },
-      { id: "chassis",    group: "master", num: "3", title: "เลขตัวถังรถ (Chassis No.)" },
-      { id: "job",        group: "master", num: "4", title: "รหัสงานซ่อม (Job No.)" },
-      { id: "booking",    group: "tx",     num: "5", title: "ใบจองรถ / เงินมัดจำ (Vehicle Booking)" },
-      { id: "salesorder", group: "tx",     num: "6", title: "ใบสั่งขาย (Sales Order)" },
+      { id: "customer",   group: "master", num: "1", title: "ข้อมูลลูกค้า (Customer)", target: "2026-11-22" },
+      { id: "item",       group: "master", num: "2", title: "ข้อมูลของแถม / รถยนต์ (Item)", target: "2026-11-22" },
+      { id: "chassis",    group: "master", num: "3", title: "เลขตัวถังรถ (Chassis No.)", target: "2026-11-29" },
+      { id: "job",        group: "master", num: "4", title: "รหัสงานซ่อม (Job No.)", target: "2026-11-29" },
+      { id: "booking",    group: "tx",     num: "5", title: "ใบจองรถ / เงินมัดจำ (Vehicle Booking)", target: "2026-12-15" },
+      { id: "salesorder", group: "tx",     num: "6", title: "ใบสั่งขาย (Sales Order)", target: "2026-12-15" },
       { id: "unknown7",   group: "other",  num: "7", title: "เรื่องที่ 7 (รอสรุปสเปก)" }
     ];
 
@@ -696,16 +727,16 @@
         name: "1. ระบบ VSM",
         tabName: "1. VSM",
         shortDesc: "ระบบขายรถและทะเบียนรถหลัก · ดึงข้อมูลอัตโนมัติแล้ว",
-        summaryBadge: "ครบ 3/7 เรื่อง",
-        pct: 43,
+        summaryBadge: "มาสเตอร์ขายครบ · SO/Booking map แล้ว",
+        pct: 57,
         color: "#15803d",
         items: {
           customer:   { hint: "Sales ZMP: คนซื้อ + ลิสซิ่ง ARFN + ใบกำกับ 202 · แยก title/fname/lname · After Sales ยังไม่ทำ", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           item:       { hint: "ครบทั้ง 3 ขั้นตอนแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           chassis:    { hint: "ครบทั้ง 3 ขั้นตอนแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
-          job:        { hint: "ยังไม่มีข้อมูลและกติกาฝั่ง VSM", outcome: { s: "todo", t: "รอข้อมูลต้นทาง" }, raw: { s: "todo", t: "ยังไม่เริ่ม" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "ระบบรอรับพร้อม" } },
-          booking:    { hint: "มีข้อมูลใบจองดิบแล้ว รอขั้นแปลงข้อมูล · ยิง sandbox แล้วบางเมธอด", outcome: { s: "doing", t: "รอทำขั้นแปลงข้อมูล" }, raw: { s: "doing", t: "มีบางส่วน" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
-          salesorder: { hint: "รอตั้งต้นดึงและแปลงใบสั่งขาย · ยิง sandbox แล้วบางเมธอด", outcome: { s: "todo", t: "ยังไม่เริ่มแปลง" }, raw: { s: "todo", t: "ยังไม่เริ่ม" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
+          job:        { hint: "VSM เป็นระบบขาย ไม่มี Job / aftersales", outcome: { s: "na", t: "ไม่ใช้" }, raw: { s: "na", t: "ไม่ใช้" }, tf: { s: "na", t: "—" }, integ: { s: "na", t: "—" } },
+          booking:    { hint: "vsmbooking company 17 · map แล้ว · ไม่ส่งเมื่อยังไม่มีใบอ้างอิง", outcome: { s: "doing", t: "map แล้ว ยังไม่ส่งครบ" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "sandbox ยิงแล้ว" } },
+          salesorder: { hint: "vsmtranhead doccode 202 · company 17 · map แล้ว · ไม่ส่งจนกว่าสินค้า/แผนก/สาขาครบ", outcome: { s: "doing", t: "map แล้ว ยังไม่ส่งครบ" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "sandbox ยิงแล้ว" } },
           unknown7:   { hint: "คาดว่าเป็นใบแจ้งหนี้/ลดหนี้ (รอสเปก)", outcome: { s: "unknown", t: "รอสรุปสเปก #7" }, raw: { s: "unknown", t: "รอสรุป" }, tf: { s: "unknown", t: "รอสรุป" }, integ: { s: "unknown", t: "รอสรุป" } }
         }
       },
@@ -722,7 +753,7 @@
           item:       { hint: "ครบทั้ง 3 ขั้นตอนแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           chassis:    { hint: "Excel Upload UI → raw.chassis_assessment (XMP/XTH) · แมปแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "มี Upload / Raw แล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           job:        { hint: "XMP: service_history_header → XMP-{repair_order_number} · subsidiary 9 · XTH ไม่มีงานซ่อม", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
-          booking:    { hint: "มีหน้าอัปโหลดเบื้องต้น รอกติกาแปลงข้อมูล · ยิง sandbox แล้วบางเมธอด", outcome: { s: "doing", t: "รอกติกาแปลง" }, raw: { s: "doing", t: "มีบางส่วน" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
+          booking:    { hint: "จำแนกใบจองแล้ว: บัญชี 216003 + คำอธิบาย เงินมัดจำรถยนต์ · cust_tranid = XMP-{contract_no} · ยังไม่แปลง", outcome: { s: "doing", t: "ได้ booking no" }, raw: { s: "doing", t: "เลขจอง = XMP-{contract_no}" }, tf: { s: "todo", t: "ยังไม่แมป" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
           salesorder: { hint: "รอสรุปแหล่งไฟล์และกติกาแปลงข้อมูล · ยิง sandbox แล้วบางเมธอด", outcome: { s: "todo", t: "ยังไม่เริ่มแปลง" }, raw: { s: "todo", t: "ยังไม่เริ่ม" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
           unknown7:   { hint: "คาดว่าเป็นใบแจ้งหนี้/ลดหนี้ (รอสเปก)", outcome: { s: "unknown", t: "รอสรุปสเปก #7" }, raw: { s: "unknown", t: "รอสรุป" }, tf: { s: "unknown", t: "รอสรุป" }, integ: { s: "unknown", t: "รอสรุป" } }
         }
@@ -732,14 +763,14 @@
         name: "3. ระบบ Zeekr Partner",
         tabName: "3. Zeekr Partner",
         shortDesc: "เชื่อม API ศูนย์บริการ Zeekr โดยตรง (ดึงเข้า Pre-Prod แล้ว)",
-        summaryBadge: "งานซ่อมแปลงแล้ว · 1/7",
-        pct: 29,
+        summaryBadge: "Job ส่ง sandbox แล้ว · 1/7",
+        pct: 43,
         color: "#d97706",
         items: {
           customer:   { hint: "มีชื่อ/เบอร์ผู้ส่ง แต่ขาดเลขผู้เสียภาษี", outcome: { s: "doing", t: "ข้อมูลยังไม่ครบ" }, raw: { s: "doing", t: "มีบางส่วน" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "ระบบรอรับพร้อม" } },
           item:       { hint: "API ชุดปัจจุบันยังไม่ส่งรายการอะไหล่", outcome: { s: "todo", t: "ไม่มีข้อมูลของแถม" }, raw: { s: "todo", t: "ยังไม่มี" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "ระบบรอรับพร้อม" } },
           chassis:    { hint: "ไม่ส่ง Chassis segment · เลขตัวถังไปกับ Segment Job", outcome: { s: "na", t: "ไม่ส่ง" }, raw: { s: "done", t: "มี VIN ในใบงาน" }, tf: { s: "na", t: "ไม่แปลงแยก" }, integ: { s: "na", t: "ไม่ส่ง" } },
-          job:        { hint: "ZMP: service_workorder → Job ZMP-{รหัสงาน} · subsidiary 7 · repair/settlement ไม่สร้าง Job", outcome: { s: "done", t: "แปลงแล้ว" }, raw: { s: "done", t: "ดึงเข้า Pre-Prod แล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
+          job:        { hint: "ZMP: service_workorder → ZMP-{รหัสงาน} · Scope aftersales · jobtype/dept GR/BP · ส่ง sandbox แล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "ดึงเข้า Pre-Prod แล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "ส่งแล้ว" } },
           booking:    { hint: "เป็นระบบงานซ่อม ไม่มีใบจองรถ", outcome: { s: "na", t: "ไม่ใช้ในระบบนี้" }, raw: { s: "na", t: "ไม่ใช้" }, tf: { s: "na", t: "—" }, integ: { s: "na", t: "—" } },
           salesorder: { hint: "มีหัวงานและใบสรุปยอดค่าบริการใน Pre-Prod แล้ว · ยิง sandbox แล้วบางเมธอด", outcome: { s: "doing", t: "รอกติกาเชื่อม" }, raw: { s: "doing", t: "มีหัวงาน+ใบสรุป" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
           unknown7:   { hint: "มีใบสรุปค่าบริการรอไว้ รอเช็กสเปก #7", outcome: { s: "unknown", t: "รอสรุปสเปก #7" }, raw: { s: "doing", t: "มีใบสรุปรอไว้" }, tf: { s: "unknown", t: "รอสรุป" }, integ: { s: "unknown", t: "รอสรุป" } }
@@ -763,15 +794,15 @@
       { module: "General Ledger", item: "GL Segment (Chassis)", sys: "dealer_pro", source: "dealer_pro", table: "raw.chassis_assessment", report: "XTH · subsidiary 8 · New Car · Available" },
       { module: "General Ledger", item: "GL Segment (Chassis)", sys: "dealer_pro", source: "dealer_pro", table: "raw.vehicle_sales", report: "XMP · subsidiary 9 · Sold" },
       { module: "General Ledger", item: "GL Segment (Chassis)", sys: "zeekr", source: "zeekr_partner", table: "", empty: "ไม่ส่ง", report: "ตัวถังไปกับ Segment Job" },
-      { module: "General Ledger", item: "GL Segment (Job)", sys: "vsm", source: "vsm", table: "" },
+      { module: "General Ledger", item: "GL Segment (Job)", sys: "vsm", source: "vsm", table: "", empty: "ไม่ใช้", report: "VSM เป็นระบบขาย ไม่มี Job aftersales" },
       { module: "General Ledger", item: "GL Segment (Job)", sys: "dealer_pro", source: "dealer_pro", table: "raw.service_history_header", report: "ServiceHistory" },
-      { module: "General Ledger", item: "GL Segment (Job)", sys: "zeekr", source: "zeekr_partner", table: "raw.service_workorder" },
-      { module: "Order Management", item: "Sale Order (Mobility)", sys: "vsm", source: "vsm", table: "public.vsmtranhead", report: "หลักคือ doctype · รหัสใบสั่งขายยังไม่ล็อก · ไม่ใช้ vsmbooking" },
+      { module: "General Ledger", item: "GL Segment (Job)", sys: "zeekr", source: "zeekr_partner", table: "raw.service_workorder", report: "ZMP-{service_proxy_code} · ส่ง sandbox แล้ว" },
+      { module: "Order Management", item: "Sale Order (Mobility)", sys: "vsm", source: "vsm", table: "public.vsmtranhead", report: "ล็อก doccode 202 · company 17 · ไม่ใช้ vsmbooking" },
       { module: "Order Management", item: "Sale Order (Mobility)", sys: "dealer_pro", source: "dealer_pro", table: "raw.vehicle_sales", report: "VehicleSale (XMP) · XTH TBD" },
       { module: "Order Management", item: "Sale Order (Mobility)", sys: "zeekr", source: "zeekr_partner", table: "raw.service_workorder" },
       { module: "Order Management", item: "Sale Order (Mobility)", sys: "zeekr", source: "zeekr_partner", table: "raw.service_settlement" },
       { module: "Account Receivables", item: "Deposit (Vehicle Booking)", sys: "vsm", source: "vsm", table: "public.vsmbooking" },
-      { module: "Account Receivables", item: "Deposit (Vehicle Booking)", sys: "dealer_pro", source: "dealer_pro", table: "raw.vat_report", report: "VAT Report / gl_type (XMP)" },
+      { module: "Account Receivables", item: "Deposit (Vehicle Booking)", sys: "dealer_pro", source: "dealer_pro", tables: ["raw.vat_report", "raw.gl_report", "raw.caritem_invoice_headers"], report: "XMP · 216003 + เงินมัดจำรถยนต์ · cust_tranid = XMP-{contract_no} · ยังไม่แมป" },
       { module: "Account Receivables", item: "Deposit (Vehicle Booking)", sys: "zeekr", source: "zeekr_partner", table: "", empty: "ไม่ใช้" },
       /* ด้านล่าง · ตกลง 2026-03-04: IF=โน้ต · Invoice/CN=ล็อก Source · Receipt=รอ */
       { module: "Order Management", item: "Item Fulfillment", sys: "vsm", source: "vsm", table: "ยังไม่ล็อก", report: "โน้ต · ใบสั่งขายอยู่ที่ vsmtranhead" },
@@ -794,6 +825,7 @@
       {
         id: "customer",
         title: "1. Customer Master",
+        target: "2026-11-22",
         rows: [
           { process: "Sales", brand: "ZMP", source: "VSM", tables: ["public.vsmbooking", "public.vsmcustomer", "public.vsmtranhead"], status: "done", statusLabel: "เรียบร้อย", remark: "registerpersonid และ customerpersonid คนละแถวเมื่อเลขไม่ตรงกัน · ลิสซิ่ง ARFN · ใบกำกับ 202 ที่มีเลขภาษี · trn อ้างคีย์เดียวกัน" },
           { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.vehicle_sales", "raw.debtor_report", "raw.vat_report", "raw.v_vs_customer"], status: "done", statusLabel: "เรียบร้อย", remark: "ประชากร = vehicle_sales · tax = debtor→vat · view ตรวจ = v_vs_customer" },
@@ -807,6 +839,7 @@
       {
         id: "item",
         title: "2. Item Master",
+        target: "2026-11-22",
         rows: [
           { process: "Sales / After Sales", brand: "ZMP", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "subsidiary 7 · รวมตาม item_name_number · รหัส serialized จาก brand+model+submodel" },
           { process: "Sales / After Sales", brand: "XMP", source: "Excel File", table: "raw.ev_item_inventory_master", status: "done", statusLabel: "เรียบร้อย", remark: "subsidiary 9 · แถวคู่กับ XTH รวมเป็น item เดียว" },
@@ -816,8 +849,9 @@
       {
         id: "seg_job",
         title: "3. Segment Job",
+        target: "2026-11-29",
         rows: [
-          { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_workorder", status: "done", statusLabel: "เรียบร้อย", remark: "ชื่อ ZMP-{service_proxy_code} · subsidiary 7 · VIN = external chassis · repair/settlement ไม่สร้าง Job" },
+          { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_workorder", status: "done", statusLabel: "เรียบร้อย", remark: "ชื่อ ZMP-{service_proxy_code} · Scope aftersales · jobtype/dept จาก list_value · VIN = external chassis · ส่ง sandbox แล้ว · repair/settlement ไม่สร้าง Job" },
           { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "done", statusLabel: "เรียบร้อย", remark: "ชื่อ XMP-{repair_order_number} · dealer 001 → subsidiary 9 · VIN = external chassis · dept ขึ้นต้น BP = Body & Paint ที่เหลือ General" },
           { process: "After Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
         ]
@@ -825,18 +859,20 @@
       {
         id: "seg_chassis",
         title: "4. Segment Chassis",
+        target: "2026-11-29",
         rows: [
           { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmvehiclemaster", status: "done", statusLabel: "เรียบร้อย", remark: "companyId = 17 · chassis.vsm · scope ตาม retaildate/bookingdate" },
           { process: "Sales", brand: "XTH", source: "Excel Upload UI", table: "raw.chassis_assessment", status: "done", statusLabel: "เรียบร้อย", remark: "subsidiary 8 · vehicle_type New Car (6) · vehicle_status Available (7)" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "done", statusLabel: "เรียบร้อย", remark: "มีอยู่แล้ว: Sold + subsidiary 9 + timestamp · ยังไม่มี: lookup chassis_assessment แบบ XTH แล้ว POST" }
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "done", statusLabel: "เรียบร้อย", remark: "PUT: Sold + sub 9 · POST ถ้ายังไม่มีใน staging ให้ lookback raw.segment_chassis + list_value_alias" }
         ],
         extra: "After Sales ไม่ส่ง Chassis segment · ข้อมูลตัวถังไปกับ Segment Job"
       },
       {
         id: "sales_order",
         title: "5. Sales Order",
+        target: "2026-12-15",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "รอ Mapping", remark: "คัดด้วย doctype · รหัสใบสั่งขายยังไม่ล็อก · ไม่ใช้ vsmbooking · sandbox GET+POST สำเร็จ" },
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "doccode 202 · company 17 · Order # SO-ZMP-{docno} · ไม่ส่งจนกว่าสินค้า แผนก และสาขาจะครบ" },
           { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "สินค้าจาก chassis model/submodel → list name → staging.item · ตัดวงเล็บแล้ว lower/trim · ยังไม่ส่ง: cust_so_type, sale_rep, po, qt, terms, std cost · order type = New Car" },
           { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "รอยืนยัน Source" }
         ]
@@ -844,15 +880,17 @@
       {
         id: "vehicle_booking",
         title: "6. Vehicle Booking",
+        target: "2026-12-15",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmbooking", status: "wait", statusLabel: "รอ Mapping", remark: "ใช้ตารางนี้เฉพาะ Vehicle Booking · ลูกค้า = registerpersonid / customerpersonid · sandbox GET+POST สำเร็จ · PUT รอบเช้าติดสคริปต์" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vat_report / gl_type", status: "wait", statusLabel: "รอ Mapping", remark: "" },
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmbooking", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "company 17 · cust_tranid = bookingno · ฟอร์ม 117 · cust_dp_ref_doc = vsmtranhead.docno เมื่อ referenceno ตรง bookingno · สเปกบังคับ ยังไม่มีใบจึงไม่ส่ง" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.vat_report", "raw.gl_report", "raw.caritem_invoice_headers"], status: "wait", statusLabel: "ได้ booking no", remark: "จำแนกใบแล้ว: บัญชี 216003 และคำอธิบาย เงินมัดจำรถยนต์ · cust_dp_ref_doc = doc_no · cust_tranid = XMP-{contract_no} · ยังไม่แมปในโค้ด" },
           { process: "Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
         ]
       },
       {
         id: "item_fulfillment",
         title: "7. Item Fulfillment",
+        target: "2026-12-15",
         rows: [
           { process: "Sales", brand: "ZMP", source: "VSM", table: "ยังไม่ล็อก", status: "wait", statusLabel: "โน้ตไว้", remark: "ยังไม่ล็อก Source · ใบสั่งขายอยู่ที่ vsmtranhead ไม่ใช่ใบจอง" },
           { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "wait", statusLabel: "โน้ตไว้", remark: "draft ตาม SO · ยังไม่ล็อก Source" },
@@ -862,6 +900,7 @@
       {
         id: "ar_invoice",
         title: "8. AR Invoice",
+        target: "2026-12-15",
         rows: [
           { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก · DocCode 202" },
           { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.vat_report", "raw.caritem_invoice_headers"], status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก" },
@@ -874,6 +913,7 @@
       {
         id: "ar_credit_note",
         title: "9. AR Credit Note",
+        target: "2026-12-18",
         rows: [
           { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก · ตาม Invoice · รอ DocCode CN" },
           { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vat_report", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก" },
@@ -886,6 +926,7 @@
       {
         id: "ar_receipt",
         title: "10. Customer Payment (AR Receipts)",
+        target: "2026-12-18",
         rows: [
           { process: "Sales", brand: "ZMP", source: "—", table: "—", status: "wait", statusLabel: "รอดำเนินการ", remark: "ยังไม่ล็อก Source" },
           { process: "Sales", brand: "XMP", source: "—", table: "—", status: "wait", statusLabel: "รอดำเนินการ", remark: "ยังไม่ล็อก Source" },
@@ -900,12 +941,12 @@
     const MAPPING_PENDING = [
       { prio: "High", item: "Customer Master – cust_tax_item", action: "จัดทำ List / Record ID สำหรับ Mapping" },
       { prio: "High", item: "Segment Chassis – XTH/XMP", action: "ล็อกแล้ว: XTH chassis_assessment subsidiary 8 · New Car · Available · XMP vehicle_sales subsidiary 9 · Sold · After Sales ไม่ส่ง" },
-      { prio: "High", item: "Sales Order", action: "XMP สินค้าจาก chassis → list name → staging.item · ZMP อ่าน vsmtranhead คัดด้วย doctype รหัสใบสั่งขายยังไม่ล็อก · XTH ยังไม่ map" },
+      { prio: "High", item: "Sales Order · ZMP", action: "ขั้นตอนถัดไป: ตรวจ lookup สินค้า/แผนก/สาขา ให้ครบ แล้ว scope ส่ง sandbox · โค้ด map แล้วที่ vsmtranhead 202 company 17" },
       { prio: "Medium", item: "AR Invoice / AR Credit Note", action: "Mapping ตาม Source ที่ล็อกแล้ว (§8–9)" },
       { prio: "Medium", item: "Item Fulfillment", action: "โน้ตไว้ · ยังไม่ล็อก Source (draft ตาม SO)" },
       { prio: "Medium", item: "Customer Payment (AR Receipts)", action: "รอดำเนินการ · ยังไม่ล็อก Source" },
-      { prio: "Medium", item: "Vehicle Booking", action: "Mapping ZMP และ XMP · sandbox GET+POST สำเร็จ · PUT รอบเช้าติดสคริปต์ 876" },
-      { prio: "Medium", item: "Segment Job – ZMP", action: "แมปแล้ว: service_workorder → ZMP-{service_proxy_code} · subsidiary 7 · ยังไม่รันกับข้อมูลจริง" },
+      { prio: "Medium", item: "Vehicle Booking", action: "ZMP map แล้ว (vsmbooking) · ไม่ส่งเมื่อยังไม่มีใบอ้างอิง · XMP จำแนกใบแล้ว ยังไม่แมปในโค้ด · sandbox GET+POST สำเร็จ" },
+      { prio: "Done", item: "Segment Job – ZMP", action: "ส่ง sandbox แล้ว · run 991f3a27-e536-5e87-8735-cfaa5c3a24a8 · PUT ไม่ส่ง timestamp · jobtype/dept จาก list_value" },
       { prio: "Medium", item: "Customer Master – XTH", action: "ยืนยันว่าจะใช้ raw.debtor_report หรือไม่" }
     ];
 
@@ -1048,43 +1089,43 @@
           <!-- Center 10 topics — same order as mapping summary -->
           <rect x="400" y="32" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
           <text x="412" y="52" font-size="12.5" font-weight="700" fill="#14532d">1. ข้อมูลลูกค้า (Customer)</text>
-          <text x="848" y="52" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ พร้อมใช้</text>
+          <text x="848" y="52" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ เป้า 22 พ.ย.</text>
 
           <rect x="400" y="66" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
           <text x="412" y="86" font-size="12.5" font-weight="700" fill="#14532d">2. ของแถม / รถยนต์ (Item)</text>
-          <text x="848" y="86" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ พร้อมใช้</text>
+          <text x="848" y="86" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ เป้า 22 พ.ย.</text>
 
           <rect x="400" y="100" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
           <text x="412" y="120" font-size="12.5" font-weight="700" fill="#14532d">3. รหัสงานซ่อม (Segment Job)</text>
-          <text x="848" y="120" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ พร้อมใช้</text>
+          <text x="848" y="120" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ เป้า 29 พ.ย.</text>
 
           <rect x="400" y="134" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
           <text x="412" y="154" font-size="12.5" font-weight="700" fill="#14532d">4. เลขตัวถัง (Segment Chassis)</text>
-          <text x="848" y="154" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ พร้อมใช้</text>
+          <text x="848" y="154" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ เป้า 29 พ.ย.</text>
 
           <rect x="400" y="168" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
           <text x="412" y="188" font-size="12.5" font-weight="700" fill="#78350f">5. ใบสั่งขาย (Sales Order)</text>
-          <text x="848" y="188" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ GET สำเร็จ</text>
+          <text x="848" y="188" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ เป้า 15 ธ.ค.</text>
 
           <rect x="400" y="202" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
           <text x="412" y="222" font-size="12.5" font-weight="700" fill="#78350f">6. ใบจอง / มัดจำ (Vehicle Booking)</text>
-          <text x="848" y="222" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ GET+POST</text>
+          <text x="848" y="222" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ เป้า 15 ธ.ค.</text>
 
           <rect x="400" y="236" width="460" height="30" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           <text x="412" y="256" font-size="12.5" font-weight="700" fill="#334155">7. ส่งมอบของแถม (Item Fulfillment)</text>
-          <text x="848" y="256" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ โน้ตไว้</text>
+          <text x="848" y="256" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ เป้า 15 ธ.ค.</text>
 
           <rect x="400" y="270" width="460" height="30" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           <text x="412" y="290" font-size="12.5" font-weight="700" fill="#334155">8. ใบแจ้งหนี้ (AR Invoice)</text>
-          <text x="848" y="290" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ รอ Mapping</text>
+          <text x="848" y="290" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ เป้า 15 ธ.ค.</text>
 
           <rect x="400" y="304" width="460" height="30" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           <text x="412" y="324" font-size="12.5" font-weight="700" fill="#334155">9. ใบลดหนี้ (AR Credit Note)</text>
-          <text x="848" y="324" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ รอ Mapping</text>
+          <text x="848" y="324" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ เป้า 18 ธ.ค.</text>
 
           <rect x="400" y="338" width="460" height="30" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           <text x="412" y="358" font-size="12.5" font-weight="700" fill="#334155">10. รับชำระ (AR Receipt)</text>
-          <text x="848" y="358" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ รอ Source</text>
+          <text x="848" y="358" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ เป้า 18 ธ.ค.</text>
 
           <!-- Right Box -->
           <rect x="1040" y="32" width="220" height="336" rx="16" fill="#f8fafc" stroke="#15803d" stroke-width="2"/>
@@ -1106,6 +1147,30 @@
       document.querySelectorAll("[data-svg-sys]").forEach(g => {
         g.addEventListener("click", () => selectSystem(g.dataset.svgSys));
       });
+    }
+
+    const THAI_MONTHS = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+
+    function formatTarget(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return `${d} ${THAI_MONTHS[m - 1]} ${y}`;
+    }
+
+    function targetTone(iso, met) {
+      if (met) return "met";
+      const due = new Date(iso + "T00:00:00");
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const days = Math.round((due - today) / 86400000);
+      if (days < 0) return "late";
+      if (days <= 7) return "soon";
+      return "ok";
+    }
+
+    function targetCell(iso, outcome) {
+      if (!iso) return `<div class="target"></div>`;
+      const tone = outcome === "na" ? "ok" : targetTone(iso, outcome === "done");
+      return `<div class="target target-${tone}"><div class="target-k">เป้า</div><div class="target-d">${formatTarget(iso)}</div></div>`;
     }
 
     function renderRow(topic, item) {
@@ -1141,6 +1206,7 @@
             </div>
           </div>
 
+          ${targetCell(topic.target, item.outcome.s)}
           <div class="outcome out-${item.outcome.s}">${item.outcome.t}</div>
         </div>
       `;
@@ -1241,7 +1307,11 @@
 
       let html = "";
       for (const sec of MAPPING_SECTIONS) {
-        html += `<div class="map-section-title">${esc(sec.title)}</div>`;
+        const met = sec.rows.every(r => r.status === "done" || r.status === "na");
+        const chip = sec.target
+          ? `<span class="target-chip ${targetTone(sec.target, met)}">เป้า ${formatTarget(sec.target)}</span>`
+          : "";
+        html += `<div class="map-section-title"><span>${esc(sec.title)}</span>${chip}</div>`;
         if (sec.extra) html += `<p class="map-note" style="margin:0 0 8px">${sec.extra}</p>`;
         html += `<div class="map-scroll"><table class="map-table is-mapping">
           <colgroup>
@@ -1263,6 +1333,7 @@
         }
         html += `</tbody></table></div>`;
       }
+      html += `<p class="map-note" style="margin-top:8px">API-10.1 Credit Memo to Journal Entry · เป้า ${formatTarget("2026-12-22")} · ยังไม่เริ่ม</p>`;
       document.getElementById("mappingTables").innerHTML = html;
 
       document.getElementById("mappingPendingBody").innerHTML = MAPPING_PENDING.map(p => `
