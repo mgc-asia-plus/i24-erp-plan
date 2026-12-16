@@ -458,7 +458,7 @@
         <h1>ภาพรวมความคืบหน้าการเชื่อมข้อมูล 3 ระบบเข้า NetSuite</h1>
         <p class="hero-sub">เลือกแท็บด้านล่างเพื่อดูความคืบหน้าเฉพาะระบบ หรือดูภาพรวมทั้งหมดพร้อมกัน</p>
       </div>
-      <div class="date-badge">อัปเดต: 11 ธ.ค. 2026</div>
+      <div class="date-badge">อัปเดต: 16 ธ.ค. 2026</div>
     </header>
 
     <!-- Prominent Top Tab Bar -->
@@ -531,16 +531,16 @@
           <tbody id="mappingPendingBody"></tbody>
         </table>
       </div>
-      <p class="map-note" style="margin-top:12px;margin-bottom:0;">ข้อสังเกต: ZMP แยกต้นทางแล้ว · Sales Order ใช้ <code>public.vsmtranhead</code> doccode 202 · company 17 · Vehicle Booking ใช้ <code>public.vsmbooking</code> · ไม่รวมชุดเดียวกัน</p>
+      <p class="map-note" style="margin-top:12px;margin-bottom:0;">ข้อสังเกต: ใบจอง ZMP คือ <code>vsmtranhead</code> doccode 201 · <code>cust_tranid</code> = <code>docno</code> · <code>booking_no</code> = <code>referenceno</code> · ใบขายคือ doccode 202 · <code>vsmbooking</code> ใช้หาลูกค้าและของแถม ไม่ใช่คีย์ของใบ · 401 เป็น Journal · 402 เป็น Credit Memo</p>
     </section>
 
     <!-- API test · 4 master lines + SO / Vehicle Booking -->
     <section class="card map-card">
       <h2 class="card-title">
-        <span>ทดสอบ API · Master 4 เส้น + Transaction 2 เส้น</span>
-        <span style="font-size:12px;font-weight:600;color:#475569;">master ยิง sandbox แล้ว · SO/Booking ยิง sandbox แล้วบางเมธอด</span>
+        <span>ทดสอบ API · Master 4 เส้น + Transaction</span>
+        <span style="font-size:12px;font-weight:600;color:#475569;">master และ spec 5–6 ยิง sandbox แล้วบางเมธอด · spec 7, 8, 9, 11 มีโค้ดส่งแต่ยังไม่ยิง</span>
       </h2>
-      <p class="map-note">Master 4 เส้น: <strong>มี unit test + ยิง sandbox แล้ว</strong> · 4 ธ.ค. 2026 ยิง sandbox จริงของ Sales Order (<code>script=875</code>) และ Vehicle Booking (<code>script=876</code>): SO <strong>GET และ POST สำเร็จ</strong> (พบ <code>SO-XMP-2611000002</code> id 6044) · ฝั่ง NetSuite <strong>ไม่ดัก <code>cust_tranid</code> ซ้ำ</strong> (ส่งเลขเดิมสร้างใบใหม่ได้) และ <strong>ไม่ดัก <code>cust_so_chass_num</code> ว่าง</strong> · Booking <strong>GET และ POST สำเร็จ</strong> (id 10741 เลข <code>DP-I24-PROBE-20261204</code> · GET รอบบ่ายผ่านทั้ง <code>cust_tranid</code> และ <code>ns_internal_id</code>) · PUT รอบเช้ายังพังที่โมดูลสคริปต์ และยังไม่ยิงซ้ำ · ยังไม่เรียกว่า integration สำเร็จทั้งเส้น</p>
+      <p class="map-note">Master 4 เส้น: <strong>มี unit test + ยิง sandbox แล้ว</strong> · 4 ธ.ค. 2026 ยิง sandbox ของ Sales Order (<code>script=875</code>) และ Vehicle Booking (<code>script=876</code>): SO <strong>GET และ POST สำเร็จ</strong> (id 6044) · Booking <strong>GET และ POST สำเร็จ</strong> (id 10741) · PUT ใบจองรอบเช้าติดสคริปต์ · spec 7, 8, 9 และ 11 มี transform และ <code>api.send</code> แล้ว · ยังไม่ยิง sandbox · spec 10 ยังไม่ mapping</p>
       <div class="map-scroll">
         <table class="map-table">
           <thead>
@@ -602,6 +602,38 @@
               <td>sandbox GET id 6044 · POST สำเร็จ · NS ไม่ดัก cust_tranid ซ้ำ และไม่ดัก cust_so_chass_num ว่าง</td>
               <td><span class="status-pill st-wait">GET+POST สำเร็จ</span></td>
             </tr>
+            <tr>
+              <td>7. Item Fulfillment</td>
+              <td>Item Fulfillment</td>
+              <td><code>981</code></td>
+              <td>หัวเอกสารจากใบขาย · form 125</td>
+              <td><code>api.send</code> POST · ยังไม่ยิง sandbox</td>
+              <td><span class="status-pill st-wait">โค้ดพร้อม</span></td>
+            </tr>
+            <tr>
+              <td>8. AR Invoice</td>
+              <td>Invoice</td>
+              <td><code>980</code></td>
+              <td>Invoice ขายรถ 202 / WG</td>
+              <td><code>api.send</code> POST · ไม่ส่ง Invoice จองรถ · ยังไม่ยิง sandbox</td>
+              <td><span class="status-pill st-wait">โค้ดพร้อม</span></td>
+            </tr>
+            <tr>
+              <td>9. Booking Journal</td>
+              <td>Journal Entry</td>
+              <td><code>984</code></td>
+              <td><code>ns_jv_external_id</code> · เฉพาะ 401 / DC</td>
+              <td><code>api.send</code> GET แล้ว POST · ต้องตั้ง endpoint · ยังไม่ยิง sandbox</td>
+              <td><span class="status-pill st-wait">โค้ดพร้อม</span></td>
+            </tr>
+            <tr>
+              <td>11. AR Credit Memo</td>
+              <td>Credit Memo</td>
+              <td><code>985</code></td>
+              <td>เฉพาะ 402 / WGCN</td>
+              <td><code>api.send</code> POST · 401 / DC ไม่ส่ง · ยังไม่ยิง sandbox</td>
+              <td><span class="status-pill st-wait">โค้ดพร้อม</span></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -613,7 +645,7 @@
         <span>ลำดับงานที่เหลือ · สำหรับ AI</span>
         <span style="font-size:12px;font-weight:600;color:#475569;">วันนี้ทำต่อ · ทำทีละ task ตามลำดับ · อย่าข้าม gate ที่รอคนยืนยัน</span>
       </h2>
-      <p class="map-note">หลักการ: Master / Segment ที่ API ยิงได้แล้ว → ปิด Mapping ตาม Source · ZMP Sales Order = <code>vsmtranhead</code> doccode 202 · company 17 · Vehicle Booking = <code>vsmbooking</code></p>
+      <p class="map-note">หลักการ: Master / Segment ที่ API ยิงได้แล้ว → ปิด Mapping ตาม Source · ZMP ใบจอง = <code>vsmtranhead</code> doccode 201 · ใบขาย = doccode 202 · company 17 · <code>cust_tranid</code> = <code>docno</code></p>
       <div class="map-scroll">
         <table class="map-table">
           <thead>
@@ -672,16 +704,16 @@
               <td class="prio-med">P1</td>
               <td>Sales Order · ZMP/XMP/XTH</td>
               <td>AI (+ XTH source gate)</td>
-              <td>ยิง sandbox แล้ว: GET+POST สำเร็จ · NS ไม่ดัก <code>cust_tranid</code> ซ้ำ และไม่ดัก <code>cust_so_chass_num</code> ว่าง · XMP สินค้าจาก chassis model/submodel → list name → staging.item · ที่เหลือยังไม่ส่ง: ประเภทการขาย, พนักงานขาย, PO, ใบเสนอราคา, Terms, Std. Cost · ZMP=<code>vsmtranhead</code> doccode 202 · company 17 แมปฟิลด์ตรงแล้ว ไม่ส่งจนกว่าสินค้า/แผนก/สาขาจะครบ, XTH=TBD · Vehicle Booking ของ ZMP ใช้ <code>vsmbooking</code> คนละตาราง</td>
-              <td>SO mapping ต่อ brand + test (XTH รอ source)</td>
+              <td>แมปแล้วทั้ง ZMP (<code>vsmtranhead</code> 202 · <code>cust_tranid</code> = <code>docno</code>) และ XMP (ใบ <code>WG</code> · <code>cust_tranid</code> = <code>doc_no</code>) · ส่งพนักงานขายและ std cost แล้ว · XMP ยังไม่ส่งประเภทการขาย PO ใบเสนอราคา Terms · แถวที่สินค้า แผนก หรือสาขาไม่ครบเป็น <code>transform_failed</code> · XTH ยังไม่มี</td>
+              <td>ผ่าน unit test · XTH รอ source · sandbox GET+POST ของสคริปต์แล้ว</td>
             </tr>
             <tr>
               <td><strong>7</strong></td>
               <td class="prio-med">P1</td>
               <td>Vehicle Booking · ZMP/XMP</td>
               <td>AI</td>
-              <td>ยิง sandbox แล้ว: GET+POST สำเร็จ (id 10741) · PUT รอบเช้าติดสคริปต์ 876 · ZMP=<code>vsmbooking</code> แมปฟิลด์ตรงแล้ว <code>cust_tranid</code>=<code>bookingno</code> · ฟอร์ม <code>117</code> · <code>cust_dp_ref_doc</code> = <code>vsmtranhead.docno</code> เมื่อ <code>referenceno</code> ตรง <code>bookingno</code> · สเปกบังคับ ยังไม่มีใบจึงไม่ส่ง · XMP จำแนกใบจาก <code>gl_report</code> บัญชี <code>216003</code> + คำอธิบาย <code>เงินมัดจำรถยนต์</code> แล้ว · <code>cust_tranid</code> = <code>XMP-{contract_no}</code> · ยังไม่แมปในโค้ด</td>
-              <td>booking mapping + test</td>
+              <td>แมปแล้วทั้ง ZMP และ XMP · ZMP = <code>vsmtranhead</code> doccode 201 · <code>cust_tranid</code> = <code>docno</code> · <code>booking_no</code> = <code>referenceno</code> · 401 ไป Journal · XMP = ใบ <code>D</code> บัญชี <code>216003</code> · <code>cust_tranid</code> = <code>doc_no</code> · <code>booking_no</code> แผน A แล้วแผน B · sandbox GET+POST สำเร็จ · PUT รอบเช้าติดสคริปต์ 876</td>
+              <td>ผ่าน unit test · PUT sandbox ยังไม่ผ่าน</td>
             </tr>
             <tr>
               <td><strong>8</strong></td>
@@ -702,7 +734,7 @@
           </tbody>
         </table>
       </div>
-      <p class="map-note" style="margin-top:12px;margin-bottom:0;">แนะนำรอบถัดไป: <strong>Sales Order ZMP</strong> (<code>vsmtranhead</code> 202 · company 17) — มาสเตอร์ ZMP (Customer / Item / Chassis / Job) จบแล้ว · Booking ส่งได้เมื่อมีใบอ้างอิง · Chassis After Sales ไม่ส่ง ตัวถังไปกับ Segment Job</p>
+      <p class="map-note" style="margin-top:12px;margin-bottom:0;">แนะนำรอบถัดไป: ยิง sandbox ของ Item Fulfillment, Invoice ขายรถ, Journal <code>401</code>/<code>DC</code> และ Credit Memo <code>402</code>/<code>WGCN</code> · Customer Payment ยังไม่ mapping · Job ของ XMP map แล้วแต่ยังไม่มี Go</p>
     </section>
 
     <!-- System Subway Boards -->
@@ -718,7 +750,7 @@
       { id: "job",        group: "master", num: "4", title: "รหัสงานซ่อม (Job No.)", target: "2026-11-29" },
       { id: "booking",    group: "tx",     num: "5", title: "ใบจองรถ / เงินมัดจำ (Vehicle Booking)", target: "2026-12-15" },
       { id: "salesorder", group: "tx",     num: "6", title: "ใบสั่งขาย (Sales Order)", target: "2026-12-15" },
-      { id: "unknown7",   group: "other",  num: "7", title: "เรื่องที่ 7 (รอสรุปสเปก)" }
+      { id: "unknown7",   group: "tx",     num: "7", title: "ส่งของ / ใบกำกับ / ลดหนี้ (7·8·9·11)", target: "2026-12-22" }
     ];
 
     const SYSTEMS = [
@@ -727,17 +759,17 @@
         name: "1. ระบบ VSM",
         tabName: "1. VSM",
         shortDesc: "ระบบขายรถและทะเบียนรถหลัก · ดึงข้อมูลอัตโนมัติแล้ว",
-        summaryBadge: "มาสเตอร์ขายครบ · SO/Booking map แล้ว",
-        pct: 57,
+        summaryBadge: "มาสเตอร์ขายครบ · ใบ 5–9 และ 11 map แล้ว",
+        pct: 75,
         color: "#15803d",
         items: {
           customer:   { hint: "Sales ZMP: คนซื้อ + ลิสซิ่ง ARFN + ใบกำกับ 202 · แยก title/fname/lname · After Sales ยังไม่ทำ", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           item:       { hint: "ครบทั้ง 3 ขั้นตอนแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           chassis:    { hint: "ครบทั้ง 3 ขั้นตอนแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           job:        { hint: "VSM เป็นระบบขาย ไม่มี Job / aftersales", outcome: { s: "na", t: "ไม่ใช้" }, raw: { s: "na", t: "ไม่ใช้" }, tf: { s: "na", t: "—" }, integ: { s: "na", t: "—" } },
-          booking:    { hint: "vsmbooking company 17 · map แล้ว · ไม่ส่งเมื่อยังไม่มีใบอ้างอิง", outcome: { s: "doing", t: "map แล้ว ยังไม่ส่งครบ" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "sandbox ยิงแล้ว" } },
-          salesorder: { hint: "vsmtranhead doccode 202 · company 17 · map แล้ว · ไม่ส่งจนกว่าสินค้า/แผนก/สาขาครบ", outcome: { s: "doing", t: "map แล้ว ยังไม่ส่งครบ" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "sandbox ยิงแล้ว" } },
-          unknown7:   { hint: "คาดว่าเป็นใบแจ้งหนี้/ลดหนี้ (รอสเปก)", outcome: { s: "unknown", t: "รอสรุปสเปก #7" }, raw: { s: "unknown", t: "รอสรุป" }, tf: { s: "unknown", t: "รอสรุป" }, integ: { s: "unknown", t: "รอสรุป" } }
+          booking:    { hint: "vsmtranhead doccode 201 · cust_tranid = docno · booking_no = referenceno · 401 ไป Journal", outcome: { s: "doing", t: "map แล้ว ยังไม่ส่งครบ" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "sandbox ยิงแล้ว" } },
+          salesorder: { hint: "vsmtranhead doccode 202 · cust_tranid = docno · ไม่ส่งเมื่อสินค้า/แผนก/สาขาไม่ครบ", outcome: { s: "doing", t: "map แล้ว ยังไม่ส่งครบ" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "sandbox ยิงแล้ว" } },
+          unknown7:   { hint: "IF จากใบ 202 · Invoice เฉพาะ 202 · Journal เฉพาะ 401 · Credit Memo เฉพาะ 402 · Payment ยังไม่ส่ง · ยังไม่ยิง sandbox", outcome: { s: "doing", t: "map แล้ว ยังไม่ยิง sandbox" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "todo", t: "ยังไม่ยิง sandbox" } }
         }
       },
       {
@@ -745,17 +777,17 @@
         name: "2. ระบบ DealerPro / XTH",
         tabName: "2. DealerPro / XTH",
         shortDesc: "ระบบหน้าร้านดีลเลอร์และไฟล์นำเข้าผ่านหน้าเว็บ",
-        summaryBadge: "ครบ 4/7 เรื่อง",
-        pct: 57,
+        summaryBadge: "มาสเตอร์ครบ · Job ยังไม่มี Go · ใบขาย XMP map แล้ว",
+        pct: 64,
         color: "#0284c7",
         items: {
           customer:   { hint: "ครบทั้ง 3 ขั้นตอนแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           item:       { hint: "ครบทั้ง 3 ขั้นตอนแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           chassis:    { hint: "Excel Upload UI → raw.chassis_assessment (XMP/XTH) · แมปแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "มี Upload / Raw แล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
-          job:        { hint: "XMP: service_history_header → XMP-{repair_order_number} · subsidiary 9 · XTH ไม่มีงานซ่อม", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
-          booking:    { hint: "จำแนกใบจองแล้ว: บัญชี 216003 + คำอธิบาย เงินมัดจำรถยนต์ · cust_tranid = XMP-{contract_no} · ยังไม่แปลง", outcome: { s: "doing", t: "ได้ booking no" }, raw: { s: "doing", t: "เลขจอง = XMP-{contract_no}" }, tf: { s: "todo", t: "ยังไม่แมป" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
-          salesorder: { hint: "รอสรุปแหล่งไฟล์และกติกาแปลงข้อมูล · ยิง sandbox แล้วบางเมธอด", outcome: { s: "todo", t: "ยังไม่เริ่มแปลง" }, raw: { s: "todo", t: "ยังไม่เริ่ม" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
-          unknown7:   { hint: "คาดว่าเป็นใบแจ้งหนี้/ลดหนี้ (รอสเปก)", outcome: { s: "unknown", t: "รอสรุปสเปก #7" }, raw: { s: "unknown", t: "รอสรุป" }, tf: { s: "unknown", t: "รอสรุป" }, integ: { s: "unknown", t: "รอสรุป" } }
+          job:        { hint: "XMP: กฎ map จาก service_history_header ล็อกแล้ว · ยังไม่มี Go · XTH ไม่มีงานซ่อม", outcome: { s: "doing", t: "map แล้ว ยังไม่มีโค้ด" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "todo", t: "ยังไม่มี Go" }, integ: { s: "todo", t: "ยังไม่ส่ง" } },
+          booking:    { hint: "NewXMP · ใบ D บัญชี 216003 · cust_tranid = doc_no · booking_no แผน A แล้วแผน B · DC ไป Journal", outcome: { s: "doing", t: "map แล้ว" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
+          salesorder: { hint: "ใบ WG จาก vehicle_sales · cust_tranid = doc_no · XTH ยังไม่มี", outcome: { s: "doing", t: "map แล้ว" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
+          unknown7:   { hint: "IF และ Invoice จากใบ WG · Journal เฉพาะ DC · Credit Memo เฉพาะ WGCN · Payment ยังไม่ส่ง · XTH ยังไม่มี", outcome: { s: "doing", t: "map แล้ว ยังไม่ยิง sandbox" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "todo", t: "ยังไม่ยิง sandbox" } }
         }
       },
       {
@@ -773,7 +805,7 @@
           job:        { hint: "ZMP: service_workorder → ZMP-{รหัสงาน} · Scope aftersales · jobtype/dept GR/BP · ส่ง sandbox แล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "ดึงเข้า Pre-Prod แล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "ส่งแล้ว" } },
           booking:    { hint: "เป็นระบบงานซ่อม ไม่มีใบจองรถ", outcome: { s: "na", t: "ไม่ใช้ในระบบนี้" }, raw: { s: "na", t: "ไม่ใช้" }, tf: { s: "na", t: "—" }, integ: { s: "na", t: "—" } },
           salesorder: { hint: "มีหัวงานและใบสรุปยอดค่าบริการใน Pre-Prod แล้ว · ยิง sandbox แล้วบางเมธอด", outcome: { s: "doing", t: "รอกติกาเชื่อม" }, raw: { s: "doing", t: "มีหัวงาน+ใบสรุป" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
-          unknown7:   { hint: "มีใบสรุปค่าบริการรอไว้ รอเช็กสเปก #7", outcome: { s: "unknown", t: "รอสรุปสเปก #7" }, raw: { s: "doing", t: "มีใบสรุปรอไว้" }, tf: { s: "unknown", t: "รอสรุป" }, integ: { s: "unknown", t: "รอสรุป" } }
+          unknown7:   { hint: "งานซ่อมยังไม่เข้า IF / Invoice / Credit Memo · Payment ยังไม่ส่ง", outcome: { s: "todo", t: "ยังไม่แมป aftersales" }, raw: { s: "doing", t: "มีใบสรุปรอไว้" }, tf: { s: "todo", t: "ยังไม่เริ่ม" }, integ: { s: "todo", t: "ยังไม่ส่ง" } }
         }
       }
     ];
@@ -797,28 +829,28 @@
       { module: "General Ledger", item: "GL Segment (Job)", sys: "vsm", source: "vsm", table: "", empty: "ไม่ใช้", report: "VSM เป็นระบบขาย ไม่มี Job aftersales" },
       { module: "General Ledger", item: "GL Segment (Job)", sys: "dealer_pro", source: "dealer_pro", table: "raw.service_history_header", report: "ServiceHistory" },
       { module: "General Ledger", item: "GL Segment (Job)", sys: "zeekr", source: "zeekr_partner", table: "raw.service_workorder", report: "ZMP-{service_proxy_code} · ส่ง sandbox แล้ว" },
-      { module: "Order Management", item: "Sale Order (Mobility)", sys: "vsm", source: "vsm", table: "public.vsmtranhead", report: "ล็อก doccode 202 · company 17 · ไม่ใช้ vsmbooking" },
+      { module: "Order Management", item: "Sale Order (Mobility)", sys: "vsm", source: "vsm", table: "public.vsmtranhead", report: "doccode 202 · company 17 · จองผ่าน bookingid · cust_tranid = docno" },
       { module: "Order Management", item: "Sale Order (Mobility)", sys: "dealer_pro", source: "dealer_pro", table: "raw.vehicle_sales", report: "VehicleSale (XMP) · XTH TBD" },
       { module: "Order Management", item: "Sale Order (Mobility)", sys: "zeekr", source: "zeekr_partner", table: "raw.service_workorder" },
       { module: "Order Management", item: "Sale Order (Mobility)", sys: "zeekr", source: "zeekr_partner", table: "raw.service_settlement" },
-      { module: "Account Receivables", item: "Deposit (Vehicle Booking)", sys: "vsm", source: "vsm", table: "public.vsmbooking" },
-      { module: "Account Receivables", item: "Deposit (Vehicle Booking)", sys: "dealer_pro", source: "dealer_pro", tables: ["raw.vat_report", "raw.gl_report", "raw.caritem_invoice_headers"], report: "XMP · 216003 + เงินมัดจำรถยนต์ · cust_tranid = XMP-{contract_no} · ยังไม่แมป" },
+      { module: "Account Receivables", item: "Deposit (Vehicle Booking)", sys: "vsm", source: "vsm", table: "public.vsmtranhead", report: "doccode 201 · cust_tranid = docno · booking_no = referenceno · vsmbooking ใช้หาลูกค้า" },
+      { module: "Account Receivables", item: "Deposit (Vehicle Booking)", sys: "dealer_pro", source: "dealer_pro", tables: ["raw.gl_report", "raw.vat_report", "raw.caritem_invoice_headers"], report: "ใบ D · 216003 · cust_tranid = doc_no · booking_no แผน A แล้วแผน B" },
       { module: "Account Receivables", item: "Deposit (Vehicle Booking)", sys: "zeekr", source: "zeekr_partner", table: "", empty: "ไม่ใช้" },
       /* ด้านล่าง · ตกลง 2026-03-04: IF=โน้ต · Invoice/CN=ล็อก Source · Receipt=รอ */
-      { module: "Order Management", item: "Item Fulfillment", sys: "vsm", source: "vsm", table: "ยังไม่ล็อก", report: "โน้ต · ใบสั่งขายอยู่ที่ vsmtranhead" },
-      { module: "Order Management", item: "Item Fulfillment", sys: "dealer_pro", source: "dealer_pro", table: "raw.vehicle_sales", report: "โน้ต · draft ตาม SO (XMP) · XTH TBD" },
+      { module: "Order Management", item: "Item Fulfillment", sys: "vsm", source: "vsm", table: "public.vsmtranhead", report: "หัวเอกสารจากใบขาย 202 · form 125 · ไม่มีบรรทัด" },
+      { module: "Order Management", item: "Item Fulfillment", sys: "dealer_pro", source: "dealer_pro", table: "raw.vehicle_sales", report: "หัวเอกสารจากใบ WG · form 125 · XTH ยังไม่มี" },
       { module: "Order Management", item: "Item Fulfillment", sys: "zeekr", source: "zeekr_partner", table: "", empty: "ไม่ใช้ (Sales)", report: "โน้ต · ยังไม่สรุป AS" },
-      { module: "Account Receivables", item: "AR Invoice", sys: "vsm", source: "vsm", table: "public.vsmtranhead", report: "ล็อก Source · DocCode 202 · ZMP Sales" },
-      { module: "Account Receivables", item: "AR Invoice", sys: "dealer_pro", source: "dealer_pro", tables: ["raw.vat_report", "raw.caritem_invoice_headers", "raw.service_history_header"], report: "ล็อก Source · XMP Sales/AS · XTH TBD" },
+      { module: "Account Receivables", item: "AR Invoice", sys: "vsm", source: "vsm", table: "public.vsmtranhead", report: "ส่งเฉพาะ Invoice ขายรถ 202 · ไม่ส่ง Invoice จองรถ" },
+      { module: "Account Receivables", item: "AR Invoice", sys: "dealer_pro", source: "dealer_pro", table: "raw.vehicle_sales", report: "ส่งเฉพาะ Invoice ขายรถ WG · งานซ่อมยังไม่ส่ง · XTH ยังไม่มี" },
       { module: "Account Receivables", item: "AR Invoice", sys: "zeekr", source: "zeekr_partner", table: "raw.service_settlement", report: "ล็อก Source · ZMP After Sales" },
-      { module: "Account Receivables", item: "AR Credit Note", sys: "vsm", source: "vsm", table: "public.vsmtranhead", report: "ล็อก Source · ตาม Invoice · รอ DocCode CN" },
-      { module: "Account Receivables", item: "AR Credit Note", sys: "dealer_pro", source: "dealer_pro", tables: ["raw.vat_report", "raw.service_history_header"], report: "ล็อก Source · XMP · XTH TBD" },
+      { module: "Account Receivables", item: "AR Credit Note", sys: "vsm", source: "vsm", table: "public.vsmtranhead", report: "Credit Memo เฉพาะ 402 · 401 เป็น Journal" },
+      { module: "Account Receivables", item: "AR Credit Note", sys: "dealer_pro", source: "dealer_pro", tables: ["raw.gl_report", "raw.vat_report"], report: "Credit Memo เฉพาะ WGCN · DC เป็น Journal · โยง WG ไม่ได้จึง CM_INVOICE_UNLINKED" },
       { module: "Account Receivables", item: "AR Credit Note", sys: "zeekr", source: "zeekr_partner", table: "raw.service_settlement", report: "ล็อก Source · ZMP After Sales" },
       { module: "Account Receivables", item: "Customer Payment (AR Receipts)", sys: "vsm", source: "vsm", table: "", empty: "รอ", report: "รอดำเนินการ · ยังไม่ล็อก Source" },
       { module: "Account Receivables", item: "Customer Payment (AR Receipts)", sys: "dealer_pro", source: "dealer_pro", table: "", empty: "รอ", report: "รอดำเนินการ · ยังไม่ล็อก Source" },
       { module: "Account Receivables", item: "Customer Payment (AR Receipts)", sys: "zeekr", source: "zeekr_partner", table: "", empty: "รอ", report: "รอดำเนินการ · ยังไม่ล็อก Source" },
-      { module: "Account Receivables", item: "Credit Memo to Journal Entry", sys: "vsm", source: "vsm", table: "", empty: "รอ", report: "ยังไม่เริ่ม · ยังไม่ล็อก Source" },
-      { module: "Account Receivables", item: "Credit Memo to Journal Entry", sys: "dealer_pro", source: "dealer_pro", table: "", empty: "รอ", report: "ยังไม่เริ่ม · ยังไม่ล็อก Source" },
+      { module: "Account Receivables", item: "Credit Memo to Journal Entry", sys: "vsm", source: "vsm", table: "public.vsmtranhead", report: "เฉพาะ 401 ลดหนี้ใบจอง · 402 ไม่เข้า" },
+      { module: "Account Receivables", item: "Credit Memo to Journal Entry", sys: "dealer_pro", source: "dealer_pro", tables: ["raw.gl_report", "raw.vat_report"], report: "เฉพาะ DC บัญชี 216003 · WGCN ไม่เข้า" },
       { module: "Account Receivables", item: "Credit Memo to Journal Entry", sys: "zeekr", source: "zeekr_partner", table: "", empty: "รอ", report: "ยังไม่เริ่ม · ยังไม่ล็อก Source" }
     ];
 
@@ -855,7 +887,7 @@
         target: "2026-11-29",
         rows: [
           { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_workorder", status: "done", statusLabel: "เรียบร้อย", remark: "ชื่อ ZMP-{service_proxy_code} · Scope aftersales · jobtype/dept จาก list_value · VIN = external chassis · ส่ง sandbox แล้ว · repair/settlement ไม่สร้าง Job" },
-          { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "done", statusLabel: "เรียบร้อย", remark: "ชื่อ XMP-{repair_order_number} · dealer 001 → subsidiary 9 · VIN = external chassis · dept ขึ้นต้น BP = Body & Paint ที่เหลือ General" },
+          { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "wait", statusLabel: "Map แล้ว ยังไม่มี Go", remark: "ชื่อ XMP-{repair_order_number} · dealer 001 → subsidiary 9 · กฎล็อกในเอกสาร · ยังไม่มี transformer" },
           { process: "After Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
         ]
       },
@@ -875,8 +907,8 @@
         title: "5. Sales Order",
         target: "2026-12-15",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "doccode 202 · company 17 · Order # SO-ZMP-{docno} · ไม่ส่งจนกว่าสินค้า แผนก และสาขาจะครบ" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "สินค้าจาก chassis model/submodel → list name → staging.item · ตัดวงเล็บแล้ว lower/trim · ยังไม่ส่ง: cust_so_type, sale_rep, po, qt, terms, std cost · order type = New Car" },
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "doccode 202 · company 17 · cust_tranid = docno · ไม่ส่งเมื่อสินค้า แผนก หรือสาขาไม่ครบ" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "ใบ WG · cust_tranid = doc_no · booking_no = XMP-{contract_no} · ส่ง sale_rep และ std cost แล้ว · ยังไม่ส่ง cust_so_type, po, qt, terms" },
           { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "รอยืนยัน Source" }
         ]
       },
@@ -885,8 +917,8 @@
         title: "6. Vehicle Booking",
         target: "2026-12-15",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmbooking", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "company 17 · cust_tranid = bookingno · ฟอร์ม 117 · cust_dp_ref_doc = vsmtranhead.docno เมื่อ referenceno ตรง bookingno · สเปกบังคับ ยังไม่มีใบจึงไม่ส่ง" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.vat_report", "raw.gl_report", "raw.caritem_invoice_headers"], status: "wait", statusLabel: "ได้ booking no", remark: "จำแนกใบแล้ว: บัญชี 216003 และคำอธิบาย เงินมัดจำรถยนต์ · cust_dp_ref_doc = doc_no · cust_tranid = XMP-{contract_no} · ยังไม่แมปในโค้ด" },
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "doccode 201 · company 17 · cust_tranid = docno · booking_no = referenceno · ฟอร์ม 117 · 401 ไป Journal และถูก skip ในเส้นนี้" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report", "raw.caritem_invoice_headers"], status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "ใบ D · บัญชี 216003 · cust_tranid = doc_no · booking_no แผน A แล้วแผน B · DC ไป Journal" },
           { process: "Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
         ]
       },
@@ -895,9 +927,9 @@
         title: "7. Item Fulfillment",
         target: "2026-12-15",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", table: "ยังไม่ล็อก", status: "wait", statusLabel: "โน้ตไว้", remark: "ยังไม่ล็อก Source · ใบสั่งขายอยู่ที่ vsmtranhead ไม่ใช่ใบจอง" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "wait", statusLabel: "โน้ตไว้", remark: "draft ตาม SO · ยังไม่ล็อก Source" },
-          { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "โน้ตไว้", remark: "ยังไม่สรุปว่ามี Fulfillment หรือไม่" }
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "หัวเอกสารจากใบขาย 202 · cust_if_customform = 125 · ไม่มีบรรทัด · ยังไม่ยิง sandbox" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "หัวเอกสารจากใบ WG · cust_if_customform = 125 · ยังไม่ยิง sandbox" },
+          { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "ยังไม่มีใบขาย XTH" }
         ]
       },
       {
@@ -905,9 +937,9 @@
         title: "8. AR Invoice",
         target: "2026-12-15",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก · DocCode 202" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.vat_report", "raw.caritem_invoice_headers"], status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก" },
-          { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก Dealer Pro · ตาราง TBD" },
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "ส่งเฉพาะ Invoice ขายรถ 202 · ไม่ส่ง Invoice จองรถ · ยังไม่ยิง sandbox" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "ส่งเฉพาะ Invoice ขายรถ WG · ยังไม่ยิง sandbox" },
+          { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "ยังไม่มีใบขาย XTH" },
           { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_settlement", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก" },
           { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก" },
           { process: "After Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
@@ -918,9 +950,9 @@
         title: "9. AR Credit Note",
         target: "2026-12-18",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก · ตาม Invoice · รอ DocCode CN" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vat_report", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก" },
-          { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก Dealer Pro · ตาราง TBD" },
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "Credit Memo เฉพาะ 402 ลดใบขาย 202 · 401 ไม่ส่งในเส้นนี้" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report"], status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "เฉพาะ WGCN · โยงใบ WG ไม่ได้จึง CM_INVOICE_UNLINKED · DC ไม่ส่ง" },
+          { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "ยังไม่มีใบขาย XTH" },
           { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_settlement", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก" },
           { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก" },
           { process: "After Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
@@ -944,9 +976,9 @@
         title: "10.1 Credit Memo to Journal Entry",
         target: "2026-12-22",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "—", table: "—", status: "wait", statusLabel: "ยังไม่เริ่ม", remark: "ยังไม่ล็อก Source" },
-          { process: "Sales", brand: "XMP", source: "—", table: "—", status: "wait", statusLabel: "ยังไม่เริ่ม", remark: "ยังไม่ล็อก Source" },
-          { process: "Sales", brand: "XTH", source: "—", table: "—", status: "wait", statusLabel: "ยังไม่เริ่ม", remark: "ยังไม่ล็อก Source" },
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "เฉพาะ 401 ลดหนี้ใบจอง · 402 ไป Credit Memo · ยังไม่ยิง sandbox" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report"], status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "เฉพาะ DC บัญชี 216003 · WGCN ไป Credit Memo · ยังไม่ยิง sandbox" },
+          { process: "Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "ยังไม่มีใบจอง XTH" },
           { process: "After Sales", brand: "ZMP", source: "—", table: "—", status: "wait", statusLabel: "ยังไม่เริ่ม", remark: "ยังไม่ล็อก Source" },
           { process: "After Sales", brand: "XMP", source: "—", table: "—", status: "wait", statusLabel: "ยังไม่เริ่ม", remark: "ยังไม่ล็อก Source" },
           { process: "After Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
@@ -955,16 +987,17 @@
     ];
 
     const MAPPING_PENDING = [
-      { prio: "High", item: "Customer Master – cust_tax_item", action: "จัดทำ List / Record ID สำหรับ Mapping" },
+      { prio: "Done", item: "Customer Master – cust_tax_item", action: "โค้ดใส่ 33 (S_VAT:Output-SVAT-7%) เมื่อยังไม่มีค่า · เลข AR ตาม spec ยังไม่ได้ยืนยันกับบัญชี" },
       { prio: "High", item: "Segment Chassis – XTH/XMP", action: "ล็อกแล้ว: XTH chassis_assessment subsidiary 8 · New Car · Available · XMP vehicle_sales subsidiary 9 · Sold · After Sales ไม่ส่ง" },
-      { prio: "High", item: "Sales Order · ZMP", action: "ขั้นตอนถัดไป: ตรวจ lookup สินค้า/แผนก/สาขา ให้ครบ แล้ว scope ส่ง sandbox · โค้ด map แล้วที่ vsmtranhead 202 company 17" },
-      { prio: "Medium", item: "AR Invoice / AR Credit Note", action: "Mapping ตาม Source ที่ล็อกแล้ว (§8–9)" },
-      { prio: "Medium", item: "Item Fulfillment", action: "โน้ตไว้ · ยังไม่ล็อก Source (draft ตาม SO)" },
-      { prio: "Medium", item: "Customer Payment (AR Receipts)", action: "รอดำเนินการ · ยังไม่ล็อก Source" },
-      { prio: "Medium", item: "10.1 Credit Memo to Journal Entry", action: "ยังไม่เริ่ม · ยังไม่ล็อก Source · เป้า 22 ธ.ค. 2026" },
-      { prio: "Medium", item: "Vehicle Booking", action: "ZMP map แล้ว (vsmbooking) · ไม่ส่งเมื่อยังไม่มีใบอ้างอิง · XMP จำแนกใบแล้ว ยังไม่แมปในโค้ด · sandbox GET+POST สำเร็จ" },
+      { prio: "Medium", item: "Sandbox spec 7 / 8 / 9 / 11", action: "โค้ด transform และ api.send พร้อมแล้ว · ยังไม่ยิง sandbox · Journal ต้องตั้ง NETSUITE_9_JOURNAL_ENDPOINT" },
+      { prio: "Medium", item: "XMP Credit Memo", action: "WGCN แมปแล้วแต่ gl_report ยังโยงใบ WG ไม่ได้ จึง CM_INVOICE_UNLINKED" },
+      { prio: "Medium", item: "Item Fulfillment", action: "หัวเอกสารจากใบขาย ZMP 202 และ XMP WG map แล้ว · form 125 · ยังไม่ยิง sandbox · XTH ยังไม่มี" },
+      { prio: "Medium", item: "Customer Payment (AR Receipts)", action: "ยังไม่ mapping · spec 10" },
+      { prio: "Done", item: "Booking Journal", action: "แมปเฉพาะลดหนี้ใบจอง ZMP 401 และ DealerPRO DC · 402 และ WGCN ไป Credit Memo" },
+      { prio: "Done", item: "Vehicle Booking", action: "ZMP = vsmtranhead 201 · cust_tranid = docno · XMP = ใบ D · cust_tranid = doc_no · sandbox GET+POST สำเร็จ · PUT ยังติดสคริปต์" },
+      { prio: "Medium", item: "Segment Job – XMP", action: "กฎ map ล็อกแล้ว · ยังไม่มี Go transform จาก service_history_header" },
       { prio: "Done", item: "Segment Job – ZMP", action: "ส่ง sandbox แล้ว · run 991f3a27-e536-5e87-8735-cfaa5c3a24a8 · PUT ไม่ส่ง timestamp · jobtype/dept จาก list_value" },
-      { prio: "Medium", item: "Customer Master – XTH", action: "ยืนยันว่าจะใช้ raw.debtor_report หรือไม่" }
+      { prio: "Done", item: "Customer Master – XTH", action: "ใช้ raw.debtor_report รหัส 10 และลูกค้า 10xx แล้ว" }
     ];
 
     const VALID_TABS = ["all", "vsm", "dealer_pro", "zeekr"];
@@ -1069,14 +1102,14 @@
           <g class="${clsFor('dealer_pro')}" style="cursor:pointer" data-svg-sys="dealer_pro">
             <path d="M 210 190 L 400 47" fill="none" stroke="#16a34a" stroke-width="2.5"/>
             <path d="M 210 190 L 400 81" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-            <path d="M 210 190 L 400 115" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+            <path d="M 210 190 L 400 115" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
             <path d="M 210 190 L 400 149" fill="none" stroke="#16a34a" stroke-width="2.5"/>
             <rect x="20" y="154" width="190" height="72" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
             <circle cx="40" cy="178" r="9" fill="#0284c7"/>
             <text x="40" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
             <text x="56" y="182" font-size="14" font-weight="800" fill="#0f172a">DealerPro / XTH</text>
-            <text x="34" y="204" font-size="12" font-weight="700" fill="#0369a1">✓ ครบวงจร 4 เรื่อง</text>
-            <text x="34" y="218" font-size="10.5" fill="#475569">ลูกค้า · ของแถม · ตัวถัง · งานซ่อม</text>
+            <text x="34" y="204" font-size="12" font-weight="700" fill="#0369a1">✓ มาสเตอร์ 3 เรื่อง</text>
+            <text x="34" y="218" font-size="10.5" fill="#475569">ลูกค้า · ของแถม · ตัวถัง · งานซ่อมยังไม่มี Go</text>
           </g>
 
           <!-- Zeekr Group -->
@@ -1098,11 +1131,11 @@
           <path d="M 860 149 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
           <path d="M 860 183 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
           <path d="M 860 217 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
-          <path d="M 860 251 H 1040" fill="none" stroke="#94a3b8" stroke-width="2"/>
-          <path d="M 860 285 H 1040" fill="none" stroke="#94a3b8" stroke-width="2"/>
-          <path d="M 860 319 H 1040" fill="none" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M 860 251 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
+          <path d="M 860 285 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
+          <path d="M 860 319 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
           <path d="M 860 353 H 1040" fill="none" stroke="#94a3b8" stroke-width="2"/>
-          <path d="M 860 387 H 1040" fill="none" stroke="#94a3b8" stroke-width="2"/>
+          <path d="M 860 387 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
 
           <!-- Center topics — same order as mapping summary -->
           <rect x="400" y="32" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
@@ -1129,25 +1162,25 @@
           <text x="412" y="222" font-size="12.5" font-weight="700" fill="#78350f">6. ใบจอง / มัดจำ (Vehicle Booking)</text>
           <text x="848" y="222" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ เป้า 15 ธ.ค.</text>
 
-          <rect x="400" y="236" width="460" height="30" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="412" y="256" font-size="12.5" font-weight="700" fill="#334155">7. ส่งมอบของแถม (Item Fulfillment)</text>
-          <text x="848" y="256" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ เป้า 15 ธ.ค.</text>
+          <rect x="400" y="236" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="412" y="256" font-size="12.5" font-weight="700" fill="#78350f">7. ส่งมอบ (Item Fulfillment)</text>
+          <text x="848" y="256" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ map แล้ว</text>
 
-          <rect x="400" y="270" width="460" height="30" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="412" y="290" font-size="12.5" font-weight="700" fill="#334155">8. ใบแจ้งหนี้ (AR Invoice)</text>
-          <text x="848" y="290" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ เป้า 15 ธ.ค.</text>
+          <rect x="400" y="270" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="412" y="290" font-size="12.5" font-weight="700" fill="#78350f">8. ใบแจ้งหนี้ขายรถ (AR Invoice)</text>
+          <text x="848" y="290" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ map แล้ว</text>
 
-          <rect x="400" y="304" width="460" height="30" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="412" y="324" font-size="12.5" font-weight="700" fill="#334155">9. ใบลดหนี้ (AR Credit Note)</text>
-          <text x="848" y="324" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ เป้า 18 ธ.ค.</text>
+          <rect x="400" y="304" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="412" y="324" font-size="12.5" font-weight="700" fill="#78350f">9. ลดหนี้ขายรถ (Credit Memo)</text>
+          <text x="848" y="324" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ map แล้ว</text>
 
           <rect x="400" y="338" width="460" height="30" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           <text x="412" y="358" font-size="12.5" font-weight="700" fill="#334155">10. รับชำระ (AR Receipt)</text>
           <text x="848" y="358" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ เป้า 18 ธ.ค.</text>
 
-          <rect x="400" y="372" width="460" height="30" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-          <text x="412" y="392" font-size="12.5" font-weight="700" fill="#334155">10.1 ใบลดหนี้ → Journal Entry</text>
-          <text x="848" y="392" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ เป้า 22 ธ.ค.</text>
+          <rect x="400" y="372" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+          <text x="412" y="392" font-size="12.5" font-weight="700" fill="#78350f">10.1 ลดหนี้ใบจอง → Journal</text>
+          <text x="848" y="392" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ map แล้ว</text>
 
           <!-- Right Box -->
           <rect x="1040" y="32" width="220" height="370" rx="16" fill="#f8fafc" stroke="#15803d" stroke-width="2"/>
@@ -1157,13 +1190,13 @@
           <text x="1150" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">✓ ลูกค้า · ของแถม</text>
           <text x="1150" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">✓ ตัวถัง · งานซ่อม</text>
           <rect x="1056" y="176" width="188" height="70" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
-          <text x="1150" y="204" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">◐ ใบสั่งขาย GET สำเร็จ</text>
+          <text x="1150" y="204" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">◐ ใบสั่งขาย GET+POST</text>
           <text x="1150" y="224" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">จอง GET+POST</text>
-          <rect x="1056" y="258" width="188" height="122" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
-          <text x="1150" y="286" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">○ ส่งมอบ · ใบแจ้งหนี้</text>
-          <text x="1150" y="306" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">ใบลดหนี้ · รับชำระ</text>
-          <text x="1150" y="326" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">10.1 ใบลดหนี้ → JE</text>
-          <text x="1150" y="348" text-anchor="middle" font-size="11" fill="#64748b">ยังไม่ส่ง ERP</text>
+          <rect x="1056" y="258" width="188" height="122" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+          <text x="1150" y="286" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">◐ ส่งมอบ · ใบกำกับขาย</text>
+          <text x="1150" y="306" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">ลดหนี้ขาย · Journal จอง</text>
+          <text x="1150" y="326" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">○ รับชำระยังไม่แมป</text>
+          <text x="1150" y="348" text-anchor="middle" font-size="11" fill="#64748b">7–9 และ 11 ยังไม่ยิง sandbox</text>
         </svg>
       `;
 
@@ -1203,7 +1236,7 @@
       const rail2 = item.tf.s === "done" && item.integ.s === "done" ? "lit-done"
                   : item.tf.s === "doing" || item.integ.s === "doing" ? "lit-doing" : "";
       return `
-        <div class="row-card ${isComplete ? 'is-complete' : ''} ${topic.id === 'unknown7' ? 'is-faint' : ''}">
+        <div class="row-card ${isComplete ? 'is-complete' : ''}">
           <div>
             <div class="topic-name">${topic.num}. ${topic.title}</div>
             <div class="topic-hint">${item.hint}</div>
@@ -1253,10 +1286,9 @@
           <div class="board-body">
             <div class="grp-title">ข้อมูลหลัก (Master · 4 เรื่อง)</div>
             ${masters.map(t => renderRow(t, sys.items[t.id])).join("")}
-            <div class="grp-title">เอกสารซื้อขาย (Transactions · 2 เรื่อง)</div>
+            <div class="grp-title">เอกสารซื้อขาย (Transactions · ${txs.length} เรื่อง)</div>
             ${txs.map(t => renderRow(t, sys.items[t.id])).join("")}
-            <div class="grp-title is-faint">รอสรุป (1 เรื่อง)</div>
-            ${others.map(t => renderRow(t, sys.items[t.id])).join("")}
+            ${others.length ? `<div class="grp-title is-faint">รอสรุป (${others.length} เรื่อง)</div>${others.map(t => renderRow(t, sys.items[t.id])).join("")}` : ""}
           </div>
         </section>
       `).join("");
