@@ -165,8 +165,10 @@
     }
     .d-done    { background: #15803d; color: #ffffff; }
     .d-doing   { background: #d97706; color: #ffffff; }
+    .d-yip     { background: #0284c7; color: #ffffff; }
     .d-todo    { background: #cbd5e1; color: #334155; }
     .d-unknown { background: #e0e7ff; color: #3730a3; border: 2px dashed #6366f1; }
+    .st-yip { background: #e0f2fe; color: #0c4a6e; border: 1px solid #7dd3fc; }
 
     /* System Selector Cards with SVG Ring */
     .sys-tabs {
@@ -471,7 +473,7 @@
     <section class="card diagram-card">
       <h2 class="card-title">
         <span id="diagramTitle">แผนภาพรวมทั้งโครงการ (3 ระบบต้นทาง → 11 เรื่อง → NetSuite)</span>
-        <span style="font-size:12px;font-weight:600;color:#475569;">เส้นทึบเขียว = ครบวงจร · เส้นประส้ม = กำลังทำ/มีข้อมูล · เส้นเทา = รอทำ</span>
+        <span style="font-size:12px;font-weight:600;color:#475569;">เส้นทึบเขียว = ครบวงจร · เส้นฟ้า = รอ YIP Sync · เส้นประส้ม = กำลังทำ · เส้นเทา = รอทำ</span>
       </h2>
       <div class="svg-wrap" id="svgWrap"></div>
     </section>
@@ -481,6 +483,7 @@
       <span>คำอธิบายสัญลักษณ์:</span>
       <span class="lg-item"><span class="lg-dot d-done">✓</span> เสร็จสมบูรณ์</span>
       <span class="lg-item"><span class="lg-dot d-doing">◐</span> มีข้อมูลบางส่วน / ได้กติกาแล้ว / ปลายทางรอข้อมูล</span>
+      <span class="lg-item"><span class="lg-dot d-yip">Y</span> รอ YIP Sync Auto</span>
       <span class="lg-item"><span class="lg-dot d-todo">○</span> ยังไม่เริ่ม</span>
       <span class="lg-item"><span class="lg-dot d-unknown">?</span> ยังไม่ทราบรายละเอียด (#7)</span>
       <span class="lg-item">เป้า = Internal End ของแต่ละ API</span>
@@ -538,9 +541,9 @@
     <section class="card map-card">
       <h2 class="card-title">
         <span>ทดสอบ API · Master 4 เส้น + Transaction</span>
-        <span style="font-size:12px;font-weight:600;color:#475569;">master และ spec 5–6 ยิง sandbox แล้วบางเมธอด · spec 7, 8, 9, 11 มีโค้ดส่งแต่ยังไม่ยิง</span>
+        <span style="font-size:12px;font-weight:600;color:#475569;">connect API และ unit test ผ่าน · ที่เหลือ pending UAT · IF รอ YIP Sync Auto</span>
       </h2>
-      <p class="map-note">Master 4 เส้น: <strong>มี unit test + ยิง sandbox แล้ว</strong> · 4 ธ.ค. 2026 ยิง sandbox ของ Sales Order (<code>script=875</code>) และ Vehicle Booking (<code>script=876</code>): SO <strong>GET และ POST สำเร็จ</strong> (id 6044) · Booking <strong>GET และ POST สำเร็จ</strong> (id 10741) · PUT ใบจองรอบเช้าติดสคริปต์ · spec 7, 8, 9 และ 11 มี transform และ <code>api.send</code> แล้ว · ยังไม่ยิง sandbox · spec 10 ยังไม่ mapping</p>
+      <p class="map-note">ตรวจจากฐาน ERP ในเครื่อง 16 ธ.ค. 2026: spec 6 ZMP ส่งสำเร็จ run <code>d8fe3bfe-e1f8-541d-80eb-66284ad3b4da</code> (15 ธ.ค. 17:11 · 3 ใบ) · spec 5 ZMP ส่งสำเร็จ run <code>61ac60bd-20ce-5c5b-862d-c2a3c29a97f8</code> (15 ธ.ค. 16:37 · 1 ใบ) · ใบสั่งขาย ใบจอง และ Journal 10.1 เป็นเขียว · Item Fulfillment เป็นฟ้า pending YIP Sync Auto · ใบแจ้งหนี้และลดหนี้ขายเป็น pending UAT</p>
       <div class="map-scroll">
         <table class="map-table">
           <thead>
@@ -591,48 +594,48 @@
               <td>Customer Deposit</td>
               <td><code>876</code></td>
               <td><code>cust_tranid</code></td>
-              <td>sandbox GET+POST id 10741 · PUT รอบเช้าติดสคริปต์</td>
-              <td><span class="status-pill st-wait">GET+POST สำเร็จ</span></td>
+              <td>ZMP ส่งแล้ว run <code>61ac60bd-20ce-5c5b-862d-c2a3c29a97f8</code> · VDZENKR-261100002 · XMP ยังไม่พบใน ERP</td>
+              <td><span class="status-pill st-wait">ZMP ส่งแล้ว</span></td>
             </tr>
             <tr>
               <td>6. Sales Order</td>
               <td><code>salesorder</code></td>
               <td><code>875</code></td>
               <td><code>cust_tranid</code></td>
-              <td>sandbox GET id 6044 · POST สำเร็จ · NS ไม่ดัก cust_tranid ซ้ำ และไม่ดัก cust_so_chass_num ว่าง</td>
-              <td><span class="status-pill st-wait">GET+POST สำเร็จ</span></td>
+              <td>ZMP ส่งแล้ว run <code>d8fe3bfe-e1f8-541d-80eb-66284ad3b4da</code> · VSZENKR-261100001 ถึง 003 · XMP ยังไม่พบใน ERP</td>
+              <td><span class="status-pill st-wait">ZMP ส่งแล้ว</span></td>
             </tr>
             <tr>
               <td>7. Item Fulfillment</td>
               <td>Item Fulfillment</td>
               <td><code>981</code></td>
               <td>หัวเอกสารจากใบขาย · form 125</td>
-              <td><code>api.send</code> POST · ยังไม่ยิง sandbox</td>
-              <td><span class="status-pill st-wait">โค้ดพร้อม</span></td>
+              <td><code>api.send</code> POST · connect API และ unit test ผ่าน · รอ YIP Sync Auto</td>
+              <td><span class="status-pill st-yip">pending YIP Sync Auto</span></td>
             </tr>
             <tr>
               <td>8. AR Invoice</td>
               <td>Invoice</td>
               <td><code>980</code></td>
               <td>Invoice ขายรถ 202 / WG</td>
-              <td><code>api.send</code> POST · ไม่ส่ง Invoice จองรถ · ยังไม่ยิง sandbox</td>
-              <td><span class="status-pill st-wait">โค้ดพร้อม</span></td>
+              <td><code>api.send</code> POST · ไม่ส่ง Invoice จองรถ · connect API และ unit test ผ่าน</td>
+              <td><span class="status-pill st-wait">pending UAT</span></td>
             </tr>
             <tr>
               <td>9. Booking Journal</td>
               <td>Journal Entry</td>
               <td><code>984</code></td>
               <td><code>ns_jv_external_id</code> · เฉพาะ 401 / DC</td>
-              <td><code>api.send</code> GET แล้ว POST · ต้องตั้ง endpoint · ยังไม่ยิง sandbox</td>
-              <td><span class="status-pill st-wait">โค้ดพร้อม</span></td>
+              <td><code>api.send</code> GET แล้ว POST · ต้องตั้ง endpoint · connect API และ unit test ผ่าน</td>
+              <td><span class="status-pill st-done">ผ่านแล้ว</span></td>
             </tr>
             <tr>
               <td>11. AR Credit Memo</td>
               <td>Credit Memo</td>
               <td><code>985</code></td>
               <td>เฉพาะ 402 / WGCN</td>
-              <td><code>api.send</code> POST · 401 / DC ไม่ส่ง · ยังไม่ยิง sandbox</td>
-              <td><span class="status-pill st-wait">โค้ดพร้อม</span></td>
+              <td><code>api.send</code> POST · 401 / DC ไม่ส่ง · connect API และ unit test ผ่าน</td>
+              <td><span class="status-pill st-wait">pending UAT</span></td>
             </tr>
           </tbody>
         </table>
@@ -704,16 +707,16 @@
               <td class="prio-med">P1</td>
               <td>Sales Order · ZMP/XMP/XTH</td>
               <td>AI (+ XTH source gate)</td>
-              <td>แมปแล้วทั้ง ZMP (<code>vsmtranhead</code> 202 · <code>cust_tranid</code> = <code>docno</code>) และ XMP (ใบ <code>WG</code> · <code>cust_tranid</code> = <code>doc_no</code>) · ส่งพนักงานขายและ std cost แล้ว · XMP ยังไม่ส่งประเภทการขาย PO ใบเสนอราคา Terms · แถวที่สินค้า แผนก หรือสาขาไม่ครบเป็น <code>transform_failed</code> · XTH ยังไม่มี</td>
-              <td>ผ่าน unit test · XTH รอ source · sandbox GET+POST ของสคริปต์แล้ว</td>
+              <td>ZMP ส่งแล้ว 3 ใบ run <code>d8fe3bfe-e1f8-541d-80eb-66284ad3b4da</code> · XMP ยังไม่มีแถว success ใน ERP · XTH ยังไม่มี</td>
+              <td>มี run ZMP · เป้า 15 ธ.ค. · XMP ยังไม่ส่ง</td>
             </tr>
             <tr>
               <td><strong>7</strong></td>
               <td class="prio-med">P1</td>
               <td>Vehicle Booking · ZMP/XMP</td>
               <td>AI</td>
-              <td>แมปแล้วทั้ง ZMP และ XMP · ZMP = <code>vsmtranhead</code> doccode 201 · <code>cust_tranid</code> = <code>docno</code> · <code>booking_no</code> = <code>referenceno</code> · 401 ไป Journal · XMP = ใบ <code>D</code> บัญชี <code>216003</code> · <code>cust_tranid</code> = <code>doc_no</code> · <code>booking_no</code> แผน A แล้วแผน B · sandbox GET+POST สำเร็จ · PUT รอบเช้าติดสคริปต์ 876</td>
-              <td>ผ่าน unit test · PUT sandbox ยังไม่ผ่าน</td>
+              <td>ZMP ส่งแล้ว 1 ใบ run <code>61ac60bd-20ce-5c5b-862d-c2a3c29a97f8</code> · XMP ยังไม่มีแถว success ใน ERP</td>
+              <td>มี run ZMP · เป้า 15 ธ.ค. · XMP ยังไม่ส่ง</td>
             </tr>
             <tr>
               <td><strong>8</strong></td>
@@ -734,7 +737,7 @@
           </tbody>
         </table>
       </div>
-      <p class="map-note" style="margin-top:12px;margin-bottom:0;">แนะนำรอบถัดไป: ยิง sandbox ของ Item Fulfillment, Invoice ขายรถ, Journal <code>401</code>/<code>DC</code> และ Credit Memo <code>402</code>/<code>WGCN</code> · Customer Payment ยังไม่ mapping · Job ของ XMP map แล้วแต่ยังไม่มี Go</p>
+      <p class="map-note" style="margin-top:12px;margin-bottom:0;">ขั้นที่เหลือ: ใบแจ้งหนี้และลดหนี้ขายเป็น pending UAT · Item Fulfillment เป็น pending YIP Sync Auto · Customer Payment ยังไม่ mapping · Job ของ XMP map แล้วแต่ยังไม่มี Go</p>
     </section>
 
     <!-- System Subway Boards -->
@@ -759,7 +762,7 @@
         name: "1. ระบบ VSM",
         tabName: "1. VSM",
         shortDesc: "ระบบขายรถและทะเบียนรถหลัก · ดึงข้อมูลอัตโนมัติแล้ว",
-        summaryBadge: "มาสเตอร์ขายครบ · ใบ 5–9 และ 11 map แล้ว",
+        summaryBadge: "มาสเตอร์ขายครบ · ZMP ส่งใบจอง 1 ใบและใบสั่งขาย 3 ใบ",
         pct: 75,
         color: "#15803d",
         items: {
@@ -767,9 +770,9 @@
           item:       { hint: "ครบทั้ง 3 ขั้นตอนแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           chassis:    { hint: "ครบทั้ง 3 ขั้นตอนแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           job:        { hint: "VSM เป็นระบบขาย ไม่มี Job / aftersales", outcome: { s: "na", t: "ไม่ใช้" }, raw: { s: "na", t: "ไม่ใช้" }, tf: { s: "na", t: "—" }, integ: { s: "na", t: "—" } },
-          booking:    { hint: "vsmtranhead doccode 201 · cust_tranid = docno · booking_no = referenceno · 401 ไป Journal", outcome: { s: "doing", t: "map แล้ว ยังไม่ส่งครบ" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "sandbox ยิงแล้ว" } },
-          salesorder: { hint: "vsmtranhead doccode 202 · cust_tranid = docno · ไม่ส่งเมื่อสินค้า/แผนก/สาขาไม่ครบ", outcome: { s: "doing", t: "map แล้ว ยังไม่ส่งครบ" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "sandbox ยิงแล้ว" } },
-          unknown7:   { hint: "IF จากใบ 202 · Invoice เฉพาะ 202 · Journal เฉพาะ 401 · Credit Memo เฉพาะ 402 · Payment ยังไม่ส่ง · ยังไม่ยิง sandbox", outcome: { s: "doing", t: "map แล้ว ยังไม่ยิง sandbox" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "todo", t: "ยังไม่ยิง sandbox" } }
+          booking:    { hint: "ส่งแล้ว 1 ใบ VDZENKR-261100002 · run 61ac60bd-20ce-5c5b-862d-c2a3c29a97f8 · 15 ธ.ค. 16:37", outcome: { s: "doing", t: "ส่งแล้ว 1 ใบ" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "ส่งแล้ว" } },
+          salesorder: { hint: "ส่งแล้ว 3 ใบ VSZENKR-261100001–003 · run d8fe3bfe-e1f8-541d-80eb-66284ad3b4da · 15 ธ.ค. 17:11", outcome: { s: "doing", t: "ส่งแล้ว 3 ใบ" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "ส่งแล้ว" } },
+          unknown7:   { hint: "IF pending YIP Sync Auto · Invoice เฉพาะ 202 และ Credit Memo เฉพาะ 402 เป็น pending UAT · Journal 401 ผ่านแล้ว · Payment ยังไม่ส่ง · connect API และ unit test ผ่าน", outcome: { s: "doing", t: "IF รอ YIP · ใบกำกับรอ UAT" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "รอ UAT / YIP" } }
         }
       },
       {
@@ -777,7 +780,7 @@
         name: "2. ระบบ DealerPro / XTH",
         tabName: "2. DealerPro / XTH",
         shortDesc: "ระบบหน้าร้านดีลเลอร์และไฟล์นำเข้าผ่านหน้าเว็บ",
-        summaryBadge: "มาสเตอร์ครบ · Job ยังไม่มี Go · ใบขาย XMP map แล้ว",
+        summaryBadge: "มาสเตอร์ครบ · ใบจองและใบสั่งขาย XMP ยังไม่พบการส่ง",
         pct: 64,
         color: "#0284c7",
         items: {
@@ -785,9 +788,9 @@
           item:       { hint: "ครบทั้ง 3 ขั้นตอนแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           chassis:    { hint: "Excel Upload UI → raw.chassis_assessment (XMP/XTH) · แมปแล้ว", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "มี Upload / Raw แล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "พร้อมส่ง" } },
           job:        { hint: "XMP: กฎ map จาก service_history_header ล็อกแล้ว · ยังไม่มี Go · XTH ไม่มีงานซ่อม", outcome: { s: "doing", t: "map แล้ว ยังไม่มีโค้ด" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "todo", t: "ยังไม่มี Go" }, integ: { s: "todo", t: "ยังไม่ส่ง" } },
-          booking:    { hint: "NewXMP · ใบ D บัญชี 216003 · cust_tranid = doc_no · booking_no แผน A แล้วแผน B · DC ไป Journal", outcome: { s: "doing", t: "map แล้ว" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
-          salesorder: { hint: "ใบ WG จาก vehicle_sales · cust_tranid = doc_no · XTH ยังไม่มี", outcome: { s: "doing", t: "map แล้ว" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "sandbox ยิงแล้วบางเมธอด" } },
-          unknown7:   { hint: "IF และ Invoice จากใบ WG · Journal เฉพาะ DC · Credit Memo เฉพาะ WGCN · Payment ยังไม่ส่ง · XTH ยังไม่มี", outcome: { s: "doing", t: "map แล้ว ยังไม่ยิง sandbox" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "todo", t: "ยังไม่ยิง sandbox" } }
+          booking:    { hint: "แมปแล้ว · ใบ D · ใน ERP ยังไม่มีแถว api success · XTH ไม่มีใบจอง", outcome: { s: "doing", t: "ยังไม่พบการส่ง" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "todo", t: "ยังไม่พบ run" } },
+          salesorder: { hint: "แมปแล้ว · ใบ WG · ใน ERP ยังไม่มีแถว api success · XTH ยังไม่มี", outcome: { s: "doing", t: "ยังไม่พบการส่ง" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "todo", t: "ยังไม่พบ run" } },
+          unknown7:   { hint: "IF pending YIP Sync Auto · Invoice จากใบ WG และ Credit Memo เฉพาะ WGCN เป็น pending UAT · Journal DC ผ่านแล้ว · Payment ยังไม่ส่ง · XTH ยังไม่มี · connect API และ unit test ผ่าน", outcome: { s: "doing", t: "IF รอ YIP · ใบกำกับรอ UAT" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "รอ UAT / YIP" } }
         }
       },
       {
@@ -907,8 +910,8 @@
         title: "5. Sales Order",
         target: "2026-12-15",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "doccode 202 · company 17 · cust_tranid = docno · ไม่ส่งเมื่อสินค้า แผนก หรือสาขาไม่ครบ" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "ใบ WG · cust_tranid = doc_no · booking_no = XMP-{contract_no} · ส่ง sale_rep และ std cost แล้ว · ยังไม่ส่ง cust_so_type, po, qt, terms" },
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "done", statusLabel: "ส่งแล้ว", remark: "run d8fe3bfe-e1f8-541d-80eb-66284ad3b4da · 15 ธ.ค. 2026 17:11 · VSZENKR-261100001 ns 13395 · 002 ns 13396 · 003 ns 13397" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "ใบ WG แมปแล้ว · ฐาน ERP ไม่มีแถว api success" },
           { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "รอยืนยัน Source" }
         ]
       },
@@ -917,8 +920,8 @@
         title: "6. Vehicle Booking",
         target: "2026-12-15",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "doccode 201 · company 17 · cust_tranid = docno · booking_no = referenceno · ฟอร์ม 117 · 401 ไป Journal และถูก skip ในเส้นนี้" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report", "raw.caritem_invoice_headers"], status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "ใบ D · บัญชี 216003 · cust_tranid = doc_no · booking_no แผน A แล้วแผน B · DC ไป Journal" },
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "done", statusLabel: "ส่งแล้ว", remark: "run 61ac60bd-20ce-5c5b-862d-c2a3c29a97f8 · 15 ธ.ค. 2026 16:37 · VDZENKR-261100002 ns 13394 · create สำเร็จ 1 หลังลองไม่ผ่าน 3 ครั้ง" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report", "raw.caritem_invoice_headers"], status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "ใบ D แมปแล้ว · ฐาน ERP ไม่มีแถว api success" },
           { process: "Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
         ]
       },
@@ -927,8 +930,8 @@
         title: "7. Item Fulfillment",
         target: "2026-12-15",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "หัวเอกสารจากใบขาย 202 · cust_if_customform = 125 · ไม่มีบรรทัด · ยังไม่ยิง sandbox" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "หัวเอกสารจากใบ WG · cust_if_customform = 125 · ยังไม่ยิง sandbox" },
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "yip", statusLabel: "pending YIP Sync Auto", remark: "หัวเอกสารจากใบขาย 202 · cust_if_customform = 125 · ไม่มีบรรทัด · connect API และ unit test ผ่าน" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "yip", statusLabel: "pending YIP Sync Auto", remark: "หัวเอกสารจากใบ WG · cust_if_customform = 125 · connect API และ unit test ผ่าน" },
           { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "ยังไม่มีใบขาย XTH" }
         ]
       },
@@ -937,8 +940,8 @@
         title: "8. AR Invoice",
         target: "2026-12-15",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "ส่งเฉพาะ Invoice ขายรถ 202 · ไม่ส่ง Invoice จองรถ · ยังไม่ยิง sandbox" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "ส่งเฉพาะ Invoice ขายรถ WG · ยังไม่ยิง sandbox" },
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "pending UAT", remark: "ส่งเฉพาะ Invoice ขายรถ 202 · ไม่ส่ง Invoice จองรถ · connect API และ unit test ผ่าน" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", table: "raw.vehicle_sales", status: "wait", statusLabel: "pending UAT", remark: "ส่งเฉพาะ Invoice ขายรถ WG · connect API และ unit test ผ่าน" },
           { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "ยังไม่มีใบขาย XTH" },
           { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_settlement", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก" },
           { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก" },
@@ -950,8 +953,8 @@
         title: "9. AR Credit Note",
         target: "2026-12-18",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "Credit Memo เฉพาะ 402 ลดใบขาย 202 · 401 ไม่ส่งในเส้นนี้" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report"], status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "เฉพาะ WGCN · โยงใบ WG ไม่ได้จึง CM_INVOICE_UNLINKED · DC ไม่ส่ง" },
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "pending UAT", remark: "Credit Memo เฉพาะ 402 ลดใบขาย 202 · 401 ไม่ส่งในเส้นนี้ · connect API และ unit test ผ่าน" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report"], status: "wait", statusLabel: "pending UAT", remark: "เฉพาะ WGCN · โยงใบ WG ไม่ได้จึง CM_INVOICE_UNLINKED · DC ไม่ส่ง · connect API และ unit test ผ่าน" },
           { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "ยังไม่มีใบขาย XTH" },
           { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_settlement", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก" },
           { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก" },
@@ -976,8 +979,8 @@
         title: "10.1 Credit Memo to Journal Entry",
         target: "2026-12-22",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "เฉพาะ 401 ลดหนี้ใบจอง · 402 ไป Credit Memo · ยังไม่ยิง sandbox" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report"], status: "wait", statusLabel: "Map โค้ดแล้ว", remark: "เฉพาะ DC บัญชี 216003 · WGCN ไป Credit Memo · ยังไม่ยิง sandbox" },
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "done", statusLabel: "เรียบร้อย", remark: "เฉพาะ 401 ลดหนี้ใบจอง · 402 ไป Credit Memo · connect API และ unit test ผ่าน" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report"], status: "done", statusLabel: "เรียบร้อย", remark: "เฉพาะ DC บัญชี 216003 · WGCN ไป Credit Memo · connect API และ unit test ผ่าน" },
           { process: "Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "ยังไม่มีใบจอง XTH" },
           { process: "After Sales", brand: "ZMP", source: "—", table: "—", status: "wait", statusLabel: "ยังไม่เริ่ม", remark: "ยังไม่ล็อก Source" },
           { process: "After Sales", brand: "XMP", source: "—", table: "—", status: "wait", statusLabel: "ยังไม่เริ่ม", remark: "ยังไม่ล็อก Source" },
@@ -989,12 +992,12 @@
     const MAPPING_PENDING = [
       { prio: "Done", item: "Customer Master – cust_tax_item", action: "โค้ดใส่ 33 (S_VAT:Output-SVAT-7%) เมื่อยังไม่มีค่า · เลข AR ตาม spec ยังไม่ได้ยืนยันกับบัญชี" },
       { prio: "High", item: "Segment Chassis – XTH/XMP", action: "ล็อกแล้ว: XTH chassis_assessment subsidiary 8 · New Car · Available · XMP vehicle_sales subsidiary 9 · Sold · After Sales ไม่ส่ง" },
-      { prio: "Medium", item: "Sandbox spec 7 / 8 / 9 / 11", action: "โค้ด transform และ api.send พร้อมแล้ว · ยังไม่ยิง sandbox · Journal ต้องตั้ง NETSUITE_9_JOURNAL_ENDPOINT" },
-      { prio: "Medium", item: "XMP Credit Memo", action: "WGCN แมปแล้วแต่ gl_report ยังโยงใบ WG ไม่ได้ จึง CM_INVOICE_UNLINKED" },
-      { prio: "Medium", item: "Item Fulfillment", action: "หัวเอกสารจากใบขาย ZMP 202 และ XMP WG map แล้ว · form 125 · ยังไม่ยิง sandbox · XTH ยังไม่มี" },
+      { prio: "Medium", item: "UAT ใบแจ้งหนี้และลดหนี้ขาย", action: "connect API (GET/PUT/POST) และ unit test ผ่านแล้ว · ขั้นที่เหลือคือ pending UAT · เอกสารจริงใน ERP มีแค่ ZMP ใบสั่งขายและใบจอง" },
+      { prio: "Medium", item: "Item Fulfillment", action: "pending YIP Sync Auto · หัวเอกสารจากใบขาย ZMP 202 และ XMP WG · form 125 · connect API และ unit test ผ่าน · XTH ยังไม่มี" },
+      { prio: "Medium", item: "XMP Credit Memo", action: "WGCN แมปแล้วแต่ gl_report ยังโยงใบ WG ไม่ได้ จึง CM_INVOICE_UNLINKED · ขั้นที่เหลือ pending UAT" },
       { prio: "Medium", item: "Customer Payment (AR Receipts)", action: "ยังไม่ mapping · spec 10" },
       { prio: "Done", item: "Booking Journal", action: "แมปเฉพาะลดหนี้ใบจอง ZMP 401 และ DealerPRO DC · 402 และ WGCN ไป Credit Memo" },
-      { prio: "Done", item: "Vehicle Booking", action: "ZMP = vsmtranhead 201 · cust_tranid = docno · XMP = ใบ D · cust_tranid = doc_no · sandbox GET+POST สำเร็จ · PUT ยังติดสคริปต์" },
+      { prio: "Done", item: "ZMP ส่ง spec 5 และ 6", action: "ใบจอง run 61ac60bd-20ce-5c5b-862d-c2a3c29a97f8 · ใบสั่งขาย run d8fe3bfe-e1f8-541d-80eb-66284ad3b4da · XMP ยังไม่พบใน ERP" },
       { prio: "Medium", item: "Segment Job – XMP", action: "กฎ map ล็อกแล้ว · ยังไม่มี Go transform จาก service_history_header" },
       { prio: "Done", item: "Segment Job – ZMP", action: "ส่ง sandbox แล้ว · run 991f3a27-e536-5e87-8735-cfaa5c3a24a8 · PUT ไม่ส่ง timestamp · jobtype/dept จาก list_value" },
       { prio: "Done", item: "Customer Master – XTH", action: "ใช้ raw.debtor_report รหัส 10 และลูกค้า 10xx แล้ว" }
@@ -1079,7 +1082,7 @@
         : "แผนภาพรวมทั้งโครงการ (3 ระบบต้นทาง → 11 เรื่อง → NetSuite)";
 
       document.getElementById("svgWrap").innerHTML = `
-        <svg class="flow-svg" viewBox="0 0 1280 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภาพการเชื่อมข้อมูล 3 ระบบเข้า NetSuite 11 เรื่อง">
+        <svg class="flow-svg" viewBox="0 0 1280 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนภาพการเชื่อมข้อมูล 3 ระบบเข้า NetSuite 11 เรื่อง">
           <text x="115" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">1. ต้นทาง (3 ระบบ)</text>
           <text x="630" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">2. แปลงข้อมูล (11 เรื่อง)</text>
           <text x="1150" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">3. ปลายทาง (NetSuite)</text>
@@ -1089,7 +1092,8 @@
             <path d="M 210 72 L 400 47" fill="none" stroke="#16a34a" stroke-width="2.5"/>
             <path d="M 210 72 L 400 81" fill="none" stroke="#16a34a" stroke-width="2.5"/>
             <path d="M 210 72 L 400 149" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-            <path d="M 210 72 L 400 217" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
+            <path d="M 210 72 L 400 183" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+            <path d="M 210 72 L 400 217" fill="none" stroke="#16a34a" stroke-width="2.5"/>
             <rect x="20" y="36" width="190" height="72" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
             <circle cx="40" cy="60" r="9" fill="#15803d"/>
             <text x="40" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
@@ -1104,6 +1108,8 @@
             <path d="M 210 190 L 400 81" fill="none" stroke="#16a34a" stroke-width="2.5"/>
             <path d="M 210 190 L 400 115" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
             <path d="M 210 190 L 400 149" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+            <path d="M 210 190 L 400 183" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+            <path d="M 210 190 L 400 217" fill="none" stroke="#16a34a" stroke-width="2.5"/>
             <rect x="20" y="154" width="190" height="72" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
             <circle cx="40" cy="178" r="9" fill="#0284c7"/>
             <text x="40" y="182" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
@@ -1129,13 +1135,13 @@
           <path d="M 860 81 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
           <path d="M 860 115 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
           <path d="M 860 149 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-          <path d="M 860 183 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
-          <path d="M 860 217 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
-          <path d="M 860 251 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
+          <path d="M 860 183 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+          <path d="M 860 217 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+          <path d="M 860 251 H 1040" fill="none" stroke="#0284c7" stroke-width="2.5"/>
           <path d="M 860 285 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
           <path d="M 860 319 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
           <path d="M 860 353 H 1040" fill="none" stroke="#94a3b8" stroke-width="2"/>
-          <path d="M 860 387 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
+          <path d="M 860 387 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
 
           <!-- Center topics — same order as mapping summary -->
           <rect x="400" y="32" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
@@ -1154,33 +1160,33 @@
           <text x="412" y="154" font-size="12.5" font-weight="700" fill="#14532d">4. เลขตัวถัง (Segment Chassis)</text>
           <text x="848" y="154" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ เป้า 29 พ.ย.</text>
 
-          <rect x="400" y="168" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-          <text x="412" y="188" font-size="12.5" font-weight="700" fill="#78350f">5. ใบสั่งขาย (Sales Order)</text>
-          <text x="848" y="188" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ เป้า 15 ธ.ค.</text>
+          <rect x="400" y="168" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="412" y="188" font-size="12.5" font-weight="700" fill="#14532d">5. ใบสั่งขาย (Sales Order)</text>
+          <text x="848" y="188" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ เป้า 15 ธ.ค.</text>
 
-          <rect x="400" y="202" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-          <text x="412" y="222" font-size="12.5" font-weight="700" fill="#78350f">6. ใบจอง / มัดจำ (Vehicle Booking)</text>
-          <text x="848" y="222" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ เป้า 15 ธ.ค.</text>
+          <rect x="400" y="202" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="412" y="222" font-size="12.5" font-weight="700" fill="#14532d">6. ใบจอง / มัดจำ (Vehicle Booking)</text>
+          <text x="848" y="222" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ เป้า 15 ธ.ค.</text>
 
-          <rect x="400" y="236" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-          <text x="412" y="256" font-size="12.5" font-weight="700" fill="#78350f">7. ส่งมอบ (Item Fulfillment)</text>
-          <text x="848" y="256" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ map แล้ว</text>
+          <rect x="400" y="236" width="460" height="30" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="412" y="256" font-size="12.5" font-weight="700" fill="#0c4a6e">7. ส่งมอบ (Item Fulfillment)</text>
+          <text x="848" y="256" text-anchor="end" font-size="11.5" font-weight="700" fill="#0369a1">YIP · เป้า 15 ธ.ค.</text>
 
           <rect x="400" y="270" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
           <text x="412" y="290" font-size="12.5" font-weight="700" fill="#78350f">8. ใบแจ้งหนี้ขายรถ (AR Invoice)</text>
-          <text x="848" y="290" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ map แล้ว</text>
+          <text x="848" y="290" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ เป้า 15 ธ.ค.</text>
 
           <rect x="400" y="304" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
           <text x="412" y="324" font-size="12.5" font-weight="700" fill="#78350f">9. ลดหนี้ขายรถ (Credit Memo)</text>
-          <text x="848" y="324" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ map แล้ว</text>
+          <text x="848" y="324" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ เป้า 18 ธ.ค.</text>
 
           <rect x="400" y="338" width="460" height="30" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
           <text x="412" y="358" font-size="12.5" font-weight="700" fill="#334155">10. รับชำระ (AR Receipt)</text>
           <text x="848" y="358" text-anchor="end" font-size="11.5" font-weight="700" fill="#64748b">○ เป้า 18 ธ.ค.</text>
 
-          <rect x="400" y="372" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-          <text x="412" y="392" font-size="12.5" font-weight="700" fill="#78350f">10.1 ลดหนี้ใบจอง → Journal</text>
-          <text x="848" y="392" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ map แล้ว</text>
+          <rect x="400" y="372" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="412" y="392" font-size="12.5" font-weight="700" fill="#14532d">10.1 ลดหนี้ใบจอง → Journal</text>
+          <text x="848" y="392" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ เป้า 22 ธ.ค.</text>
 
           <!-- Right Box -->
           <rect x="1040" y="32" width="220" height="370" rx="16" fill="#f8fafc" stroke="#15803d" stroke-width="2"/>
@@ -1189,14 +1195,17 @@
           <rect x="1056" y="94" width="188" height="70" rx="8" fill="#ffffff" stroke="#86efac"/>
           <text x="1150" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">✓ ลูกค้า · ของแถม</text>
           <text x="1150" y="142" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">✓ ตัวถัง · งานซ่อม</text>
-          <rect x="1056" y="176" width="188" height="70" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
-          <text x="1150" y="204" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">◐ ใบสั่งขาย GET+POST</text>
-          <text x="1150" y="224" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">จอง GET+POST</text>
-          <rect x="1056" y="258" width="188" height="122" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
-          <text x="1150" y="286" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">◐ ส่งมอบ · ใบกำกับขาย</text>
-          <text x="1150" y="306" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">ลดหนี้ขาย · Journal จอง</text>
-          <text x="1150" y="326" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">○ รับชำระยังไม่แมป</text>
-          <text x="1150" y="348" text-anchor="middle" font-size="11" fill="#64748b">7–9 และ 11 ยังไม่ยิง sandbox</text>
+          <rect x="1056" y="176" width="188" height="204" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
+          <text x="1150" y="226" text-anchor="middle" font-size="12" font-weight="800" fill="#0369a1">7 ส่งมอบ · YIP Sync Auto</text>
+          <text x="1150" y="256" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">8 · 9 · waiting 7 YIP Sync done</text>
+          <text x="1150" y="286" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">○ รับชำระยังไม่แมป</text>
+          <text x="1150" y="316" text-anchor="middle" font-size="11" fill="#64748b">connect API · unit test ผ่าน</text>
+
+          <rect x="400" y="412" width="460" height="92" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="416" y="436" font-size="12.5" font-weight="800" fill="#14532d">✓ connect API (GET / PUT / POST)</text>
+          <text x="416" y="458" font-size="12.5" font-weight="800" fill="#14532d">✓ unit test</text>
+          <text x="416" y="480" font-size="12.5" font-weight="800" fill="#b45309">○ 8 · 9 · waiting 7 YIP Sync done</text>
+          <text x="416" y="496" font-size="10.5" fill="#0369a1">spec 7 Item Fulfillment = pending YIP Sync Auto</text>
         </svg>
       `;
 
@@ -1332,6 +1341,7 @@
 
     function statusPill(status, label) {
       const cls = status === "done" ? "st-done"
+        : status === "yip" ? "st-yip"
         : status === "confirm" ? "st-confirm"
         : status === "na" ? "st-na"
         : "st-wait";
@@ -1349,7 +1359,7 @@
     function renderMappingSummary() {
       const allRows = MAPPING_SECTIONS.flatMap(s => s.rows);
       const nDone = allRows.filter(r => r.status === "done").length;
-      const nWait = allRows.filter(r => r.status === "wait" || r.status === "confirm").length;
+      const nWait = allRows.filter(r => r.status === "wait" || r.status === "confirm" || r.status === "yip").length;
       const nNa = allRows.filter(r => r.status === "na").length;
       const nAll = allRows.length;
 
