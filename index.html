@@ -940,7 +940,7 @@
           { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.vehicle_sales", "raw.gl_report", "raw.vat_report"], status: "done", statusLabel: "SIT ครบทุกเคส", remark: "ขายรถ WG (รอ IF · ไม่ส่ง Line) + Standalone D/OD รายได้อื่น (1 ใบ/doc_no · สินค้า 8 รหัสชุดเดียวกับ ZMP)" },
           { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "ยังไม่มีใบขาย XTH" },
           { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_settlement", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก · รอเฟส After Sales ZMP" },
-          { process: "After Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report"], status: "done", statusLabel: "SIT ครบทุกเคส", remark: "ใบซ่อม S (XMP-20002) และขายอะไหล่ P (XMP-20001) ผ่านหน้า /transform/sit-service · ขายสดศูนย์บริการ (7) · สินค้า SV-LABOR / SV-PART / SV-MISCELLANEOUS" },
+          { process: "After Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report"], status: "done", statusLabel: "SIT ครบทุกเคส", remark: "ใบซ่อม S (XMP-20002) และขายอะไหล่ P (XMP-20001) ผ่านหน้า /transform/sit-service · ขายสดศูนย์บริการ (7) · สินค้า SV-LABOR / SV-PART / SV-MISCELLANEOUS · ภาษี S_VAT 7% id 33" },
           { process: "After Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
         ]
       },
@@ -977,7 +977,7 @@
           { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report", "raw.caritem_invoice_headers"], status: "done", statusLabel: "SIT ครบทุกเคส", remark: "ขายรถ WGCN โยง WG ด้วย VIN+สาขา+วันแล้ว (is_fulfill=true) + รายได้อื่น ODC (is_fulfill=false) · DC เงินจองไป Journal" },
           { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "ยังไม่มีใบขาย XTH" },
           { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_settlement", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก · รอเฟส After Sales ZMP" },
-          { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "wait", statusLabel: "รอ Mapping", remark: "ใบ SC/PC ยังไม่เข้า Dry run" },
+          { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "doing", statusLabel: "Dry run", remark: "Dry run เพิ่ม SC/PC เมื่อจับคู่ใบ S/P ได้ · preview_document ก่อน · ถ้าว่างใช้สาขา ลูกค้า และยอดเมื่อได้ใบเดียว" },
           { process: "After Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
         ]
       }
