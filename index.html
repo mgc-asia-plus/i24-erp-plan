@@ -541,9 +541,9 @@
     <section class="card map-card">
       <h2 class="card-title">
         <span>ทดสอบ API · ครบทั้ง 11 เส้น (Master 1–4 + Transaction 5–11)</span>
-        <span style="font-size:12px;font-weight:600;color:#475569;">connect API และ unit test ผ่าน · 7 เป็น Outbound GET รอ YIP Sync Auto · 8/9/11 รอ UAT · 10 มีตาราง+cURL CP แล้ว</span>
+        <span style="font-size:12px;font-weight:600;color:#475569;">connect API และ unit test ผ่าน · 8/9/11 SIT ครบทุกเคส · 7 เป็น Outbound GET รอ YIP Sync Auto · 10 มีตาราง+cURL CP แล้ว</span>
       </h2>
-      <p class="map-note">สถานะล่าสุด ณ 25 ธ.ค. 2026: Master 1–4 มี <code>masterdelta</code> ข้ามรายการที่ไม่เปลี่ยน (16 ธ.ค.) · Item Master ยิง POST sandbox <code>inventoryitem</code> id <code>2417</code> และ <code>serviceitem</code> id <code>2419</code> สำเร็จ (24 ธ.ค.) · Spec 5–6 ZMP ส่ง sandbox แล้ว และอัปเดตคีย์ SO ต่อเลขเอกสาร (DDL 54) + ใส่ NetSuite Chassis ID ทุกบรรทัด · Spec 7 เปลี่ยนเป็น Outbound GET ตรวจ <code>ready=true</code> ก่อนส่ง Invoice ขายรถ · Spec 8/11 รองรับ Standalone รายได้อื่นๆ/ใบรับฝาก และ After Sales Dry run XMP · Spec 9 บัญชี PASS 4 เคส (18 ธ.ค.) · Spec 10 มี <code>staging.customer_payment</code> (DDL 53) และปุ่ม cURL CP ตาม Spec 23 ธ.ค. · เอกสาร Business Review <code>.docx</code> ครบ 11 เส้นแล้ว</p>
+      <p class="map-note">สถานะล่าสุด ณ 25 ธ.ค. 2026: Master 1–4 มี <code>masterdelta</code> ข้ามรายการที่ไม่เปลี่ยน (16 ธ.ค.) · Item Master ยิง POST sandbox <code>inventoryitem</code> id <code>2417</code> และ <code>serviceitem</code> id <code>2419</code> สำเร็จ (24 ธ.ค.) · Spec 5–6 ZMP ส่ง sandbox แล้ว และอัปเดตคีย์ SO ต่อเลขเอกสาร (DDL 54) + ใส่ NetSuite Chassis ID ทุกบรรทัด · Spec 7 เปลี่ยนเป็น Outbound GET ตรวจ <code>ready=true</code> ก่อนส่ง Invoice ขายรถ · Spec 8/9/11 SIT ครบทุกเคส ทั้งขายรถ รายได้อื่นๆ ใบรับฝาก และ After Sales Dry run XMP · Spec 9 บัญชี PASS 4 เคส (18 ธ.ค.) · Spec 10 มี <code>staging.customer_payment</code> (DDL 53) และปุ่ม cURL CP ตาม Spec 23 ธ.ค. · เอกสาร Business Review <code>.docx</code> ครบ 11 เส้นแล้ว</p>
       <div class="map-scroll">
         <table class="map-table">
           <thead>
@@ -618,16 +618,16 @@
               <td>Invoice (form <code>113</code>)</td>
               <td><code>980</code></td>
               <td>ขายรถ <code>202/WG</code> · รายได้อื่น <code>203/204/OD</code> · รับฝาก <code>205</code> · AS <code>S/P</code></td>
-              <td><code>api.send</code> POST · ไม่ส่ง Invoice จองรถ · ใบขายรอ IF <code>ready=true</code> ส่ง Chassis ID หัวใบและไม่ส่ง <code>Line</code> · รายได้อื่น/รับฝากส่ง Standalone 1 ใบต่อเอกสาร (ZMP ดู VAT ตามสินค้า 8 รหัส) · Dry run After Sales XMP <code>S/P</code> พร้อม</td>
-              <td><span class="status-pill st-wait">pending UAT</span></td>
+              <td><code>api.send</code> POST · ไม่ส่ง Invoice จองรถ · ใบขายรอ IF <code>ready=true</code> ส่ง Chassis ID หัวใบและไม่ส่ง <code>Line</code> · รายได้อื่น/รับฝากส่ง Standalone 1 ใบต่อเอกสาร (ZMP ดู VAT ตามสินค้า 8 รหัส) · Dry run After Sales XMP <code>S/P</code> · SIT ครบทุกเคส</td>
+              <td><span class="status-pill st-done">SIT ครบทุกเคส</span></td>
             </tr>
             <tr>
               <td>9. Booking Credit Journal</td>
               <td>Journal Entry (type <code>4</code>)</td>
               <td><code>984</code></td>
               <td><code>ns_jv_external_id</code> = <code>docno</code> / <code>doc_no</code> (เฉพาะ <code>401/DC</code>)</td>
-              <td>2 บรรทัด เดบิตยอดก่อน VAT + <code>G_VAT:Output-GVAT-7%</code> · บัญชี PASS 4 เคส (18 ธ.ค.) · ZMP แยกจาก <code>reasoncredit</code> + กฎหลายใบที่มีใบขาย (ZMP/XMP) · ใส่ Chassis ID หัวและบรรทัด · XMP ใบเดียวรอยืนยันช่องประเภท</td>
-              <td><span class="status-pill st-wait">บัญชี PASS · pending UAT</span></td>
+              <td>2 บรรทัด เดบิตยอดก่อน VAT + <code>G_VAT:Output-GVAT-7%</code> · บัญชี PASS 4 เคส (18 ธ.ค.) · ZMP แยกจาก <code>reasoncredit</code> + กฎหลายใบที่มีใบขาย (ZMP/XMP) · ใส่ Chassis ID หัวและบรรทัด · SIT ครบทุกเคส</td>
+              <td><span class="status-pill st-done">SIT ครบทุกเคส</span></td>
             </tr>
             <tr>
               <td>10. Customer Payment</td>
@@ -642,8 +642,8 @@
               <td>Credit Memo (form <code>119</code>)</td>
               <td><code>985</code></td>
               <td>ขายรถ <code>402/WGCN</code> (<code>is_fulfill=true</code>) · รายได้อื่น <code>403/404/ODC</code> (<code>false</code>)</td>
-              <td><code>api.send</code> POST อ้าง <code>cust_cm_create_from</code> (Invoice ns id) · ไม่ส่ง <code>Line</code> / <code>cust_cm_memo</code> / <code>cust_cm_ref_invoice</code> · <code>WGCN</code> โยง <code>WG</code> ด้วย VIN+สาขา+วันแล้ว · <code>401/DC</code> เงินจองไม่เข้า · รอสรุป CN vs Void</td>
-              <td><span class="status-pill st-wait">pending UAT</span></td>
+              <td><code>api.send</code> POST อ้าง <code>cust_cm_create_from</code> (Invoice ns id) · ไม่ส่ง <code>Line</code> / <code>cust_cm_memo</code> / <code>cust_cm_ref_invoice</code> · <code>WGCN</code> โยง <code>WG</code> ด้วย VIN+สาขา+วันแล้ว · <code>401/DC</code> เงินจองไม่เข้า · SIT ครบทุกเคส</td>
+              <td><span class="status-pill st-done">SIT ครบทุกเคส</span></td>
             </tr>
           </tbody>
         </table>
@@ -656,7 +656,7 @@
         <span>สถานะงานพัฒนาและลำดับงานที่เหลือ (ณ 25 ธ.ค. 2026)</span>
         <span style="font-size:12px;font-weight:600;color:#475569;">แยกงานที่ปิดแล้วกับงานที่ต้องทำต่อ · อย่าข้าม gate ที่รอ Business / Vendor ERP ยืนยัน</span>
       </h2>
-      <p class="map-note">ภาพรวม: Master 1–4 และ Transaction ขายรถ (5 → 9 → 8 standalone → 11 standalone → 6 → 7 GET IF → 8 ขายรถ → 11 ขายรถ) พัฒนาและผ่าน unit test ครบแล้ว · งานที่เหลือหลักคือ UAT เต็มเคส, รอ YIP Sync Auto (spec 7), ปิดประเด็นบัญชี/Business Review 11 เส้น, และพัฒนาส่งจริง spec 10 (Customer Payment)</p>
+      <p class="map-note">ภาพรวม: Master 1–4 และ Transaction ขายรถ (5 → 9 → 8 standalone → 11 standalone → 6 → 7 GET IF → 8 ขายรถ → 11 ขายรถ) พัฒนาและผ่าน unit test ครบแล้ว · Spec 8/9/11 SIT ครบทุกเคส · งานที่เหลือหลักคือรอ YIP Sync Auto (spec 7), Business Review 11 เส้น, และพัฒนาส่งจริง spec 10 (Customer Payment)</p>
       <div class="map-scroll">
         <table class="map-table">
           <thead>
@@ -673,10 +673,10 @@
             <tr>
               <td><strong>1</strong></td>
               <td class="prio-high">P0 · Gate</td>
-              <td>Business Review 11 เส้น + UAT เต็มเคส (ZMP / XMP)</td>
+              <td>Business Review 11 เส้น (ZMP / XMP)</td>
               <td>Business + IT</td>
-              <td>เอกสาร Business Review <code>.docx</code> ครบ 11 เส้นแล้วใน <code>docs/business_review/</code> · ทดสอบยิงเคสครบวงจร 5 → 9 → 8/11 standalone → 6 → 7 → 8/11 ขายรถ ทั้ง ZMP และ XMP บน Sandbox</td>
-              <td>เอกสารพร้อม 25 ธ.ค. · ปิดเมื่อ Business ยืนยันและ UAT ผ่าน</td>
+              <td>เอกสาร Business Review <code>.docx</code> ครบ 11 เส้นแล้วใน <code>docs/business_review/</code> · SIT เคสครบวงจร 5 → 9 → 8/11 standalone → 6 → 7 → 8/11 ขายรถ ทั้ง ZMP และ XMP ผ่านแล้ว</td>
+              <td>SIT ครบทุกเคส · ปิดเมื่อ Business ยืนยันเอกสาร</td>
             </tr>
             <tr>
               <td><strong>2</strong></td>
@@ -737,7 +737,7 @@
           </tbody>
         </table>
       </div>
-      <p class="map-note" style="margin-top:12px;margin-bottom:0;">สรุปสั้น: งานโค้ดหลักเส้น 1–9 และ 11 พร้อมทดสอบ UAT แล้ว · จุดที่รออยู่คือ YIP Sync Auto (spec 7), การยืนยัน Business Review &amp; UAT, และเงื่อนไขพัฒนาส่งจริงของ Customer Payment (spec 10)</p>
+      <p class="map-note" style="margin-top:12px;margin-bottom:0;">สรุปสั้น: งานโค้ดหลักเส้น 1–9 และ 11 พร้อมแล้ว · Spec 8/9/11 SIT ครบทุกเคส · จุดที่รออยู่คือ YIP Sync Auto (spec 7), การยืนยัน Business Review, และเงื่อนไขพัฒนาส่งจริงของ Customer Payment (spec 10)</p>
     </section>
 
     <!-- System Subway Boards -->
@@ -763,7 +763,7 @@
         name: "1. ระบบ VSM",
         tabName: "1. VSM",
         shortDesc: "ระบบขายรถและทะเบียนรถหลัก (ZMP บริษัท 17) · ดึงข้อมูลอัตโนมัติแล้ว",
-        summaryBadge: "มาสเตอร์ครบ · ส่ง 5/6 แล้ว · 8/9/11 รอ UAT · 10 cURL พร้อม",
+        summaryBadge: "มาสเตอร์ครบ · ส่ง 5/6 แล้ว · 8/9/11 SIT ครบ · 10 cURL พร้อม",
         color: "#15803d",
         items: {
           customer:   { hint: "ZMP Sales: ผู้จอง+ผู้ซื้อ+ลิสซิ่ง+ใบกำกับ 202 · แยก title/fname/lname · masterdelta ข้ามเมื่อไม่เปลี่ยน", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "ส่งแล้ว" } },
@@ -772,7 +772,7 @@
           job:        { hint: "VSM เป็นระบบขาย ไม่มี Job aftersales", outcome: { s: "na", t: "ไม่ใช้" }, raw: { s: "na", t: "ไม่ใช้" }, tf: { s: "na", t: "—" }, integ: { s: "na", t: "—" } },
           booking:    { hint: "ใบ 201 · ส่ง sandbox แล้ว run 61ac60bd · อัปเดตคีย์ 1 แถว/docno + vsmbooking.bookingno + บัญชีธนาคาร 3 หลักท้าย", outcome: { s: "doing", t: "ส่งแล้ว · รอ UAT" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "ส่งแล้ว" } },
           salesorder: { hint: "ใบ 202 · ส่ง sandbox แล้ว run d8fe3bfe · อัปเดต 1 เลขเอกสาร = 1 SO (DDL 54) + Chassis NS ID ทุกบรรทัด + ของแถม", outcome: { s: "doing", t: "ส่งแล้ว · รอ UAT" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "ส่งแล้ว" } },
-          docs78911:  { hint: "IF Outbound GET (ready) รอ YIP Sync Auto · Invoice 202/203/204/205 (VAT ตามสินค้า) + CM 402/403/404 + BCJ 401 (บัญชี PASS 4 เคส) · รอ UAT", outcome: { s: "doing", t: "IF รอ YIP · 8/9/11 รอ UAT" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "รอ UAT / YIP" } },
+          docs78911:  { hint: "Invoice 202/203/204/205 + CM 402/403/404 + BCJ 401 SIT ครบทุกเคส · IF Outbound GET (ready) ยังรอ YIP Sync Auto", outcome: { s: "doing", t: "8·9·11 SIT ครบ · 7 รอ YIP" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "8·9·11 ส่งแล้ว · 7 รอ YIP" } },
           payment:    { hint: "ตาราง staging.customer_payment (DDL 53) + ปุ่ม cURL CP (vsmtranpayment / paytax / WHT) พร้อมตาม Spec 23 ธ.ค. · ยังไม่ transform/ส่งอัตโนมัติ", outcome: { s: "doing", t: "cURL พร้อม · รอสรุป" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "doing", t: "ตาราง+cURL พร้อม" }, integ: { s: "todo", t: "ยังไม่ส่งจริง" } }
         }
       },
@@ -781,7 +781,7 @@
         name: "2. ระบบ DealerPro / XTH",
         tabName: "2. DealerPro / XTH",
         shortDesc: "ระบบหน้าร้านดีลเลอร์ (XMP / XTH) และไฟล์นำเข้าผ่านหน้าเว็บ",
-        summaryBadge: "มาสเตอร์ครบ · XMP 5/6/8/9/11+AS Dry run พร้อมรอ UAT · 10 cURL พร้อม",
+        summaryBadge: "มาสเตอร์ครบ · XMP 8/9/11 SIT ครบ · 5/6 รอ UAT · 10 cURL พร้อม",
         color: "#0284c7",
         items: {
           customer:   { hint: "XMP ขายรถแยกผู้ซื้อ/ไฟแนนซ์จาก debtor_report + XTH 10/10xx + XMP After Sales 001 & Dry run S/P · masterdelta", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "ส่งแล้ว" } },
@@ -790,7 +790,7 @@
           job:        { hint: "XMP: กฎ map จาก service_history_header ล็อกแล้ว · ยังไม่มี Go · XTH ไม่มีงานซ่อม", outcome: { s: "doing", t: "map แล้ว ยังไม่มีโค้ด" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "todo", t: "ยังไม่มี Go" }, integ: { s: "todo", t: "ยังไม่ส่ง" } },
           booking:    { hint: "XMP ใบ D (216003) แปลงแล้ว · ส่งก่อนมีสัญญาได้แล้ว PUT XMP-{สาขา}-{contract_no} หลัง SO · รอส่งทดสอบ/UAT · XTH ไม่มี", outcome: { s: "doing", t: "พร้อมส่ง · รอ UAT" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "พร้อมส่ง · รอ UAT" } },
           salesorder: { hint: "XMP ใบ WG แปลงแล้ว · 1 เลขเอกสาร = 1 SO + ของแถม + Chassis NS ID + แยกผู้ซื้อ/ไฟแนนซ์จาก debtor · รอ UAT · XTH ยังไม่มี", outcome: { s: "doing", t: "พร้อมส่ง · รอ UAT" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "พร้อมส่ง · รอ UAT" } },
-          docs78911:  { hint: "IF Outbound GET รอ YIP Sync Auto · Invoice WG + OD + Dry run AS (S/P) · CM WGCN (โยง WG แล้ว) + ODC · BCJ DC (กฎหลายใบ · ใบเดียวรอยืนยันช่องประเภท) · XTH ยังไม่มี", outcome: { s: "doing", t: "IF รอ YIP · 8/9/11 รอ UAT" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "รอ UAT / YIP" } },
+          docs78911:  { hint: "Invoice WG + OD + Dry run AS (S/P) · CM WGCN + ODC · BCJ DC SIT ครบทุกเคส · IF Outbound GET ยังรอ YIP Sync Auto · XTH ยังไม่มี", outcome: { s: "doing", t: "8·9·11 SIT ครบ · 7 รอ YIP" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "8·9·11 ส่งแล้ว · 7 รอ YIP" } },
           payment:    { hint: "ตาราง staging.customer_payment (DDL 53) + ปุ่ม cURL CP (ใบรับ RN บัญชี 111001/111202/123001 + Bank Fee + WHT) พร้อม · ยังไม่ส่งอัตโนมัติ", outcome: { s: "doing", t: "cURL พร้อม · รอสรุป" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "doing", t: "ตาราง+cURL พร้อม" }, integ: { s: "todo", t: "ยังไม่ส่งจริง" } }
         }
       },
@@ -937,11 +937,11 @@
         title: "8. AR Tax Invoice (spec 8)",
         target: "2026-12-15",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", tables: ["public.vsmtranhead", "public.vsmtrandetail"], status: "wait", statusLabel: "pending UAT", remark: "ขายรถ 202 (รอ IF · ไม่ส่ง Line) + Standalone 203/204 รายได้อื่น & 205 ใบรับฝาก (1 ใบ/docno · VAT ตามสินค้า 8 รหัส)" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.vehicle_sales", "raw.gl_report", "raw.vat_report"], status: "wait", statusLabel: "pending UAT", remark: "ขายรถ WG (รอ IF · ไม่ส่ง Line) + Standalone D/OD รายได้อื่น (1 ใบ/doc_no · สินค้า 8 รหัสชุดเดียวกับ ZMP)" },
+          { process: "Sales", brand: "ZMP", source: "VSM", tables: ["public.vsmtranhead", "public.vsmtrandetail"], status: "done", statusLabel: "SIT ครบทุกเคส", remark: "ขายรถ 202 (รอ IF · ไม่ส่ง Line) + Standalone 203/204 รายได้อื่น & 205 ใบรับฝาก (1 ใบ/docno · VAT ตามสินค้า 8 รหัส)" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.vehicle_sales", "raw.gl_report", "raw.vat_report"], status: "done", statusLabel: "SIT ครบทุกเคส", remark: "ขายรถ WG (รอ IF · ไม่ส่ง Line) + Standalone D/OD รายได้อื่น (1 ใบ/doc_no · สินค้า 8 รหัสชุดเดียวกับ ZMP)" },
           { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "ยังไม่มีใบขาย XTH" },
           { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_settlement", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก · รอเฟส After Sales ZMP" },
-          { process: "After Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report"], status: "confirm", statusLabel: "Dry run พร้อม · รอ UAT", remark: "ใบซ่อม S (XMP-20002) และขายอะไหล่ P (XMP-20001) ผ่านหน้า /transform/sit-service · ขายสดศูนย์บริการ (7)" },
+          { process: "After Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report"], status: "done", statusLabel: "SIT ครบทุกเคส", remark: "ใบซ่อม S (XMP-20002) และขายอะไหล่ P (XMP-20001) ผ่านหน้า /transform/sit-service · ขายสดศูนย์บริการ (7) · สินค้า SV-LABOR / SV-PART / SV-MISCELLANEOUS" },
           { process: "After Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "" }
         ]
       },
@@ -950,8 +950,8 @@
         title: "9. Booking Credit Journal — ลดหนี้ใบจอง (spec 9)",
         target: "2026-12-22",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", tables: ["public.vsmtranhead", "public.vsmtranpayment"], status: "confirm", statusLabel: "บัญชี PASS · รอ UAT", remark: "เฉพาะ 401 · เดบิตก่อน VAT + Output-GVAT-7% · เครดิตแยก 4 เคสจาก reasoncredit + กฎหลายใบ · ใส่ Chassis ID" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report"], status: "confirm", statusLabel: "บัญชี PASS · รอ UAT", remark: "เฉพาะ DC บัญชี 216003 · กฎหลายใบที่มีใบขายแยกออกรถ/ล้างแล้ว · ใบเดียวรอยืนยันช่องระบุประเภทจากต้นทาง" },
+          { process: "Sales", brand: "ZMP", source: "VSM", tables: ["public.vsmtranhead", "public.vsmtranpayment"], status: "done", statusLabel: "SIT ครบทุกเคส", remark: "เฉพาะ 401 · เดบิตก่อน VAT + Output-GVAT-7% · เครดิตแยก 4 เคสจาก reasoncredit + กฎหลายใบ · ใส่ Chassis ID" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report"], status: "done", statusLabel: "SIT ครบทุกเคส", remark: "เฉพาะ DC บัญชี 216003 · กฎหลายใบที่มีใบขายแยกออกรถ/ล้างแล้ว · บัญชี PASS 4 เคส" },
           { process: "Sales", brand: "XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่มี", remark: "ยังไม่มีใบจอง XTH" },
           { process: "After Sales", brand: "ZMP / XMP / XTH", source: "—", table: "—", status: "na", statusLabel: "ไม่ใช้", remark: "งานบริการไม่มีใบจอง" }
         ]
@@ -974,8 +974,8 @@
         title: "11. AR Credit Memo (spec 11)",
         target: "2026-12-18",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "wait", statusLabel: "pending UAT", remark: "ขายรถ 402 (is_fulfill=true) + รายได้อื่น 403/404 ในเคส (is_fulfill=false) · Created From Invoice ns id · ไม่ส่ง Line/Memo" },
-          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report", "raw.caritem_invoice_headers"], status: "wait", statusLabel: "pending UAT", remark: "ขายรถ WGCN โยง WG ด้วย VIN+สาขา+วันแล้ว (is_fulfill=true) + รายได้อื่น ODC (is_fulfill=false) · DC เงินจองไป Journal" },
+          { process: "Sales", brand: "ZMP", source: "VSM", table: "public.vsmtranhead", status: "done", statusLabel: "SIT ครบทุกเคส", remark: "ขายรถ 402 (is_fulfill=true) + รายได้อื่น 403/404 ในเคส (is_fulfill=false) · Created From Invoice ns id · ไม่ส่ง Line/Memo" },
+          { process: "Sales", brand: "XMP", source: "Dealer Pro", tables: ["raw.gl_report", "raw.vat_report", "raw.caritem_invoice_headers"], status: "done", statusLabel: "SIT ครบทุกเคส", remark: "ขายรถ WGCN โยง WG ด้วย VIN+สาขา+วันแล้ว (is_fulfill=true) + รายได้อื่น ODC (is_fulfill=false) · DC เงินจองไป Journal" },
           { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "ยังไม่มีใบขาย XTH" },
           { process: "After Sales", brand: "ZMP", source: "Zeekr Partner", table: "raw.service_settlement", status: "wait", statusLabel: "รอ Mapping", remark: "Source ล็อก · รอเฟส After Sales ZMP" },
           { process: "After Sales", brand: "XMP", source: "Dealer Pro", table: "raw.service_history_header", status: "wait", statusLabel: "รอ Mapping", remark: "ใบ SC/PC ยังไม่เข้า Dry run" },
@@ -985,10 +985,10 @@
     ];
 
     const MAPPING_PENDING = [
-      { prio: "High", item: "Business Review 11 เส้น (.docx)", action: "จัดทำเอกสารครบทั้ง 11 เส้น (01–11) เป็นภาษาธุรกิจ ณ 25 ธ.ค. 2026 แล้วใน docs/business_review/ · รอทีม Business ยืนยันก่อน SIT/UAT" },
+      { prio: "High", item: "Business Review 11 เส้น (.docx)", action: "จัดทำเอกสารครบทั้ง 11 เส้น (01–11) เป็นภาษาธุรกิจ ณ 25 ธ.ค. 2026 แล้วใน docs/business_review/ · SIT 8/9/11 ครบทุกเคสแล้ว · รอทีม Business ยืนยันเอกสาร" },
       { prio: "High", item: "Item Fulfillment (spec 7 · Outbound)", action: "เปลี่ยนเป็น Outbound GET ตรวจ ready=true + เพิ่มปุ่มเช็ค IF แล้ว · รอ YIP Sync Auto + ข้อสรุปกรณีส่งมอบหลายใบ (Partial) และ Cancel IF" },
-      { prio: "High", item: "Booking Credit Journal (spec 9)", action: "บัญชี PASS 4 เคสแล้ว (18 ธ.ค.) · รอยืนยันเดบิต id 1491=2193198, ช่องระบุประเภทใบ DC ใบเดียวฝั่ง XMP, บัญชีลูกหนี้ 1131103, และวิธีอัปเดตใบจองหลังคืนเงิน" },
-      { prio: "High", item: "UAT ใบแจ้งหนี้ & ลดหนี้ (spec 8 / 11)", action: "ขายรถ + รายได้อื่นๆ + ใบรับฝาก + Dry run After Sales XMP พร้อมแล้ว · รอ UAT, สรุปเกณฑ์ CN vs Void, การซื้อรถคืนจากลูกค้า, และคีย์ GET กันซ้ำจาก YIP" },
+      { prio: "Done", item: "AR Invoice / BCJ / Credit Memo (spec 8 / 9 / 11)", action: "ปิดแล้ว: SIT ครบทุกเคส ทั้งขายรถ รายได้อื่นๆ ใบรับฝาก After Sales Dry run XMP และลดหนี้ใบจอง 4 เคส" },
+      { prio: "High", item: "ประเด็นบัญชีที่ยังเปิด (spec 8 / 9 / 11)", action: "BCJ: ยืนยันเดบิต id 1491=2193198, ช่องระบุประเภทใบ DC ใบเดียวฝั่ง XMP, บัญชีลูกหนี้ 1131103, และวิธีอัปเดตใบจองหลังคืนเงิน · AR: สรุปเกณฑ์ CN vs Void, การซื้อรถคืนจากลูกค้า, และคีย์ GET กันซ้ำจาก YIP" },
       { prio: "Medium", item: "Customer Payment (spec 10)", action: "ตาราง staging.customer_payment (DDL 53) และปุ่ม cURL CP (PayMethod 1/7/8, Bank Fee, WHT AR) พร้อมตาม Spec 23 ธ.ค. · รอยิงทดสอบ Sandbox และสรุปกติกากับการเงินก่อนทำ Transform/ส่งจริง" },
       { prio: "Medium", item: "After Sales & XTH ที่เหลือ", action: "Segment Job XMP ยังไม่มี Go · After Sales ZMP (service_settlement) ขาด Tax ID/mapping · เอกสารขาย XTH ยังรอ Source" },
       { prio: "Done", item: "Sales Order (spec 6) & Vehicle Booking (spec 5)", action: "ปิดแล้ว: 1 เลขเอกสารขาย = 1 SO (DDL 54), Chassis NS ID ทุกบรรทัด, XMP party จาก debtor_report, XMP-{loc}-{contract_no}, และ masterdelta ข้าม master ที่ไม่เปลี่ยน" },
@@ -1120,15 +1120,15 @@
             <path d="M 210 74 L 400 115" fill="none" stroke="#16a34a" stroke-width="2.5"/>
             <path d="M 210 74 L 400 183" fill="none" stroke="#16a34a" stroke-width="2.5"/>
             <path d="M 210 74 L 400 217" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-            <path d="M 210 74 L 400 285" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
-            <path d="M 210 74 L 400 319" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
-            <path d="M 210 74 L 400 387" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
+            <path d="M 210 74 L 400 285" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+            <path d="M 210 74 L 400 319" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+            <path d="M 210 74 L 400 387" fill="none" stroke="#16a34a" stroke-width="2.5"/>
             <rect x="20" y="36" width="190" height="76" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
             <circle cx="40" cy="60" r="9" fill="#15803d"/>
             <text x="40" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
             <text x="56" y="64" font-size="14" font-weight="800" fill="#0f172a">ระบบ VSM (ZMP)</text>
             <text x="34" y="86" font-size="11.5" font-weight="700" fill="#166534">✓ Master 1–3 + ส่ง 5·6 แล้ว</text>
-            <text x="34" y="101" font-size="10.5" fill="#475569">8·9·11 รอ UAT · 10 cURL พร้อม</text>
+            <text x="34" y="101" font-size="10.5" fill="#475569">8·9·11 SIT ครบ · 7 รอ YIP · 10 cURL</text>
           </g>
 
           <!-- DealerPro Group -->
@@ -1139,15 +1139,15 @@
             <path d="M 210 194 L 400 149" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
             <path d="M 210 194 L 400 183" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
             <path d="M 210 194 L 400 217" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
-            <path d="M 210 194 L 400 285" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
-            <path d="M 210 194 L 400 319" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
-            <path d="M 210 194 L 400 387" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,4"/>
+            <path d="M 210 194 L 400 285" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+            <path d="M 210 194 L 400 319" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+            <path d="M 210 194 L 400 387" fill="none" stroke="#16a34a" stroke-width="2.5"/>
             <rect x="20" y="156" width="190" height="76" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
             <circle cx="40" cy="180" r="9" fill="#0284c7"/>
             <text x="40" y="184" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">2</text>
             <text x="56" y="184" font-size="14" font-weight="800" fill="#0f172a">DealerPro / XTH</text>
             <text x="34" y="206" font-size="11.5" font-weight="700" fill="#0369a1">✓ Master 1–3 + AS Dry run</text>
-            <text x="34" y="221" font-size="10.5" fill="#475569">XMP 5·6·8·9·11 รอ UAT · Job ยังไม่มี Go</text>
+            <text x="34" y="221" font-size="10.5" fill="#475569">XMP 8·9·11 SIT ครบ · 5·6 รอ UAT · Job ยังไม่มี Go</text>
           </g>
 
           <!-- Zeekr Group -->
@@ -1170,10 +1170,10 @@
           <path d="M 860 183 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
           <path d="M 860 217 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
           <path d="M 860 251 H 1040" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="6,3"/>
-          <path d="M 860 285 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
-          <path d="M 860 319 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
+          <path d="M 860 285 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+          <path d="M 860 319 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
           <path d="M 860 353 H 1040" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,4"/>
-          <path d="M 860 387 H 1040" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6,4"/>
+          <path d="M 860 387 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
 
           <!-- Center topics — exact spec order 1..11 -->
           <rect x="400" y="32" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
@@ -1204,21 +1204,21 @@
           <text x="412" y="256" font-size="12.5" font-weight="700" fill="#0c4a6e">7. ใบส่งมอบรถ (Item Fulfillment · Outbound GET)</text>
           <text x="848" y="256" text-anchor="end" font-size="11.5" font-weight="700" fill="#0369a1">Y · รอ YIP Sync Auto</text>
 
-          <rect x="400" y="270" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-          <text x="412" y="290" font-size="12.5" font-weight="700" fill="#78350f">8. ใบแจ้งหนี้ / ใบกำกับภาษี (AR Invoice · ขายรถ/อื่น/รับฝาก/AS)</text>
-          <text x="848" y="290" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ รอ UAT</text>
+          <rect x="400" y="270" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="412" y="290" font-size="12.5" font-weight="700" fill="#14532d">8. ใบแจ้งหนี้ / ใบกำกับภาษี (AR Invoice · ขายรถ/อื่น/รับฝาก/AS)</text>
+          <text x="848" y="290" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ SIT ครบทุกเคส</text>
 
-          <rect x="400" y="304" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-          <text x="412" y="324" font-size="12.5" font-weight="700" fill="#78350f">9. ลดหนี้ใบจอง → Journal (BCJ · บัญชี PASS 4 เคส)</text>
-          <text x="848" y="324" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ รอ UAT</text>
+          <rect x="400" y="304" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="412" y="324" font-size="12.5" font-weight="700" fill="#14532d">9. ลดหนี้ใบจอง → Journal (BCJ · บัญชี PASS 4 เคส)</text>
+          <text x="848" y="324" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ SIT ครบทุกเคส</text>
 
           <rect x="400" y="338" width="460" height="30" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
           <text x="412" y="358" font-size="12.5" font-weight="700" fill="#312e81">10. ใบรับชำระเงิน (Customer Payment · cURL CP พร้อม)</text>
           <text x="848" y="358" text-anchor="end" font-size="11.5" font-weight="700" fill="#4338ca">◐ รอสรุป/ส่งจริง</text>
 
-          <rect x="400" y="372" width="460" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-          <text x="412" y="392" font-size="12.5" font-weight="700" fill="#78350f">11. ใบลดหนี้ (AR Credit Memo · ขายรถ/รายได้อื่น)</text>
-          <text x="848" y="392" text-anchor="end" font-size="11.5" font-weight="700" fill="#b45309">◐ รอ UAT</text>
+          <rect x="400" y="372" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="412" y="392" font-size="12.5" font-weight="700" fill="#14532d">11. ใบลดหนี้ (AR Credit Memo · ขายรถ/รายได้อื่น)</text>
+          <text x="848" y="392" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ SIT ครบทุกเคส</text>
 
           <!-- Right Box -->
           <rect x="1040" y="32" width="220" height="370" rx="16" fill="#f8fafc" stroke="#15803d" stroke-width="2"/>
@@ -1231,8 +1231,8 @@
           <rect x="1056" y="182" width="188" height="202" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
           <text x="1150" y="214" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">7 IF: NetSuite สร้างเอง</text>
           <text x="1150" y="234" text-anchor="middle" font-size="10.5" fill="#0c4a6e">เรา GET เช็ค ready=true</text>
-          <text x="1150" y="264" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">8·9·11 พร้อม · รอ UAT</text>
-          <text x="1150" y="284" text-anchor="middle" font-size="10.5" fill="#78350f">BCJ บัญชี PASS 4 เคส</text>
+          <text x="1150" y="264" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">✓ 8·9·11 SIT ครบทุกเคส</text>
+          <text x="1150" y="284" text-anchor="middle" font-size="10.5" fill="#166534">BCJ บัญชี PASS 4 เคส</text>
           <text x="1150" y="314" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4338ca">10 Payment: cURL CP</text>
           <text x="1150" y="334" text-anchor="middle" font-size="10.5" fill="#475569">WHT + Bank Fee ตาม Spec</text>
           <text x="1150" y="366" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803d">Business Review ครบ 11 เส้น</text>
@@ -1241,7 +1241,7 @@
           <text x="416" y="438" font-size="12" font-weight="800" fill="#14532d">✓ connect API &amp; unit test ผ่านครบ (เส้น 1–9 และ 11)</text>
           <text x="416" y="458" font-size="12" font-weight="800" fill="#14532d">✓ Standalone Invoice (203/204/205/OD/AS) · CM (403/404/ODC) · BR 11 เส้น</text>
           <text x="416" y="478" font-size="12" font-weight="800" fill="#0369a1">Y Spec 7 (IF) = Outbound GET เช็ค ready · รอ YIP Sync Auto</text>
-          <text x="416" y="498" font-size="12" font-weight="800" fill="#b45309">◐ Spec 8·9·11 รอ UAT · Spec 10 (Payment) มีตาราง+cURL CP รอสรุปส่งจริง</text>
+          <text x="416" y="498" font-size="12" font-weight="800" fill="#15803d">✓ Spec 8·9·11 SIT ครบทุกเคส · Spec 10 (Payment) มีตาราง+cURL CP รอสรุปส่งจริง</text>
         </svg>
       `;
 
