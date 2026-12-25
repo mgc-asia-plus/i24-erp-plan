@@ -473,7 +473,7 @@
     <section class="card diagram-card">
       <h2 class="card-title">
         <span id="diagramTitle">แผนภาพรวมทั้งโครงการ (3 ระบบต้นทาง → 11 เรื่อง → NetSuite)</span>
-        <span style="font-size:12px;font-weight:600;color:#475569;">เส้นทึบเขียว = ครบวงจร · เส้นฟ้า = รอ YIP Sync · เส้นประส้ม = กำลังทำ · เส้นเทา = รอทำ</span>
+        <span style="font-size:12px;font-weight:600;color:#475569;">เส้นทึบเขียว = ครบวงจร · เส้นประส้ม = กำลังทำ · เส้นเทา = รอทำ</span>
       </h2>
       <div class="svg-wrap" id="svgWrap"></div>
     </section>
@@ -483,7 +483,6 @@
       <span>คำอธิบายสัญลักษณ์:</span>
       <span class="lg-item"><span class="lg-dot d-done">✓</span> เสร็จสมบูรณ์</span>
       <span class="lg-item"><span class="lg-dot d-doing">◐</span> มีข้อมูลบางส่วน / ได้กติกาแล้ว / ปลายทางรอข้อมูล</span>
-      <span class="lg-item"><span class="lg-dot d-yip">Y</span> รอ YIP Sync Auto</span>
       <span class="lg-item"><span class="lg-dot d-todo">○</span> ยังไม่เริ่ม</span>
       <span class="lg-item"><span class="lg-dot d-unknown">?</span> ยังไม่ทราบรายละเอียด</span>
       <span class="lg-item">เป้า = Internal End ของแต่ละ API</span>
@@ -541,9 +540,9 @@
     <section class="card map-card">
       <h2 class="card-title">
         <span>ทดสอบ API · ครบทั้ง 11 เส้น (Master 1–4 + Transaction 5–11)</span>
-        <span style="font-size:12px;font-weight:600;color:#475569;">connect API และ unit test ผ่าน · 8/9/11 SIT ครบทุกเคส · 7 เป็น Outbound GET รอ YIP Sync Auto · 10 มีตาราง+cURL CP แล้ว</span>
+        <span style="font-size:12px;font-weight:600;color:#475569;">connect API และ unit test ผ่าน · 7 เรียบร้อย · 8/9/11 SIT ครบทุกเคส · 10 มีตาราง+cURL CP แล้ว</span>
       </h2>
-      <p class="map-note">สถานะล่าสุด ณ 25 ธ.ค. 2026: Master 1–4 มี <code>masterdelta</code> ข้ามรายการที่ไม่เปลี่ยน (16 ธ.ค.) · Item Master ยิง POST sandbox <code>inventoryitem</code> id <code>2417</code> และ <code>serviceitem</code> id <code>2419</code> สำเร็จ (24 ธ.ค.) · Spec 5–6 ZMP ส่ง sandbox แล้ว และอัปเดตคีย์ SO ต่อเลขเอกสาร (DDL 54) + ใส่ NetSuite Chassis ID ทุกบรรทัด · Spec 7 เปลี่ยนเป็น Outbound GET ตรวจ <code>ready=true</code> ก่อนส่ง Invoice ขายรถ · Spec 8/9/11 SIT ครบทุกเคส ทั้งขายรถ รายได้อื่นๆ ใบรับฝาก และ After Sales Dry run XMP · Spec 9 บัญชี PASS 4 เคส (18 ธ.ค.) · Spec 10 มี <code>staging.customer_payment</code> (DDL 53) และปุ่ม cURL CP ตาม Spec 23 ธ.ค. · เอกสาร Business Review <code>.docx</code> ครบ 11 เส้นแล้ว</p>
+      <p class="map-note">สถานะล่าสุด ณ 25 ธ.ค. 2026: Master 1–4 มี <code>masterdelta</code> ข้ามรายการที่ไม่เปลี่ยน (16 ธ.ค.) · Item Master ยิง POST sandbox <code>inventoryitem</code> id <code>2417</code> และ <code>serviceitem</code> id <code>2419</code> สำเร็จ (24 ธ.ค.) · Spec 5–6 ZMP ส่ง sandbox แล้ว และอัปเดตคีย์ SO ต่อเลขเอกสาร (DDL 54) + ใส่ NetSuite Chassis ID ทุกบรรทัด · Spec 7 Outbound GET ตรวจ <code>ready=true</code> เรียบร้อย · Spec 8/9/11 SIT ครบทุกเคส ทั้งขายรถ รายได้อื่นๆ ใบรับฝาก และ After Sales Dry run XMP · Spec 9 บัญชี PASS 4 เคส (18 ธ.ค.) · Spec 10 มี <code>staging.customer_payment</code> (DDL 53) และปุ่ม cURL CP ตาม Spec 23 ธ.ค. · เอกสาร Business Review <code>.docx</code> ครบ 11 เส้นแล้ว</p>
       <div class="map-scroll">
         <table class="map-table">
           <thead>
@@ -610,8 +609,8 @@
               <td>Item Fulfillment (Outbound)</td>
               <td><code>981</code></td>
               <td>GET <code>?cust_if_create_from={SO ns id}</code> · ตรวจ <code>ready=true</code></td>
-              <td>NetSuite เป็นผู้สร้าง IF · โค้ดเช็ค <code>ready</code> (<code>if.check</code>) + ปุ่ม <strong>เช็ค IF</strong> ใน Send Test พร้อมแล้ว · POST (form <code>125</code>) เหลือไว้ทดสอบ sandbox · ยังไม่มีฟิลด์ยกเลิกใน Spec</td>
-              <td><span class="status-pill st-yip">pending YIP Sync Auto</span></td>
+              <td>NetSuite เป็นผู้สร้าง IF · โค้ดเช็ค <code>ready</code> (<code>if.check</code>) + ปุ่ม <strong>เช็ค IF</strong> ใน Send Test · POST (form <code>125</code>) เหลือไว้ทดสอบ sandbox · YIP Sync Auto เรียบร้อย</td>
+              <td><span class="status-pill st-done">เรียบร้อย</span></td>
             </tr>
             <tr>
               <td>8. AR Invoice</td>
@@ -656,7 +655,7 @@
         <span>สถานะงานพัฒนาและลำดับงานที่เหลือ (ณ 25 ธ.ค. 2026)</span>
         <span style="font-size:12px;font-weight:600;color:#475569;">แยกงานที่ปิดแล้วกับงานที่ต้องทำต่อ · อย่าข้าม gate ที่รอ Business / Vendor ERP ยืนยัน</span>
       </h2>
-      <p class="map-note">ภาพรวม: Master 1–4 และ Transaction ขายรถ (5 → 9 → 8 standalone → 11 standalone → 6 → 7 GET IF → 8 ขายรถ → 11 ขายรถ) พัฒนาและผ่าน unit test ครบแล้ว · Spec 8/9/11 SIT ครบทุกเคส · งานที่เหลือหลักคือรอ YIP Sync Auto (spec 7), Business Review 11 เส้น, และพัฒนาส่งจริง spec 10 (Customer Payment)</p>
+      <p class="map-note">ภาพรวม: Master 1–4 และ Transaction ขายรถ (5 → 9 → 8 standalone → 11 standalone → 6 → 7 GET IF → 8 ขายรถ → 11 ขายรถ) พัฒนาและผ่าน unit test ครบแล้ว · Spec 7 เรียบร้อย · Spec 8/9/11 SIT ครบทุกเคส · งานที่เหลือหลักคือ Business Review 11 เส้น และพัฒนาส่งจริง spec 10 (Customer Payment)</p>
       <div class="map-scroll">
         <table class="map-table">
           <thead>
@@ -680,11 +679,11 @@
             </tr>
             <tr>
               <td><strong>2</strong></td>
-              <td class="prio-high">P0 · External</td>
+              <td><span class="status-pill st-done">ปิดแล้ว</span></td>
               <td>Item Fulfillment (spec 7) · YIP Sync Auto</td>
               <td>Vendor ERP (YIP) + IT</td>
-              <td>ฝั่งเราเปลี่ยนเป็น Outbound GET ตรวจ <code>ready=true</code> และเพิ่มปุ่ม <strong>เช็ค IF</strong> ใน Send Test แล้ว · รอ YIP เปิด Sync Auto + ตอบกติกา partial fulfillment (หลาย IF ต่อ 1 SO) และกรณี Cancel IF</td>
-              <td>pending YIP Sync Auto · ปิดเมื่อทดสอบจริงครบเคส</td>
+              <td>Outbound GET ตรวจ <code>ready=true</code> และปุ่ม <strong>เช็ค IF</strong> ใน Send Test พร้อม · YIP Sync Auto เรียบร้อย</td>
+              <td>เรียบร้อย</td>
             </tr>
             <tr>
               <td><strong>3</strong></td>
@@ -737,7 +736,7 @@
           </tbody>
         </table>
       </div>
-      <p class="map-note" style="margin-top:12px;margin-bottom:0;">สรุปสั้น: งานโค้ดหลักเส้น 1–9 และ 11 พร้อมแล้ว · Spec 8/9/11 SIT ครบทุกเคส · จุดที่รออยู่คือ YIP Sync Auto (spec 7), การยืนยัน Business Review, และเงื่อนไขพัฒนาส่งจริงของ Customer Payment (spec 10)</p>
+      <p class="map-note" style="margin-top:12px;margin-bottom:0;">สรุปสั้น: งานโค้ดหลักเส้น 1–9 และ 11 พร้อมแล้ว · Spec 7 เรียบร้อย · Spec 8/9/11 SIT ครบทุกเคส · จุดที่รออยู่คือการยืนยัน Business Review และเงื่อนไขพัฒนาส่งจริงของ Customer Payment (spec 10)</p>
     </section>
 
     <!-- System Subway Boards -->
@@ -763,7 +762,7 @@
         name: "1. ระบบ VSM",
         tabName: "1. VSM",
         shortDesc: "ระบบขายรถและทะเบียนรถหลัก (ZMP บริษัท 17) · ดึงข้อมูลอัตโนมัติแล้ว",
-        summaryBadge: "มาสเตอร์ครบ · ส่ง 5/6 แล้ว · 8/9/11 SIT ครบ · 10 cURL พร้อม",
+        summaryBadge: "มาสเตอร์ครบ · ส่ง 5/6 แล้ว · 7 เรียบร้อย · 8/9/11 SIT ครบ · 10 cURL พร้อม",
         color: "#15803d",
         items: {
           customer:   { hint: "ZMP Sales: ผู้จอง+ผู้ซื้อ+ลิสซิ่ง+ใบกำกับ 202 · แยก title/fname/lname · masterdelta ข้ามเมื่อไม่เปลี่ยน", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "ส่งแล้ว" } },
@@ -772,7 +771,7 @@
           job:        { hint: "VSM เป็นระบบขาย ไม่มี Job aftersales", outcome: { s: "na", t: "ไม่ใช้" }, raw: { s: "na", t: "ไม่ใช้" }, tf: { s: "na", t: "—" }, integ: { s: "na", t: "—" } },
           booking:    { hint: "ใบ 201 · ส่ง sandbox แล้ว run 61ac60bd · อัปเดตคีย์ 1 แถว/docno + vsmbooking.bookingno + บัญชีธนาคาร 3 หลักท้าย", outcome: { s: "doing", t: "ส่งแล้ว · รอ UAT" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "ส่งแล้ว" } },
           salesorder: { hint: "ใบ 202 · ส่ง sandbox แล้ว run d8fe3bfe · อัปเดต 1 เลขเอกสาร = 1 SO (DDL 54) + Chassis NS ID ทุกบรรทัด + ของแถม", outcome: { s: "doing", t: "ส่งแล้ว · รอ UAT" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "ส่งแล้ว" } },
-          docs78911:  { hint: "Invoice 202/203/204/205 + CM 402/403/404 + BCJ 401 SIT ครบทุกเคส · IF Outbound GET (ready) ยังรอ YIP Sync Auto", outcome: { s: "doing", t: "8·9·11 SIT ครบ · 7 รอ YIP" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "8·9·11 ส่งแล้ว · 7 รอ YIP" } },
+          docs78911:  { hint: "IF Outbound GET (ready) เรียบร้อย · Invoice 202/203/204/205 + CM 402/403/404 + BCJ 401 SIT ครบทุกเคส", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "ส่งแล้ว" } },
           payment:    { hint: "ตาราง staging.customer_payment (DDL 53) + ปุ่ม cURL CP (vsmtranpayment / paytax / WHT) พร้อมตาม Spec 23 ธ.ค. · ยังไม่ transform/ส่งอัตโนมัติ", outcome: { s: "doing", t: "cURL พร้อม · รอสรุป" }, raw: { s: "done", t: "ดึงแล้ว" }, tf: { s: "doing", t: "ตาราง+cURL พร้อม" }, integ: { s: "todo", t: "ยังไม่ส่งจริง" } }
         }
       },
@@ -781,7 +780,7 @@
         name: "2. ระบบ DealerPro / XTH",
         tabName: "2. DealerPro / XTH",
         shortDesc: "ระบบหน้าร้านดีลเลอร์ (XMP / XTH) และไฟล์นำเข้าผ่านหน้าเว็บ",
-        summaryBadge: "มาสเตอร์ครบ · XMP 8/9/11 SIT ครบ · 5/6 รอ UAT · 10 cURL พร้อม",
+        summaryBadge: "มาสเตอร์ครบ · XMP 7 เรียบร้อย · 8/9/11 SIT ครบ · 5/6 รอ UAT · 10 cURL พร้อม",
         color: "#0284c7",
         items: {
           customer:   { hint: "XMP ขายรถแยกผู้ซื้อ/ไฟแนนซ์จาก debtor_report + XTH 10/10xx + XMP After Sales 001 & Dry run S/P · masterdelta", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "ส่งแล้ว" } },
@@ -790,7 +789,7 @@
           job:        { hint: "XMP: กฎ map จาก service_history_header ล็อกแล้ว · ยังไม่มี Go · XTH ไม่มีงานซ่อม", outcome: { s: "doing", t: "map แล้ว ยังไม่มีโค้ด" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "todo", t: "ยังไม่มี Go" }, integ: { s: "todo", t: "ยังไม่ส่ง" } },
           booking:    { hint: "XMP ใบ D (216003) แปลงแล้ว · ส่งก่อนมีสัญญาได้แล้ว PUT XMP-{สาขา}-{contract_no} หลัง SO · รอส่งทดสอบ/UAT · XTH ไม่มี", outcome: { s: "doing", t: "พร้อมส่ง · รอ UAT" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "พร้อมส่ง · รอ UAT" } },
           salesorder: { hint: "XMP ใบ WG แปลงแล้ว · 1 เลขเอกสาร = 1 SO + ของแถม + Chassis NS ID + แยกผู้ซื้อ/ไฟแนนซ์จาก debtor · รอ UAT · XTH ยังไม่มี", outcome: { s: "doing", t: "พร้อมส่ง · รอ UAT" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "พร้อมส่ง · รอ UAT" } },
-          docs78911:  { hint: "Invoice WG + OD + Dry run AS (S/P) · CM WGCN + ODC · BCJ DC SIT ครบทุกเคส · IF Outbound GET ยังรอ YIP Sync Auto · XTH ยังไม่มี", outcome: { s: "doing", t: "8·9·11 SIT ครบ · 7 รอ YIP" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "doing", t: "8·9·11 ส่งแล้ว · 7 รอ YIP" } },
+          docs78911:  { hint: "IF Outbound GET เรียบร้อย · Invoice WG + OD + Dry run AS (S/P) · CM WGCN + ODC · BCJ DC SIT ครบทุกเคส · XTH ยังไม่มี", outcome: { s: "done", t: "เสร็จครบวงจร" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "done", t: "แปลงแล้ว" }, integ: { s: "done", t: "ส่งแล้ว" } },
           payment:    { hint: "ตาราง staging.customer_payment (DDL 53) + ปุ่ม cURL CP (ใบรับ RN บัญชี 111001/111202/123001 + Bank Fee + WHT) พร้อม · ยังไม่ส่งอัตโนมัติ", outcome: { s: "doing", t: "cURL พร้อม · รอสรุป" }, raw: { s: "done", t: "นำเข้าแล้ว" }, tf: { s: "doing", t: "ตาราง+cURL พร้อม" }, integ: { s: "todo", t: "ยังไม่ส่งจริง" } }
         }
       },
@@ -927,8 +926,8 @@
         title: "7. Item Fulfillment — Outbound GET (spec 7)",
         target: "2026-12-15",
         rows: [
-          { process: "Sales", brand: "ZMP", source: "NetSuite (Outbound)", table: "GET script 981", status: "yip", statusLabel: "pending YIP Sync Auto", remark: "NetSuite สร้าง IF เอง · เรา GET ?cust_if_create_from={SO ns id} ตรวจ ready=true ก่อนส่ง Invoice 202 · มีปุ่มเช็ค IF" },
-          { process: "Sales", brand: "XMP", source: "NetSuite (Outbound)", table: "GET script 981", status: "yip", statusLabel: "pending YIP Sync Auto", remark: "NetSuite สร้าง IF เอง · ตรวจ ready=true ก่อนส่ง Invoice WG · POST เหลือไว้ทดสอบ sandbox · ไม่มีฟิลด์ยกเลิก" },
+          { process: "Sales", brand: "ZMP", source: "NetSuite (Outbound)", table: "GET script 981", status: "done", statusLabel: "เรียบร้อย", remark: "NetSuite สร้าง IF เอง · เรา GET ?cust_if_create_from={SO ns id} ตรวจ ready=true ก่อนส่ง Invoice 202 · มีปุ่มเช็ค IF · YIP Sync Auto เรียบร้อย" },
+          { process: "Sales", brand: "XMP", source: "NetSuite (Outbound)", table: "GET script 981", status: "done", statusLabel: "เรียบร้อย", remark: "NetSuite สร้าง IF เอง · ตรวจ ready=true ก่อนส่ง Invoice WG · POST เหลือไว้ทดสอบ sandbox · YIP Sync Auto เรียบร้อย" },
           { process: "Sales", brand: "XTH", source: "Dealer Pro", table: "TBD", status: "wait", statusLabel: "รอ Mapping", remark: "ยังไม่มีใบขาย XTH" }
         ]
       },
@@ -986,7 +985,7 @@
 
     const MAPPING_PENDING = [
       { prio: "High", item: "Business Review 11 เส้น (.docx)", action: "จัดทำเอกสารครบทั้ง 11 เส้น (01–11) เป็นภาษาธุรกิจ ณ 25 ธ.ค. 2026 แล้วใน docs/business_review/ · SIT 8/9/11 ครบทุกเคสแล้ว · รอทีม Business ยืนยันเอกสาร" },
-      { prio: "High", item: "Item Fulfillment (spec 7 · Outbound)", action: "เปลี่ยนเป็น Outbound GET ตรวจ ready=true + เพิ่มปุ่มเช็ค IF แล้ว · รอ YIP Sync Auto + ข้อสรุปกรณีส่งมอบหลายใบ (Partial) และ Cancel IF" },
+      { prio: "Done", item: "Item Fulfillment (spec 7 · Outbound)", action: "ปิดแล้ว: Outbound GET ตรวจ ready=true + ปุ่มเช็ค IF + YIP Sync Auto เรียบร้อย" },
       { prio: "Done", item: "AR Invoice / BCJ / Credit Memo (spec 8 / 9 / 11)", action: "ปิดแล้ว: SIT ครบทุกเคส ทั้งขายรถ รายได้อื่นๆ ใบรับฝาก After Sales Dry run XMP และลดหนี้ใบจอง 4 เคส" },
       { prio: "High", item: "ประเด็นบัญชีที่ยังเปิด (spec 8 / 9 / 11)", action: "BCJ: ยืนยันเดบิต id 1491=2193198, ช่องระบุประเภทใบ DC ใบเดียวฝั่ง XMP, บัญชีลูกหนี้ 1131103, และวิธีอัปเดตใบจองหลังคืนเงิน · AR: สรุปเกณฑ์ CN vs Void, การซื้อรถคืนจากลูกค้า, และคีย์ GET กันซ้ำจาก YIP" },
       { prio: "Medium", item: "Customer Payment (spec 10)", action: "ตาราง staging.customer_payment (DDL 53) และปุ่ม cURL CP (PayMethod 1/7/8, Bank Fee, WHT AR) พร้อมตาม Spec 23 ธ.ค. · รอยิงทดสอบ Sandbox และสรุปกติกากับการเงินก่อนทำ Transform/ส่งจริง" },
@@ -1128,7 +1127,7 @@
             <text x="40" y="64" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">1</text>
             <text x="56" y="64" font-size="14" font-weight="800" fill="#0f172a">ระบบ VSM (ZMP)</text>
             <text x="34" y="86" font-size="11.5" font-weight="700" fill="#166534">✓ Master 1–3 + ส่ง 5·6 แล้ว</text>
-            <text x="34" y="101" font-size="10.5" fill="#475569">8·9·11 SIT ครบ · 7 รอ YIP · 10 cURL</text>
+            <text x="34" y="101" font-size="10.5" fill="#475569">7 เรียบร้อย · 8·9·11 SIT ครบ · 10 cURL</text>
           </g>
 
           <!-- DealerPro Group -->
@@ -1169,7 +1168,7 @@
           <path d="M 860 149 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
           <path d="M 860 183 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
           <path d="M 860 217 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-          <path d="M 860 251 H 1040" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="6,3"/>
+          <path d="M 860 251 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
           <path d="M 860 285 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
           <path d="M 860 319 H 1040" fill="none" stroke="#16a34a" stroke-width="2.5"/>
           <path d="M 860 353 H 1040" fill="none" stroke="#6366f1" stroke-width="2" stroke-dasharray="4,4"/>
@@ -1200,9 +1199,9 @@
           <text x="412" y="222" font-size="12.5" font-weight="700" fill="#14532d">6. ใบสั่งขายรถยนต์ (Sales Order)</text>
           <text x="848" y="222" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ ZMP ยิงแล้ว · 1 doc = 1 SO</text>
 
-          <rect x="400" y="236" width="460" height="30" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
-          <text x="412" y="256" font-size="12.5" font-weight="700" fill="#0c4a6e">7. ใบส่งมอบรถ (Item Fulfillment · Outbound GET)</text>
-          <text x="848" y="256" text-anchor="end" font-size="11.5" font-weight="700" fill="#0369a1">Y · รอ YIP Sync Auto</text>
+          <rect x="400" y="236" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+          <text x="412" y="256" font-size="12.5" font-weight="700" fill="#14532d">7. ใบส่งมอบรถ (Item Fulfillment · Outbound GET)</text>
+          <text x="848" y="256" text-anchor="end" font-size="11.5" font-weight="700" fill="#15803d">✓ เรียบร้อย</text>
 
           <rect x="400" y="270" width="460" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
           <text x="412" y="290" font-size="12.5" font-weight="700" fill="#14532d">8. ใบแจ้งหนี้ / ใบกำกับภาษี (AR Invoice · ขายรถ/อื่น/รับฝาก/AS)</text>
@@ -1229,8 +1228,8 @@
           <text x="1150" y="138" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">✓ 5·6 ZMP ยิง sandbox แล้ว</text>
           <text x="1150" y="156" text-anchor="middle" font-size="10.5" fill="#475569">เอกสารตั้งแต่ 1 ม.ค. 2026</text>
           <rect x="1056" y="182" width="188" height="202" rx="8" fill="#fffbeb" stroke="#fcd34d"/>
-          <text x="1150" y="214" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0369a1">7 IF: NetSuite สร้างเอง</text>
-          <text x="1150" y="234" text-anchor="middle" font-size="10.5" fill="#0c4a6e">เรา GET เช็ค ready=true</text>
+          <text x="1150" y="214" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">✓ 7 IF เรียบร้อย</text>
+          <text x="1150" y="234" text-anchor="middle" font-size="10.5" fill="#166534">GET เช็ค ready=true</text>
           <text x="1150" y="264" text-anchor="middle" font-size="11.5" font-weight="800" fill="#15803d">✓ 8·9·11 SIT ครบทุกเคส</text>
           <text x="1150" y="284" text-anchor="middle" font-size="10.5" fill="#166534">BCJ บัญชี PASS 4 เคส</text>
           <text x="1150" y="314" text-anchor="middle" font-size="11.5" font-weight="800" fill="#4338ca">10 Payment: cURL CP</text>
@@ -1240,7 +1239,7 @@
           <rect x="400" y="414" width="460" height="102" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
           <text x="416" y="438" font-size="12" font-weight="800" fill="#14532d">✓ connect API &amp; unit test ผ่านครบ (เส้น 1–9 และ 11)</text>
           <text x="416" y="458" font-size="12" font-weight="800" fill="#14532d">✓ Standalone Invoice (203/204/205/OD/AS) · CM (403/404/ODC) · BR 11 เส้น</text>
-          <text x="416" y="478" font-size="12" font-weight="800" fill="#0369a1">Y Spec 7 (IF) = Outbound GET เช็ค ready · รอ YIP Sync Auto</text>
+          <text x="416" y="478" font-size="12" font-weight="800" fill="#15803d">✓ Spec 7 (IF) Outbound GET เช็ค ready · เรียบร้อย</text>
           <text x="416" y="498" font-size="12" font-weight="800" fill="#15803d">✓ Spec 8·9·11 SIT ครบทุกเคส · Spec 10 (Payment) มีตาราง+cURL CP รอสรุปส่งจริง</text>
         </svg>
       `;
